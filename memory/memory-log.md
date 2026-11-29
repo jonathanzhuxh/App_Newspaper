@@ -1,6 +1,6 @@
 # **Daily Brief Memory Log（去重与状态基准）**
 
-最后更新：2026-11-29 18:52 SGT
+最后更新：2026-11-29 18:58 SGT
 
 ## **一、重大项目与长期追踪当前状态基线（防过时误报）**
 
@@ -24,11 +24,11 @@
 * 全球航天动态（排除SpaceX）：神舟二十三号 11-28 完成交接预计今日返回东风着陆场（[SpacePolicyOnline](https://spacepolicyonline.com/events/shenzhou-23-returns-with-pakistani-astronaut-nov-29-2026-est-dongfeng-china-406-436-pm-est/)）；长征六号丙保持今日 11:50 SGT（Go，[Launch Library 2](https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=10)）；Space.com 报道月壤与再生纸板月球建材研究（[Space.com](https://www.space.com/astronomy/moon/how-moon-dust-and-recycled-cardboard-could-help-nasa-build-its-lunar-base)）。
 * 小嶋阳菜动态：11-28 IG 晒「Dreaming of a White Christmas」产后圣诞穿搭大片获日媒好评（[Livedoor](https://news.livedoor.com/topics/detail/32926929/)，[Excite](https://www.excite.co.jp/news/article/SportsHochi_20261128_OHT1T51240/)）；HOLIDAY 2026 表参道先行会 11-28 开幕（[PR TIMES](https://prtimes.jp/main/html/rd/p/000000197.000074953.html)，[Her lip to](https://herlipto.jp/blogs/news/herlipto-holiday-2026)）；乐天店升至 327 条 / 4.66 分，梳理 LIPS 美妆线（4.08–4.44 分）出料/留香槽点及服饰线（netshopQ 4,284 条 / 3.77 分）高价缝制与无发货邮件等争议（[楽天市場](https://review.rakuten.co.jp/review/review/rd/0_423937_423937_0/)，[LIPS](https://lipscosme.com/brands/39808)，[netshopQ](https://www.netshopq.com/shops/d1360ef5d5f35a3d7fe6bf59b8fe115a/comments)）；yutori 11-27 收报 2,243 日元（[株探](https://kabutan.jp/stock/?code=5892)）。
 
-### **2026-11-29 晚报窗口（2026-11-29 08:00 – 18:50 SGT 试运行）**
+### **2026-11-29 晚报窗口（2026-11-29 08:00 – 18:56 SGT 试运行）**
 
-* 本地重要新闻：暂无新增动态。
+* 本地重要新闻：CNA 专访 68 岁新加坡退休人士 Neoh Kean Chye 加入 Antica Foundation 推动活跃老龄化与缓解老年孤独（[CNA](https://www.channelnewsasia.com/cna-insider/up-close/active-senior-fitness-running-hiking-climbing-marathon-6584446)）；第 19 届新加坡平价艺术博览会（95+ 画廊、均低于 S$15,000）11-29 于 F1 维修大楼收官（[SG Culture Pass](https://www.sgculturepass.gov.sg/events/aaf1126)）。
 * 重大工程跟踪：暂无新增动态。
-* 军队动态跟踪：暂无新增动态。
+* 军队动态跟踪：MINDEF 第七届女性军训营（WBC 2026，逾 160 名 13–60 岁女性）11-27 至 11-29 于马裕军营举行，新增无人机操作课目并采用 SAR-21 战术交战模拟系统，朱倍庆与三军总长 Aaron Beng 出席交流（[MINDEF](https://www.mindef.gov.sg/news-and-events/latest-releases/29nov26-nr)）。
 * SpaceX动态跟踪：Falcon 9 USSF-380 取消 11-28 晚尝试，最新目标顺延至 11-30 10:26 SGT（[Spaceflight Now](https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/)，[Venture Atlas](https://www.ventureatlas.org/news/2026-11-28-spacex-ussf-380-scrub)）；NG-25 仍瞄准今夜 23:47 SGT（[Spaceflight Now](https://spaceflightnow.com/2026/11/28/live-coverage-nasa-spacex-to-launch-northrop-grumman-cygnus-spacecraft-to-the-international-space-station/)）；Starbase 保持开放。
 * 全球航天动态（排除SpaceX）：长征六号丙 11-29 11:53 SGT 太原发射四星入轨（[MLQ.ai](https://mlq.ai/news/chinas-long-march-6c-puts-four-satellites-in-orbit-from-taiyuan/)）；神舟二十三号瞄准 11-30 05:16 SGT 东风着陆场返回（[SpacePolicyOnline](https://spacepolicyonline.com/events/shenzhou-23-returns-with-pakistani-astronaut-nov-29-2026-est-dongfeng-china-406-436-pm-est/)）；New Glenn 目标 2027 年 1 月复飞（[SpaceNexus](https://spacenexus.us/rockets/new-glenn)）。
 * 金州勇士动态：11-30 09:30 SGT 主场迎战快船赛前前瞻与核心轮换赛季场均表（桑托斯左膝酸痛出战成疑，库里预计休战近一月，布兰登·威廉姆斯争取首发控卫，奇才解雇 Brian Keefe 波及安东尼·戴维斯交易筹码）（[Field Level Media](https://fieldlevelmedia.com/nba/clippers-strive-for-1st-road-win-of-season-vs-curry-less-warriors/)，[Chosun English](https://www.chosun.com/english/sports-en/2026/11/29/ZST2PF6Y2FGY5IQXUSDBJWJRY4/)，[Blue Man Hoop](https://bluemanhoop.com/brian-keefe-firing-hands-warriors-leverage-anthony-davis-trade-talks)）。
