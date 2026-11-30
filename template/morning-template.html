@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Morning Newspaper — 新加坡电子早报：气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与小嶋阳菜。">
+<meta name="description" content="Morning Newspaper — 新加坡电子早报：气象、汇率、勇士最新比分、SpaceX 猎鹰/龙飞船速览、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与小嶋阳菜。">
 <title>Morning Newspaper · {{RUN_DATE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Modern Digital E-Paper · Morning Edition | Crisp Neutral Surface | Comfortable Sans-Serif Reading */
+/* Modern Digital E-Paper · Morning Edition | Vertical Front-Page Utility Stack | Uniform Editorial Lists */
 :root {
   --bg: #F8FAFC;
   --surface: #FFFFFF;
@@ -129,8 +129,8 @@ body {
 
 /* Masthead + Module 1 */
 .masthead {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -183,12 +183,12 @@ h1.masthead-title {
   color: var(--ink);
 }
 
-/* Front Utility Panels: Module 2 (Weather) & Module 3 (FX) */
-.utility-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 16px;
-  margin-bottom: 36px;
+/* Vertical Front-Page Utility Stack */
+.utility-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
 }
 
 .utility-card {
@@ -203,14 +203,15 @@ h1.masthead-title {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .utility-title {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -235,16 +236,52 @@ h1.masthead-title {
   color: var(--mute);
 }
 
-.weather-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+/* Vertical Weather List (4 stacked rows, zero overlap) */
+.weather-list {
+  display: flex;
+  flex-direction: column;
 }
 
+.weather-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.weather-row:first-child {
+  padding-top: 2px;
+}
+
+.weather-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.weather-row .metric-label {
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.weather-row .metric-val {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  text-align: right;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* FX Strip (directly below Weather) */
 .fx-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .metric-label {
@@ -253,17 +290,9 @@ h1.masthead-title {
   margin-bottom: 4px;
 }
 
-.metric-val {
-  font-size: clamp(17px, 1.8vw, 20px);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
 .fx-val {
   font-family: 'JetBrains Mono', monospace;
-  font-size: clamp(19px, 2vw, 23px);
+  font-size: clamp(20px, 2.2vw, 24px);
   font-weight: 700;
   line-height: 1.2;
   color: var(--ink);
@@ -293,6 +322,40 @@ h1.masthead-title {
 .fx-delta.flat {
   color: var(--flat);
   background: var(--flat-bg);
+}
+
+/* Quick Status Rows (Warriors Scoreboard + SpaceX Falcon/Dragon) */
+.quick-line {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+.quick-line strong {
+  color: var(--ink);
+}
+
+.quick-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-kv {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.quick-kv:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.quick-kv strong {
+  color: var(--ink);
 }
 
 /* Independent Full-Width Sections */
@@ -337,7 +400,7 @@ h2 {
   color: var(--mute);
 }
 
-/* Comfortable Single-Column Digital Reading List */
+/* Uniform Single-Column Digital Reading List (no special highlight boxes) */
 .article-list {
   list-style: none;
   margin: 0;
@@ -362,30 +425,6 @@ h2 {
 .article-list li strong {
   color: var(--ink);
   font-weight: 600;
-}
-
-/* Subtle highlight for single-item empty/no-update status */
-.article-list:has(> li:only-child) li {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 18px;
-  font-size: 14.5px;
-  color: var(--mute);
-}
-
-.article-list:has(> li:only-child) li strong {
-  color: var(--ink2);
-}
-
-/* Lead Story Accent in Local News */
-.article-lead > li:first-child:not(:only-child) {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 16px 20px;
-  margin-bottom: 8px;
 }
 
 a {
@@ -505,16 +544,7 @@ tr.totals td {
   color: var(--mute);
 }
 
-@media (max-width: 820px) {
-  .utility-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 560px) {
-  .weather-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .sheet {
     border-radius: 12px;
   }
@@ -552,29 +582,29 @@ tr.totals td {
       </div>
     </header>
 
-    <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
-    <div class="utility-grid" aria-label="气象状况与汇率信息">
+    <!-- 开头固定速览：气象（竖排） -> 汇率 -> 金州勇士最新比分 -> SpaceX 猎鹰/龙飞船 -->
+    <div class="utility-stack" aria-label="今日核心速览">
       <section class="utility-card" id="weather">
         <div class="utility-head">
           <span class="utility-title"><span class="mod-num">02</span>气象状况 · 新加坡</span>
           <span class="utility-src"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
         </div>
-        <div class="weather-strip">
-          <div>
-            <div class="metric-label">今日天气</div>
-            <div class="metric-val">{{WEATHER_CONDITION}}</div>
+        <div class="weather-list">
+          <div class="weather-row">
+            <span class="metric-label">今日天气</span>
+            <span class="metric-val">{{WEATHER_CONDITION}}</span>
           </div>
-          <div>
-            <div class="metric-label">气温</div>
-            <div class="metric-val">{{TEMP_RANGE}}</div>
+          <div class="weather-row">
+            <span class="metric-label">气温</span>
+            <span class="metric-val">{{TEMP_RANGE}}</span>
           </div>
-          <div>
-            <div class="metric-label">24小时 PSI</div>
-            <div class="metric-val">{{PSI_RANGE}}</div>
+          <div class="weather-row">
+            <span class="metric-label">24小时 PSI</span>
+            <span class="metric-val">{{PSI_RANGE}}</span>
           </div>
-          <div>
-            <div class="metric-label">1小时 PM2.5</div>
-            <div class="metric-val">{{PM25_RANGE}}</div>
+          <div class="weather-row">
+            <span class="metric-label">1小时 PM2.5</span>
+            <span class="metric-val">{{PM25_RANGE}}</span>
           </div>
         </div>
       </section>
@@ -597,6 +627,25 @@ tr.totals td {
           </div>
         </div>
       </section>
+
+      <section class="utility-card" id="gsw-score">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">NBA</span>金州勇士 · 最新比分</span>
+          <span class="utility-src">WARRIORS SCOREBOARD</span>
+        </div>
+        <div class="quick-line">{{GSW_LATEST_SCORE}}</div>
+      </section>
+
+      <section class="utility-card" id="spacex-ops">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">SPX</span>SpaceX · 猎鹰与龙飞船</span>
+          <span class="utility-src">FALCON &amp; DRAGON STATUS</span>
+        </div>
+        <div class="quick-kv-list">
+          <div class="quick-kv"><strong>最新火箭发射：</strong>{{SPACEX_FALCON_LATEST}}</div>
+          <div class="quick-kv"><strong>最新龙飞船动态：</strong>{{SPACEX_DRAGON_LATEST}}</div>
+        </div>
+      </section>
     </div>
 
     <!-- 模块 4：本地新闻 -->
@@ -608,7 +657,7 @@ tr.totals td {
         </div>
         <span class="sec-tag">SINGAPORE LOCAL</span>
       </div>
-      <ul class="article-list article-lead">
+      <ul class="article-list">
         {{LOCAL_NEWS_ITEMS}}
       </ul>
     </section>
@@ -634,7 +683,7 @@ tr.totals td {
           <span class="mod-num">06</span>
           <h2>专题跟踪</h2>
         </div>
-        <span class="sec-tag">SPECIAL TOPICS</span>
+        <span class="sec-tag">INFRASTRUCTURE &amp; URBAN PLANS</span>
       </div>
       <ul class="article-list">
         {{SPECIAL_TOPICS_ITEMS}}
@@ -648,7 +697,7 @@ tr.totals td {
           <span class="mod-num">07</span>
           <h2>SpaceX</h2>
         </div>
-        <span class="sec-tag">STARSHIP &amp; FALCON</span>
+        <span class="sec-tag">STARSHIP &amp; COMPANY</span>
       </div>
       <ul class="article-list">
         {{SPACEX_ITEMS}}
@@ -669,7 +718,7 @@ tr.totals td {
       </ul>
     </section>
 
-    <!-- 模块 10（早报专属）：小嶋阳菜 -->
+    <!-- 早报专属：小嶋阳菜 -->
     <section class="sec" id="kojima-haruna">
       <div class="sec-head">
         <div class="sec-title-wrap">

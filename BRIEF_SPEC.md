@@ -13,22 +13,27 @@
 
 2. **联网补全新闻并写入 JSON 文件**（例如 `/tmp/brief_content.json`）：
    参考 `memory/memory-log.md` 去重，补齐对应版本的栏目内容：
-   - **Morning Newspaper（`morning`）** 必填字段：
-     - `LOCAL_NEWS_ITEMS`（本地新闻，`<li><strong>标题：</strong>正文（链接）</li>`）
-     - `SAF_ITEMS`（军队动态）
-     - `SPECIAL_TOPICS_ITEMS`（专题跟踪）
-     - `SPACEX_ITEMS`（SpaceX）
-     - `GLOBAL_SPACE_ITEMS`（全球航天，排除 SpaceX）
-     - `HLT_ITEMS`、`HLT_TABLE_ROWS`、`HLT_TABLE_CAPTION`（**早报专属 · 小嶋阳菜**；不含金州勇士）
+   - **开头固定速览（早/晚报通用）**：
+     - `GSW_LATEST_SCORE`：金州勇士最新比分、当前战绩与下一场赛程一句话速览
+     - `SPACEX_FALCON_LATEST`：最新猎鹰火箭发射与回收动态（一句话）
+     - `SPACEX_DRAGON_LATEST`：最新龙飞船（载人/货运）发射与返回动态（一句话）
+   - **正文章节（早/晚报通用）**：
+     - `LOCAL_NEWS_ITEMS`：**本地新闻**（含榜鹅社区等新加坡本地新闻，`<li><strong>标题：</strong>正文（链接）</li>`）
+     - `SAF_ITEMS`：**军队动态**（新加坡国防部 MINDEF 与 SAF）
+     - `SPECIAL_TOPICS_ITEMS`：**专题跟踪**（仅追踪新加坡重大工程与城市规划：MRT/LRT、大士港、南北交通廊道 NSC、巴耶利峇空军基地 PLAB 迁移、长岛计划、南部濒水区等；**榜鹅社区不放这里，归入本地新闻**）
+     - `SPACEX_ITEMS`：**SpaceX**（着重 Starship、Starbase 产线/测试、公司战略动态等）
+     - `GLOBAL_SPACE_ITEMS`：**全球航天**（排除 SpaceX）
+   - **早报专属（`morning`，不含【金州勇士】正文章节）**：
+     - `HLT_ITEMS`、`HLT_TABLE_ROWS`、`HLT_TABLE_CAPTION`（**小嶋阳菜**）
+   - **晚报专属（`evening`，不含【小嶋阳菜】正文章节）**：
+     - `GSW_ITEMS`（着重**比赛复盘、技战术与球员分析**；最新比分已放开头速览）
+     - `GSW_BOXSCORE_TITLE`、`GSW_BOXSCORE_ROWS`、`GSW_BOXSCORE_CAPTION`
+   - **收尾字段（早/晚报通用）**：
      - `SOURCES_ITEMS`（参考来源 `<li>...</li>`）
      - `MEMORY_SUMMARY`（字符串数组，用于写入 `memory/memory-log.md`）
-   - **Evening Newspaper（`evening`）** 必填字段：
-     - `LOCAL_NEWS_ITEMS`、`SAF_ITEMS`、`SPECIAL_TOPICS_ITEMS`、`SPACEX_ITEMS`、`GLOBAL_SPACE_ITEMS`
-     - `GSW_MATCHUP_SUMMARY`、`GSW_ITEMS`、`GSW_BOXSCORE_TITLE`、`GSW_BOXSCORE_ROWS`、`GSW_BOXSCORE_CAPTION`（**晚报专属 · 金州勇士**；不含小嶋阳菜）
-     - `SOURCES_ITEMS`、`MEMORY_SUMMARY`
 
 3. **一键渲染并推送**：
    ```bash
-   python3 scripts/brief_helper.py publish --edition morning --json-file /tmp/brief_content.json
+   python3 scripts/brief_helper.py publish --edition morning --json-file /tmp/brief_morning.json
    ```
    脚本会自动校验占位符、更新 `morning.html`（或 `evening.html`）、同步覆盖 `index.html`、更新 `memory/memory-log.md`，并在 macOS 上通过 `caffeinate -i` 防休眠执行 `git commit && git push origin main`。

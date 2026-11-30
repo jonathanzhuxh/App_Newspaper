@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Morning Newspaper — 新加坡电子早报：气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与小嶋阳菜。">
+<meta name="description" content="Morning Newspaper — 新加坡电子早报：气象、汇率、勇士最新比分、SpaceX 猎鹰/龙飞船速览、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与小嶋阳菜。">
 <title>Morning Newspaper · 2026年11月30日（周一）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Modern Digital E-Paper · Morning Edition | Crisp Neutral Surface | Comfortable Sans-Serif Reading */
+/* Modern Digital E-Paper · Morning Edition | Vertical Front-Page Utility Stack | Uniform Editorial Lists */
 :root {
   --bg: #F8FAFC;
   --surface: #FFFFFF;
@@ -129,8 +129,8 @@ body {
 
 /* Masthead + Module 1 */
 .masthead {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -183,12 +183,12 @@ h1.masthead-title {
   color: var(--ink);
 }
 
-/* Front Utility Panels: Module 2 (Weather) & Module 3 (FX) */
-.utility-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 16px;
-  margin-bottom: 36px;
+/* Vertical Front-Page Utility Stack */
+.utility-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
 }
 
 .utility-card {
@@ -203,14 +203,15 @@ h1.masthead-title {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .utility-title {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -235,16 +236,52 @@ h1.masthead-title {
   color: var(--mute);
 }
 
-.weather-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+/* Vertical Weather List (4 stacked rows, zero overlap) */
+.weather-list {
+  display: flex;
+  flex-direction: column;
 }
 
+.weather-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.weather-row:first-child {
+  padding-top: 2px;
+}
+
+.weather-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.weather-row .metric-label {
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.weather-row .metric-val {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  text-align: right;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* FX Strip (directly below Weather) */
 .fx-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .metric-label {
@@ -253,17 +290,9 @@ h1.masthead-title {
   margin-bottom: 4px;
 }
 
-.metric-val {
-  font-size: clamp(17px, 1.8vw, 20px);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
 .fx-val {
   font-family: 'JetBrains Mono', monospace;
-  font-size: clamp(19px, 2vw, 23px);
+  font-size: clamp(20px, 2.2vw, 24px);
   font-weight: 700;
   line-height: 1.2;
   color: var(--ink);
@@ -293,6 +322,40 @@ h1.masthead-title {
 .fx-delta.flat {
   color: var(--flat);
   background: var(--flat-bg);
+}
+
+/* Quick Status Rows (Warriors Scoreboard + SpaceX Falcon/Dragon) */
+.quick-line {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+.quick-line strong {
+  color: var(--ink);
+}
+
+.quick-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-kv {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.quick-kv:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.quick-kv strong {
+  color: var(--ink);
 }
 
 /* Independent Full-Width Sections */
@@ -337,7 +400,7 @@ h2 {
   color: var(--mute);
 }
 
-/* Comfortable Single-Column Digital Reading List */
+/* Uniform Single-Column Digital Reading List (no special highlight boxes) */
 .article-list {
   list-style: none;
   margin: 0;
@@ -362,30 +425,6 @@ h2 {
 .article-list li strong {
   color: var(--ink);
   font-weight: 600;
-}
-
-/* Subtle highlight for single-item empty/no-update status */
-.article-list:has(> li:only-child) li {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 18px;
-  font-size: 14.5px;
-  color: var(--mute);
-}
-
-.article-list:has(> li:only-child) li strong {
-  color: var(--ink2);
-}
-
-/* Lead Story Accent in Local News */
-.article-lead > li:first-child:not(:only-child) {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 16px 20px;
-  margin-bottom: 8px;
 }
 
 a {
@@ -505,16 +544,7 @@ tr.totals td {
   color: var(--mute);
 }
 
-@media (max-width: 820px) {
-  .utility-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 560px) {
-  .weather-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .sheet {
     border-radius: 12px;
   }
@@ -552,29 +582,29 @@ tr.totals td {
       </div>
     </header>
 
-    <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
-    <div class="utility-grid" aria-label="气象状况与汇率信息">
+    <!-- 开头固定速览：气象（竖排） -> 汇率 -> 金州勇士最新比分 -> SpaceX 猎鹰/龙飞船 -->
+    <div class="utility-stack" aria-label="今日核心速览">
       <section class="utility-card" id="weather">
         <div class="utility-head">
           <span class="utility-title"><span class="mod-num">02</span>气象状况 · 新加坡</span>
           <span class="utility-src"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
         </div>
-        <div class="weather-strip">
-          <div>
-            <div class="metric-label">今日天气</div>
-            <div class="metric-val">雷阵雨转多云</div>
+        <div class="weather-list">
+          <div class="weather-row">
+            <span class="metric-label">今日天气</span>
+            <span class="metric-val">雷阵雨转多云</span>
           </div>
-          <div>
-            <div class="metric-label">气温</div>
-            <div class="metric-val">24–32°C</div>
+          <div class="weather-row">
+            <span class="metric-label">气温</span>
+            <span class="metric-val">24–32°C</span>
           </div>
-          <div>
-            <div class="metric-label">24小时 PSI</div>
-            <div class="metric-val">43–53</div>
+          <div class="weather-row">
+            <span class="metric-label">24小时 PSI</span>
+            <span class="metric-val">43–53</span>
           </div>
-          <div>
-            <div class="metric-label">1小时 PM2.5</div>
-            <div class="metric-val">5–10 µg/m³</div>
+          <div class="weather-row">
+            <span class="metric-label">1小时 PM2.5</span>
+            <span class="metric-val">5–10 µg/m³</span>
           </div>
         </div>
       </section>
@@ -597,6 +627,25 @@ tr.totals td {
           </div>
         </div>
       </section>
+
+      <section class="utility-card" id="gsw-score">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">NBA</span>金州勇士 · 最新比分</span>
+          <span class="utility-src">WARRIORS SCOREBOARD</span>
+        </div>
+        <div class="quick-line">赛前战绩：<strong>10–9</strong>（主场 8 连胜） · 今日 09:30 SGT 主场迎战洛杉矶快船（大通中心）</div>
+      </section>
+
+      <section class="utility-card" id="spacex-ops">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">SPX</span>SpaceX · 猎鹰与龙飞船</span>
+          <span class="utility-src">FALCON &amp; DRAGON STATUS</span>
+        </div>
+        <div class="quick-kv-list">
+          <div class="quick-kv"><strong>最新火箭发射：</strong>Falcon 9 Cygnus XL（NG-25）于 SGT 11 月 29 日 23:47 自卡角 SLC-40 成功发射，一级着陆 LZ-40；USSF-380 瞄准今日 12:22 SGT 自范登堡 SLC-4E 升空。</div>
+          <div class="quick-kv"><strong>最新龙飞船动态：</strong>近期暂无新增载人/货运龙飞船发射或返回通报（Crew-13 / CRS 维持常规在轨驻留节奏）。</div>
+        </div>
+      </section>
     </div>
 
     <!-- 模块 4：本地新闻 -->
@@ -608,7 +657,7 @@ tr.totals td {
         </div>
         <span class="sec-tag">SINGAPORE LOCAL</span>
       </div>
-      <ul class="article-list article-lead">
+      <ul class="article-list">
         <li><strong>[榜鹅社区] 苏芒巷第 232C 座夜间喊叫扰民惊动警方：</strong>据 Mothership 引述《新明日报》11 月 29 日 21:34 SGT 报道，榜鹅苏芒巷（Sumang Lane）第 232C 座一名 48 岁居民投诉，过去约 6 个月来 9 楼一名女住户几乎每晚 22:00–23:00 及凌晨 04:00–05:00 大声喊叫唱歌，每次持续约 10 分钟，严重影响邻里作息，居民已多次报警求助（<a href="https://mothership.sg/2026/11/punggol-neighbour-sings-loudly/" target="_blank" rel="noopener noreferrer">Mothership</a>）。</li>
         <li><strong>《海峡时报》总编辑何伟明将于 2027 年 3 月底卸任：</strong>新报业媒体（SPH Media）11 月 30 日 08:00 SGT 宣布，自 2022 年 10 月掌舵《海峡时报》逾 4 年的总编辑何伟明（Jaime Ho）将于 2027 年 3 月 31 日卸任，继任者将适时公布；其任内推动编辑室数字化转型，并于 2026 年 8 月 1 日委任 Karamjit Kaur 出任执行编辑（<a href="https://www.straitstimes.com/singapore/jaime-ho-to-step-down-as-st-editor" target="_blank" rel="noopener noreferrer">The Straits Times</a>）。</li>
         <li><strong>CNA Verify 核查揭台湾中天新闻逾 180 条视频散播涉新不实信息：</strong>CNA 11 月 30 日 06:00 SGT 发布调查报道，指出台湾中天新闻（CTi News）过去发布逾 180 条涉新加坡视频，大量搬运社媒未经查证传言或曲解真实事件，并对黄循财总理及新加坡制度进行失实报道与人身攻击（<a href="https://www.channelnewsasia.com/singapore/cti-news-taiwan-falsehoods-lawrence-wong-6587296" target="_blank" rel="noopener noreferrer">CNA</a>）。</li>
@@ -644,7 +693,7 @@ tr.totals td {
           <span class="mod-num">06</span>
           <h2>专题跟踪</h2>
         </div>
-        <span class="sec-tag">SPECIAL TOPICS</span>
+        <span class="sec-tag">INFRASTRUCTURE &amp; URBAN PLANS</span>
       </div>
       <ul class="article-list">
         <li><strong>暂无新增动态：</strong>昨晚 20:00 至今早 08:00（SGT），陆路交通管理局（LTA）、市区重建局（URA）、海事及港务管理局（MPA）、公用事业局（PUB）及本地主流媒体未发布新的地铁/轻轨、南北交通廊道、巴士车队、巴耶利峇空军基地迁移、长岛计划、南部濒水区或大士港工程招标与建设进展（大士港二期已于 11-20 动工、TEL5 与 DTL3e 维持 12-26 通车预期，丹那美拉海岸路扩建正处 GeBiz 招标期）。</li>
@@ -658,7 +707,7 @@ tr.totals td {
           <span class="mod-num">07</span>
           <h2>SpaceX</h2>
         </div>
-        <span class="sec-tag">STARSHIP &amp; FALCON</span>
+        <span class="sec-tag">STARSHIP &amp; COMPANY</span>
       </div>
       <ul class="article-list">
         <li><strong>Falcon 9 · Cygnus XL（NG-25）成功升空并展开太阳翼奔赴 ISS：</strong>美东 11 月 29 日 10:47:23（<strong>SGT 11 月 29 日 23:47:23</strong>），猎鹰 9 号从卡纳维拉尔角 SLC-40 成功发射诺斯罗普·格鲁曼升级版 <strong>Cygnus XL（S.S. James "Jim" A. Lovell）</strong> 货运飞船，携约 11,000 磅科研与生活物资飞往国际空间站；一级助推器于升空约 7 分 51 秒后顺利垂直降落卡角 LZ-40 着陆区。NASA 于 <strong>SGT 11 月 30 日 04:16</strong> 通报飞船已顺利展开太阳翼并正常轨道飞行，计划美东 12 月 1 日 02:35（SGT 15:35）对接空间站（<a href="https://www.spacex.com/launches/ng25" target="_blank" rel="noopener noreferrer">SpaceX</a>，<a href="https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-deploys-solar-arrays-and-orbits-earth-toward-station/" target="_blank" rel="noopener noreferrer">NASA</a>，<a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25" target="_blank" rel="noopener noreferrer">Space.com</a>，<a href="https://spacepolicyonline.com/news/whats-happening-in-space-policy-november-29-december-5-2026/" target="_blank" rel="noopener noreferrer">SpacePolicyOnline</a>）。</li>
@@ -685,7 +734,7 @@ tr.totals td {
       </ul>
     </section>
 
-    <!-- 模块 10（早报专属）：小嶋阳菜 -->
+    <!-- 早报专属：小嶋阳菜 -->
     <section class="sec" id="kojima-haruna">
       <div class="sec-head">
         <div class="sec-title-wrap">

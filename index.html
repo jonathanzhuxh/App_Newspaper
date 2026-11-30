@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Evening Newspaper — 新加坡电子晚报：气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与金州勇士。">
+<meta name="description" content="Evening Newspaper — 新加坡电子晚报：气象、汇率、勇士最新比分、SpaceX 猎鹰/龙飞船速览、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与金州勇士分析。">
 <title>Evening Newspaper · 2026年11月30日（周一）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Modern Digital E-Paper · Evening Edition | Crisp Neutral Surface | Comfortable Sans-Serif Reading */
+/* Modern Digital E-Paper · Evening Edition | Vertical Front-Page Utility Stack | Uniform Editorial Lists */
 :root {
   --bg: #F8FAFC;
   --surface: #FFFFFF;
@@ -129,8 +129,8 @@ body {
 
 /* Masthead + Module 1 */
 .masthead {
-  padding-bottom: 24px;
-  margin-bottom: 24px;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -183,12 +183,12 @@ h1.masthead-title {
   color: var(--ink);
 }
 
-/* Front Utility Panels: Module 2 (Weather) & Module 3 (FX) */
-.utility-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 16px;
-  margin-bottom: 36px;
+/* Vertical Front-Page Utility Stack */
+.utility-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
 }
 
 .utility-card {
@@ -203,14 +203,15 @@ h1.masthead-title {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .utility-title {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -235,16 +236,52 @@ h1.masthead-title {
   color: var(--mute);
 }
 
-.weather-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+/* Vertical Weather List (4 stacked rows, zero overlap) */
+.weather-list {
+  display: flex;
+  flex-direction: column;
 }
 
+.weather-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.weather-row:first-child {
+  padding-top: 2px;
+}
+
+.weather-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.weather-row .metric-label {
+  font-size: 13px;
+  color: var(--mute);
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.weather-row .metric-val {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  text-align: right;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* FX Strip (directly below Weather) */
 .fx-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .metric-label {
@@ -253,17 +290,9 @@ h1.masthead-title {
   margin-bottom: 4px;
 }
 
-.metric-val {
-  font-size: clamp(17px, 1.8vw, 20px);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
 .fx-val {
   font-family: 'JetBrains Mono', monospace;
-  font-size: clamp(19px, 2vw, 23px);
+  font-size: clamp(20px, 2.2vw, 24px);
   font-weight: 700;
   line-height: 1.2;
   color: var(--ink);
@@ -293,6 +322,40 @@ h1.masthead-title {
 .fx-delta.flat {
   color: var(--flat);
   background: var(--flat-bg);
+}
+
+/* Quick Status Rows (Warriors Scoreboard + SpaceX Falcon/Dragon) */
+.quick-line {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+.quick-line strong {
+  color: var(--ink);
+}
+
+.quick-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-kv {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink2);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.quick-kv:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.quick-kv strong {
+  color: var(--ink);
 }
 
 /* Independent Full-Width Sections */
@@ -337,7 +400,7 @@ h2 {
   color: var(--mute);
 }
 
-/* Comfortable Single-Column Digital Reading List */
+/* Uniform Single-Column Digital Reading List (no special highlight boxes) */
 .article-list {
   list-style: none;
   margin: 0;
@@ -362,42 +425,6 @@ h2 {
 .article-list li strong {
   color: var(--ink);
   font-weight: 600;
-}
-
-/* Subtle highlight for single-item empty/no-update status */
-.article-list:has(> li:only-child) li {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 18px;
-  font-size: 14.5px;
-  color: var(--mute);
-}
-
-.article-list:has(> li:only-child) li strong {
-  color: var(--ink2);
-}
-
-/* Lead Story Accent in Local News */
-.article-lead > li:first-child:not(:only-child) {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 10px;
-  padding: 16px 20px;
-  margin-bottom: 8px;
-}
-
-/* Matchup Banner */
-.matchup-banner {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--accent-text);
-  padding: 12px 16px;
-  border-radius: 10px;
-  border: 1px solid #BFDBFE;
-  background: var(--accent-soft);
-  margin-bottom: 18px;
 }
 
 a {
@@ -469,7 +496,7 @@ tbody tr:hover {
 
 td.note {
   white-space: normal;
-  min-width: 180px;
+  min-width: 220px;
 }
 
 td.num, th.num {
@@ -517,16 +544,7 @@ tr.totals td {
   color: var(--mute);
 }
 
-@media (max-width: 820px) {
-  .utility-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 560px) {
-  .weather-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .sheet {
     border-radius: 12px;
   }
@@ -555,38 +573,38 @@ tr.totals td {
         </div>
         <div class="dateline-item">
           <span class="dateline-label">运行时间</span>
-          <span class="dateline-val">11-30 08:00 – 20:00 SGT</span>
+          <span class="dateline-val">11-30 08:00 – 15:00 SGT（试运行）</span>
         </div>
         <div class="dateline-item">
           <span class="dateline-label">生成时间</span>
-          <span class="dateline-val">2026-11-30 20:03 SGT</span>
+          <span class="dateline-val">2026-11-30 15:05 SGT</span>
         </div>
       </div>
     </header>
 
-    <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
-    <div class="utility-grid" aria-label="气象状况与汇率信息">
+    <!-- 开头固定速览：气象（竖排） -> 汇率 -> 金州勇士最新比分 -> SpaceX 猎鹰/龙飞船 -->
+    <div class="utility-stack" aria-label="今日核心速览">
       <section class="utility-card" id="weather">
         <div class="utility-head">
           <span class="utility-title"><span class="mod-num">02</span>气象状况 · 新加坡</span>
           <span class="utility-src"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
         </div>
-        <div class="weather-strip">
-          <div>
-            <div class="metric-label">今日天气</div>
-            <div class="metric-val">夜间多云 · 雷阵雨</div>
+        <div class="weather-list">
+          <div class="weather-row">
+            <span class="metric-label">今日天气</span>
+            <span class="metric-val">小雨</span>
           </div>
-          <div>
-            <div class="metric-label">气温</div>
-            <div class="metric-val">24 – 34 °C</div>
+          <div class="weather-row">
+            <span class="metric-label">气温</span>
+            <span class="metric-val">23 – 31 °C</span>
           </div>
-          <div>
-            <div class="metric-label">24小时 PSI</div>
-            <div class="metric-val">35 – 52</div>
+          <div class="weather-row">
+            <span class="metric-label">24小时 PSI</span>
+            <span class="metric-val">43 – 53</span>
           </div>
-          <div>
-            <div class="metric-label">1小时 PM2.5</div>
-            <div class="metric-val">7 – 15 µg/m³</div>
+          <div class="weather-row">
+            <span class="metric-label">1小时 PM2.5</span>
+            <span class="metric-val">5 – 10 µg/m³</span>
           </div>
         </div>
       </section>
@@ -599,14 +617,33 @@ tr.totals td {
         <div class="fx-strip">
           <div>
             <div class="metric-label">SGD / CNY</div>
-            <div class="fx-val">5.1617</div>
-            <span class="fx-delta down">较昨日 ▼ -0.05%</span>
+            <div class="fx-val">5.1546</div>
+            <span class="fx-delta down">较昨日 ▼ -0.03%</span>
           </div>
           <div>
             <div class="metric-label">SGD / USD</div>
-            <div class="fx-val">0.7745</div>
-            <span class="fx-delta down">较昨日 ▼ -0.04%</span>
+            <div class="fx-val">0.7747</div>
+            <span class="fx-delta down">较昨日 ▼ -0.01%</span>
           </div>
+        </div>
+      </section>
+
+      <section class="utility-card" id="gsw-score">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">NBA</span>金州勇士 · 最新比分</span>
+          <span class="utility-src">WARRIORS SCOREBOARD</span>
+        </div>
+        <div class="quick-line">勇士 <strong>105–103</strong> 逆转绝杀快船（最多落后 16 分） · 战绩：<strong>11–9</strong>（主场 9 连胜 / 9–1，客场 2–8） · 下一战：12 月 2 日 11:00 SGT 主场迎战爵士</div>
+      </section>
+
+      <section class="utility-card" id="spacex-ops">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">SPX</span>SpaceX · 猎鹰与龙飞船</span>
+          <span class="utility-src">FALCON &amp; DRAGON STATUS</span>
+        </div>
+        <div class="quick-kv-list">
+          <div class="quick-kv"><strong>最新火箭发射：</strong>Falcon 9 USSF-380 于今日 12:22 SGT 自范登堡 SLC-4E 成功发射，助推器 B1082 完成第 27 飞并着陆 OCISLY 无人船；下一任务瞄准 12 月 4 日 MDA CHORUS。</div>
+          <div class="quick-kv"><strong>最新龙飞船动态：</strong>近期暂无新增载人/货运龙飞船发射或返回通报（Cygnus XL NG-25 已展开太阳翼飞往 ISS，预计 12 月 1 日 15:35 SGT 对接）。</div>
         </div>
       </section>
     </div>
@@ -620,7 +657,7 @@ tr.totals td {
         </div>
         <span class="sec-tag">SINGAPORE LOCAL</span>
       </div>
-      <ul class="article-list article-lead">
+      <ul class="article-list">
         <li><strong>黄循财总理严正反驳美方“产能过剩”指控，将全力交涉美国拟将对新关税提至 20%：</strong>黄循财总理兼财政部长今日（11 月 30 日）傍晚发表视频讲话，批驳华盛顿以所谓“产能过剩”为由拟将新加坡输美商品关税进一步上调至最高 <strong>20%</strong>（此前在 2025 年初设 10%、后提至 <strong>12.5%</strong>）是“受误导且错误的（misguided and wrong）”，违背两国生效逾 20 年的美新自由贸易协定零关税原则。黄总理从三方面反驳美方：第一，新加坡实行近乎零关税的开放经济，出口具竞争力产品并进口所需；第二，政府通过加大家庭补贴、医疗教育与住房投入（社会支出占财政最大比重）积极提升内需购买力而非抑制消费；第三，公积金（CPF）制度旨在保障国民养老与高达九成家庭的拥屋率，绝非人为夸大储蓄，经常账户顺差亦通过海外投资支持了美国企业与就业。他表示新加坡将循正式程序全力提出抗辩并争取通过互惠贸易安排降低税率，但绝不牺牲自主经济政策与国民福祉，同时承诺将协助本地企业与员工适应贸易新常态并开拓多元化市场。（<a href="https://www.channelnewsasia.com/singapore/us-tariffs-singapore-rejects-claims-lawrence-wong-6592371" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
         <li><strong>内政部（MHA）民调显示逾八成半居民支持死刑并认为废除将加剧毒品流入：</strong>国务资政兼国家安全统筹部长及内政部长尚穆根今日在青年防毒研讨会上公布 2025 年 4 至 7 月面向约 <strong>2,000 名</strong>新加坡公民及永久居民的抽样调查结果，<strong>86.9%</strong> 受访者支持对最严重罪行适用死刑（显著高于 2023 年的 77.4% 与 2021 年的 73.1%），<strong>85.6%</strong> 认为废除死刑可能导致流入本地的毒品增加（2023 年为 83%）；运毒、涉枪与蓄意谋杀的强制死刑支持率分别升至 <strong>76.9%</strong>、<strong>83.3%</strong> 与 <strong>87.6%</strong>。尚穆根指出去年录得 <strong>68 宗</strong>涉毒死亡个案，重申毒贩并非受害者，政府将坚定维持对毒品零容忍立场。（<a href="https://www.channelnewsasia.com/singapore/shanmugam-drugs-death-penalty-trafficking-serious-crimes-6591921" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
         <li><strong>当局将于 2027 年上半年试行“Youth CRADA”新工具，评估弱势青少年抗毒韧性：</strong>因应本地吸毒者年轻化趋势（2025 年被捕的新增吸毒者中有一半年龄在 <strong>30 岁以下</strong>），尚穆根在同一研讨会上宣布将于 <strong>2027 年上半年</strong>试行青少年抗毒韧性评估工具（Youth CRADA Tool）。首批参与试点的社区机构包括 Youth Guidance Outreach Services Singapore、飞跃家庭服务中心（Fei Yue FSC）、Lakeside FSC、黄丝带关怀（Yellow Ribbon Cares）及 WE CARE 社区服务，以尽早识别心理或社会资本薄弱的青少年并开展针对性干预。（<a href="https://www.channelnewsasia.com/singapore/youths-resilience-drug-abuse-pilot-tool-mha-6592096" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
@@ -653,7 +690,7 @@ tr.totals td {
           <span class="mod-num">06</span>
           <h2>专题跟踪</h2>
         </div>
-        <span class="sec-tag">SPECIAL TOPICS</span>
+        <span class="sec-tag">INFRASTRUCTURE &amp; URBAN PLANS</span>
       </div>
       <ul class="article-list">
         <li><strong>重大工程与榜鹅社区配套跟进：</strong>2026年11月30日 08:00 至 20:00 SGT 期间，新加坡地铁（MRT/LRT）、大士港、南北交通廊道（NSC）、巴耶利峇空军基地（PLAB）迁移、长岛计划及南部濒水区暂无新增官方施工或招标通报；本地生活媒体 TheSmartLocal 今日刊文深度盘点刚于 11 月 22 日正式启用的<strong>榜鹅 ActiveSG 体育中心（11 Sentul Crescent）</strong>1 楼泳池群，涵盖标准泳池、教学池及儿童戏水区等 <strong>5 座泳池</strong>设施，持续服务榜鹅居民。（<a href="https://thesmartlocal.com/read/activesg-punggol-swimming-complex/" target="_blank" rel="noopener noreferrer">TheSmartLocal</a>）</li>
@@ -667,7 +704,7 @@ tr.totals td {
           <span class="mod-num">07</span>
           <h2>SpaceX</h2>
         </div>
-        <span class="sec-tag">STARSHIP &amp; FALCON</span>
+        <span class="sec-tag">STARSHIP &amp; COMPANY</span>
       </div>
       <ul class="article-list">
         <li><strong>Falcon 9 USSF-380 今日 12:22 SGT 自范登堡成功发射，B1082 完成第 27 飞回收：</strong>Spaceflight Now 与 Venture Atlas 报道，猎鹰 9 号于美西 11 月 29 日 20:22 PST（<strong>新加坡时间 11 月 30 日 12:22 SGT / 04:22 UTC</strong>）自加州范登堡 <strong>SLC-4E</strong> 升空，执行美国太空军“太空数据网络（SDN）”第 7 批“R”系列通信卫星任务 <strong>USSF-380</strong>（属 SpaceX 22.9 亿美元合同，目标 2027 年底建成全球高速军用通信骨干网）。一级助推器 <strong>B1082</strong> 完成第 <strong>27 次</strong>飞行，起飞约 8.5 分钟后精准降落太平洋无人船 <em>Of Course I Still Love You</em>（该船第 <strong>237 次</strong>回收、猎鹰系列累计第 <strong>682 次</strong>一级回收）；此外昨日升空的 Cygnus XL（NG-25）运载脑组织、癌症模型与太空农业实验正飞往国际空间站，预计明日（12 月 1 日）对接。（<a href="https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/" target="_blank" rel="noopener noreferrer">Spaceflight Now</a>，<a href="https://www.ventureatlas.org/news/2026-11-30-spacex-ussf-380-liftoff" target="_blank" rel="noopener noreferrer">Venture Atlas</a>，<a href="https://aerospaceglobalnews.com/news/spacex-launches-cygnus-xl-iss-science-cargo/" target="_blank" rel="noopener noreferrer">Aerospace Global News</a>）</li>
@@ -691,16 +728,15 @@ tr.totals td {
       </ul>
     </section>
 
-    <!-- 模块 9（晚报专属）：金州勇士 -->
+    <!-- 晚报专属：金州勇士（比赛、战术与球员分析） -->
     <section class="sec" id="warriors">
       <div class="sec-head">
         <div class="sec-title-wrap">
           <span class="mod-num">09</span>
           <h2>金州勇士</h2>
         </div>
-        <span class="sec-tag">晚报专属 · NBA 赛果与技战术复盘</span>
+        <span class="sec-tag">晚报专属 · 比赛、战术与球员分析</span>
       </div>
-      <div class="matchup-banner">今日赛果：勇士 105–103 逆转绝杀快船（最多落后 16 分） · 最新战绩：11–9（主场 9 连胜 / 9–1，客场 2–8） · 下一战：12 月 2 日 11:00 SGT 主场迎战爵士</div>
       <ul class="article-list">
         <li><strong>16 分大逆转！吉·桑托斯带伤接 Lendeborg 妙传 0.2 秒压哨上篮绝杀快船：</strong>勇士今日上午（11 月 30 日 09:30 SGT）在大通中心以 <strong>105–103</strong> 险胜快船，最后 20 分钟打出 <strong>49–32</strong> 攻势、末节最后 2 分钟轰出 6–0 收官，豪取主场 <strong>9 连胜</strong>并送给对手 7 连败。末节还剩 2 分 04 秒勇士以 99–103 落后，波杰姆斯基飙中三分、巴锡终场前 56.6 秒两罚一中追平至 103–103；终场前 2.5 秒边线球交由新秀 <strong>Yaxel Lendeborg</strong> 持球吸引克里斯·邓恩协防包夹，随即妙传假掩护溜底线（slip）空切的 <strong>Gui Santos</strong>（赛前因左膝酸痛出战成疑），桑托斯在终场前 <strong>0.2 秒</strong>出手压哨上篮绝杀。赛后 Lendeborg 透露老将<strong>霍福德（Al Horford）</strong>在暂停发球前专门提醒他“时间比你想象的充裕得多，足够运一两下观察协防”，而波杰姆斯基则坦言全队其实“完全跑错了科尔画的战术”，但依靠 Lendeborg 冷静阅读双人包夹与桑托斯敏锐空切完成绝杀。（<a href="https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261129_LAC@GS/" target="_blank" rel="noopener noreferrer">CBS Sports</a>，<a href="https://www.basketballnetwork.net/latest-news/yaxel-lendeborg-reveals-al-horfords-crucial-advice-in-warriors-win" target="_blank" rel="noopener noreferrer">Basketball Network</a>，<a href="https://bluemanhoop.com/yaxel-lendeborg-caps-bounce-back-performance-warriors-game-winning-play" target="_blank" rel="noopener noreferrer">Blue Man Hoop</a>）</li>
         <li><strong>技战术复盘：Lendeborg 与波杰姆斯基合砍 50 分，格林最后两回合 3 次防守立功与科尔关键换人：</strong>11 号秀 <strong>Yaxel Lendeborg</strong> 砍下全场最高的 <strong>26 分、8 篮板、6 助攻</strong>（18 投 10 中、三分 7 中 3、正负值 +6），终场前 3 分 55 秒命中反超三分助勇士全场首次领先；<strong>Brandin Podziemski</strong> 贡献 <strong>24 分</strong>（15 投 9 中、三分 10 中 5），<strong>Charles Bassey</strong> 12 投 8 中摘下 <strong>17 分 12 篮板</strong>（+8）连续 6 场上双，<strong>De'Anthony Melton</strong> 送出全场最高 <strong>9 助攻且 0 失误</strong>外加 6 篮板 2 抢断 1 盖帽。《体育画报》（SI）复盘指出决胜时刻两大胜因：一是<strong>德雷蒙德·格林</strong>在 103 平后的两个防守回合连续完成 3 次关键防守（先单防逼迫英格拉姆 20 英尺后仰偏出，自己传球失误后立即机敏利用未满犯规额度提前犯规打断快船反击，随后在终场前 5 秒高速补防干扰加兰突破上篮不中，助勇士本季关键时刻战绩升至 <strong>5 胜 1 负</strong>）；二是主帅<strong>科尔</strong>在最后 2 分 30 秒果断换回巴锡（单防顶住大洛佩斯背打并造犯规罚中追平分），并在最后 2.5 秒进攻回合用空切终结能力更强的桑托斯换下格林，直接促成绝杀。（<a href="https://www.si.com/nba/warriors/onsi/takeaways-from-warriors-win-over-clips-dray-s-3-defensive-plays-set-up-santos-game-winner-01m8n9crt1qj" target="_blank" rel="noopener noreferrer">Sports Illustrated — 战术复盘</a>，<a href="https://www.si.com/nba/scoreboard/clippers-vs-warriors-11-29-2026-1785" target="_blank" rel="noopener noreferrer">Sports Illustrated — Box Score</a>）</li>
@@ -786,7 +822,7 @@ tr.totals td {
 
     <footer class="colophon">
       <span>Evening Newspaper · Digital Edition</span>
-      <span>2026年11月30日（周一） · Generated 2026-11-30 20:03 SGT</span>
+      <span>2026年11月30日（周一） · Generated 2026-11-30 15:05 SGT</span>
     </footer>
   </article>
 </main>
