@@ -1,5 +1,18 @@
-# Newspaper · 个人资讯简报
+# Newspaper · Morning & Evening Newspaper
 
-- **默认入口（自动展示最新一期，顶部可切换早/晚报）**：https://jonathanzhuxh.github.io/Newspaper/
-- **早间简报直达**：https://jonathanzhuxh.github.io/Newspaper/morning.html
-- **晚间简报直达**：https://jonathanzhuxh.github.io/Newspaper/evening.html
+- **默认入口（自动展示最新一期，顶部可切换 Morning / Evening Newspaper）**：https://jonathanzhuxh.github.io/Newspaper/
+- **Morning Newspaper 直达**：https://jonathanzhuxh.github.io/Newspaper/morning.html
+- **Evening Newspaper 直达**：https://jonathanzhuxh.github.io/Newspaper/evening.html
+
+## 内容模块结构
+
+1. **运行日期、时间、生成时间**（报头日期栏）
+2. **气象状况**（新加坡天气、气温、24小时 PSI、1小时 PM2.5）
+3. **汇率信息**（SGD/CNY、SGD/USD 及较昨日涨跌幅）
+4. **本地新闻**
+5. **军队动态**
+6. **专题跟踪**
+7. **SpaceX**
+8. **全球航天**
+9. **金州勇士**
+10. **小嶋阳菜**

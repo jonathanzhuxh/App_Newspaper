@@ -3,21 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>新加坡早间新闻与专题简报 · 2026年11月30日</title>
+<meta name="description" content="Morning Newspaper — 新加坡早报、气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天、金州勇士与小嶋阳菜每日精选。">
+<title>Morning Newspaper · 2026年11月30日（周一）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
 <style>
-/* Utilitarian · News Brief | Morning Edition | Compact weather strip | Open-canvas hairlines | 0px radius */
+/* Broadsheet Newspaper · Morning Edition | Warm Newsprint | Editorial Rules | Multi-Column Flow */
 :root {
-  --paper: #FFFFFF;
-  --ink: #0F172A;
-  --ink2: #334155;
-  --mute: #475569;
-  --hair: #CBD5E1;
-  --accent: #1D4ED8;
-  --accent-text: #1E3A8A;
-  --accent-2: #0F766E;
+  --paper: #FAF7F0;
+  --paper-tint: #F1ECE1;
+  --ink: #161513;
+  --ink2: #2D2B27;
+  --mute: #5E5A52;
+  --rule: #161513;
+  --hair: #D4CDC0;
+  --accent: #8C1D18;
+  --accent-link: #1C4B82;
+  --up: #166534;
+  --up-bg: #E5F4EB;
+  --down: #991B1B;
+  --down-bg: #FCE8E8;
+  --flat: #5E5A52;
+  --flat-bg: #EAE4D8;
 }
 
 * {
@@ -28,52 +36,54 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px;
-  line-height: 1.65;
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
   -webkit-font-smoothing: antialiased;
 }
 
 .page {
-  padding: 44px clamp(24px, 9vw, 112px) 84px;
-  max-width: 1280px;
+  max-width: 1240px;
   margin: 0 auto;
+  padding: 24px clamp(18px, 4.5vw, 56px) 72px;
 }
 
+/* Top Utility Bar */
 .edition-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 18px;
-  margin-bottom: 28px;
+  gap: 14px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--hair);
   flex-wrap: wrap;
 }
 
 .edition-brand {
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mute);
 }
 
 .edition-switch {
   display: inline-flex;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rule);
 }
 
 .edition-tab {
   padding: 6px 14px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   text-decoration: none;
   color: var(--ink);
   background: var(--paper);
-  border-right: 1px solid var(--ink);
+  border-right: 1px solid var(--rule);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .edition-tab:last-child {
@@ -81,7 +91,7 @@ body {
 }
 
 .edition-tab:hover {
-  background: #F1F5F9;
+  background: var(--paper-tint);
   color: var(--ink);
 }
 
@@ -91,226 +101,532 @@ body {
   font-weight: 700;
 }
 
-.hero {
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 32px;
-  margin-bottom: 52px;
+/* Masthead */
+.masthead {
+  text-align: center;
+  padding: 6px 0 0;
 }
 
-h1 {
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 800;
-  margin: 0 0 12px;
-  text-wrap: balance;
+.masthead-kicker {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+h1.masthead-title {
+  font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0 0 18px;
   color: var(--ink);
 }
 
-.deck {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--mute);
-  margin: 0 0 24px;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-}
-
-.weather-head {
-  border-top: 1px solid var(--hair);
-  padding-top: 16px;
-}
-
-.weather-kicker {
+/* Module 1: Dateline Bar (运行日期、时间、生成时间) */
+.dateline-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 24px;
+  padding: 10px 0;
+  border-top: 3px double var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  text-align: left;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   font-size: 12px;
+  color: var(--ink2);
+}
+
+.dateline-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.dateline-item:nth-child(2) {
+  justify-content: center;
+}
+
+.dateline-item:nth-child(3) {
+  justify-content: flex-end;
+}
+
+.dateline-label {
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.dateline-val {
+  color: var(--ink);
   font-weight: 700;
+}
+
+/* Front-Page Utility Strip: Module 2 (Weather) + Module 3 (FX) */
+.front-strip {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 34px;
+}
+
+.strip-pane {
+  padding: 16px 0 18px;
+}
+
+.strip-weather {
+  padding-right: 26px;
+  border-right: 1px solid var(--hair);
+}
+
+.strip-fx {
+  padding-left: 26px;
+}
+
+.strip-kicker {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   color: var(--ink);
   margin-bottom: 12px;
-  letter-spacing: 0.04em;
+}
+
+.strip-kicker .rubric {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.strip-kicker .src-links {
+  font-weight: 400;
+  color: var(--mute);
 }
 
 .weather-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 16px;
+}
+
+.fx-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .metric-label {
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--mute);
   margin-bottom: 4px;
 }
 
 .metric-val {
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--accent-text);
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
   white-space: nowrap;
 }
 
+.fx-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(20px, 2.1vw, 25px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-delta {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 7px;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.fx-delta.up {
+  color: var(--up);
+  background: var(--up-bg);
+}
+
+.fx-delta.down {
+  color: var(--down);
+  background: var(--down-bg);
+}
+
+.fx-delta.flat {
+  color: var(--flat);
+  background: var(--flat-bg);
+}
+
+/* Newspaper Sections */
 .sec {
-  margin-bottom: 56px;
-  padding-top: 26px;
-  border-top: 1px solid var(--hair);
+  margin-bottom: 36px;
+  padding-top: 14px;
+  border-top: 2px solid var(--rule);
 }
 
-.sec-split {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--hair);
+  flex-wrap: wrap;
 }
 
-.col-left {
-  grid-column: 1 / 5;
+.sec-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
-.col-right {
-  grid-column: 5 / 13;
-}
-
-.col-full {
-  grid-column: 1 / 13;
+.sec-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
 }
 
 h2 {
-  font-size: clamp(22px, 2.3vw, 28px);
-  line-height: 1.25;
-  font-weight: 700;
+  font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.2;
+  font-weight: 900;
   margin: 0;
   color: var(--ink);
 }
 
-.sec-badge {
-  display: inline-block;
-  margin-top: 8px;
+.sec-tag {
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--mute);
 }
 
-p {
-  margin: 0 0 16px;
-  max-width: 68ch;
+/* Two-Section Broadsheet Spread (Modules 5 & 6) */
+.spread-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 36px;
+  border-top: 2px solid var(--rule);
+}
+
+.spread-two .sec {
+  border-top: none;
+  margin-bottom: 0;
+  padding-top: 14px;
+}
+
+.spread-two .sec:first-child {
+  padding-right: 28px;
+  border-right: 1px solid var(--hair);
+}
+
+.spread-two .sec:last-child {
+  padding-left: 28px;
+}
+
+/* Multi-Column Newspaper Article Flow */
+.news-columns {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  column-count: 2;
+  column-gap: 36px;
+  column-rule: 1px solid var(--hair);
+}
+
+.news-columns:has(> li:only-child) {
+  column-count: 1;
+}
+
+.news-columns li {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
   color: var(--ink2);
+  text-align: justify;
 }
 
-ul, ol {
-  margin: 0 0 16px;
-  padding-left: 20px;
-  max-width: 68ch;
-  color: var(--ink2);
+.news-columns li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
-li {
-  margin-bottom: 12px;
-}
-
-li strong {
+.news-columns li strong {
   color: var(--ink);
 }
 
+/* Front-Page Lead Story inside Module 4 */
+.news-lead > li:first-child:not(:only-child) {
+  column-span: all;
+  padding: 4px 0 18px;
+  margin-bottom: 20px;
+  border-bottom: 1.5px solid var(--rule);
+  font-size: 16px;
+}
+
+.news-lead > li:first-child:not(:only-child) > strong:first-child {
+  display: block;
+  font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+  font-size: clamp(20px, 2.3vw, 26px);
+  line-height: 1.32;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+/* Single-Column Brief List (for narrow spread panes) */
+.news-single {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-single li {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  text-align: justify;
+}
+
+.news-single li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.news-single li strong {
+  color: var(--ink);
+}
+
+/* Matchup / Scoreboard Banner */
+.matchup-banner {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 11px 16px;
+  border-left: 4px solid var(--accent);
+  background: var(--paper-tint);
+  margin-bottom: 18px;
+}
+
 a {
-  color: var(--accent-text);
+  color: var(--accent-link);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .tag-unverified {
-  font-size: 12px;
+  font-size: 11.5px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   color: #9A3412;
 }
 
+/* Editorial Tables */
 .table-wrap {
   overflow-x: auto;
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 13.5px;
+}
+
+thead tr {
+  background: var(--paper-tint);
 }
 
 th {
   text-align: left;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--mute);
-  border-bottom: 1.5px solid var(--ink);
-  padding: 10px 12px 10px 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  padding: 9px 10px;
   white-space: nowrap;
 }
 
 td {
   border-bottom: 1px solid var(--hair);
-  padding: 10px 12px 10px 0;
+  padding: 9px 10px;
   color: var(--ink2);
   white-space: nowrap;
   vertical-align: top;
 }
 
+tbody tr:hover {
+  background: rgba(241, 236, 225, 0.55);
+}
+
 td.note {
   white-space: normal;
-  min-width: 220px;
+  min-width: 200px;
 }
 
 td.num, th.num {
   text-align: right;
   font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 tr.totals td {
-  border-top: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
   font-weight: 700;
   color: var(--ink);
+  background: var(--paper-tint);
 }
 
 .table-caption {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--mute);
   margin-top: 8px;
 }
 
+/* Sources Colophon */
 .sources-list {
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
-  max-width: 78ch;
+  color: var(--mute);
+  margin: 0;
+  padding-left: 22px;
+  column-count: 2;
+  column-gap: 36px;
 }
 
-@media (max-width: 860px) {
+.sources-list li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+
+.colophon {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 3px double var(--rule);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 11.5px;
+  color: var(--mute);
+}
+
+@media (max-width: 960px) {
+  .dateline-bar {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .dateline-item:nth-child(2),
+  .dateline-item:nth-child(3) {
+    justify-content: flex-start;
+  }
+  .front-strip {
+    grid-template-columns: 1fr;
+  }
+  .strip-weather {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--hair);
+  }
+  .strip-fx {
+    padding-left: 0;
+  }
+  .spread-two {
+    grid-template-columns: 1fr;
+  }
+  .spread-two .sec:first-child {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 24px;
+    margin-bottom: 12px;
+  }
+  .spread-two .sec:last-child {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
   .weather-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .col-left, .col-right {
-    grid-column: 1 / 13;
+  .news-columns,
+  .sources-list {
+    column-count: 1;
   }
 }
 </style>
 </head>
 <body>
 <main class="page">
-  <nav class="edition-bar" aria-label="简报版本切换">
-    <div class="edition-brand">SINGAPORE &amp; SPECIAL TOPICS DAILY BRIEF</div>
+  <nav class="edition-bar" aria-label="Newspaper edition switcher">
+    <div class="edition-brand">SINGAPORE DAILY BROADSHEET · PERSONAL EDITION</div>
     <div class="edition-switch">
-      <a href="morning.html" class="edition-tab active" aria-current="page">早间简报 · 08:00</a>
-      <a href="evening.html" class="edition-tab">晚间简报 · 20:00</a>
+      <a href="morning.html" class="edition-tab active" aria-current="page">Morning Newspaper · 08:00</a>
+      <a href="evening.html" class="edition-tab">Evening Newspaper · 20:00</a>
     </div>
   </nav>
 
-  <header class="hero">
-    <h1>新加坡早间新闻与专题简报 · 2026年11月30日</h1>
-    <p class="deck">信息窗口：2026年11月29日 20:00 – 11月30日 08:00 SGT（小嶋阳菜动态：11月29日 08:00 – 11月30日 08:00 SGT） · 生成时间：08:12 SGT</p>
-    <div class="weather-head">
-      <div class="weather-kicker">气象状况 · 新加坡（<a href="https://www.nea.gov.sg/" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a>）</div>
+  <header class="masthead">
+    <div class="masthead-kicker">MORNING EDITION · SINGAPORE &amp; GLOBAL DISPATCH</div>
+    <h1 class="masthead-title">Morning Newspaper</h1>
+    <!-- 模块 1：运行日期、时间、生成时间 -->
+    <div class="dateline-bar" aria-label="发行日期与时间信息">
+      <div class="dateline-item">
+        <span class="dateline-label">运行日期</span>
+        <span class="dateline-val">2026年11月30日（周一）</span>
+      </div>
+      <div class="dateline-item">
+        <span class="dateline-label">运行时间</span>
+        <span class="dateline-val">11-29 20:00 – 11-30 08:00 SGT</span>
+      </div>
+      <div class="dateline-item">
+        <span class="dateline-label">生成时间</span>
+        <span class="dateline-val">2026-11-30 08:12 SGT</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
+  <section class="front-strip" aria-label="气象状况与汇率信息">
+    <div class="strip-pane strip-weather">
+      <div class="strip-kicker">
+        <span><span class="rubric">02</span>气象状况 · 新加坡</span>
+        <span class="src-links"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
+      </div>
       <div class="weather-strip">
         <div>
           <div class="metric-label">今日天气</div>
@@ -330,15 +646,38 @@ tr.totals td {
         </div>
       </div>
     </div>
-  </header>
 
-  <section class="sec sec-split">
-    <div class="col-left">
-      <h2>本地重要新闻</h2>
+    <div class="strip-pane strip-fx">
+      <div class="strip-kicker">
+        <span><span class="rubric">03</span>汇率信息</span>
+        <span class="src-links"><a href="https://wise.com/us/currency-converter/sgd-to-cny-rate/history" target="_blank" rel="noopener noreferrer">Wise</a> · 中间价</span>
+      </div>
+      <div class="fx-strip">
+        <div>
+          <div class="metric-label">SGD / CNY</div>
+          <div class="fx-val">5.1546</div>
+          <span class="fx-delta down">较昨日 ▼ -0.03%</span>
+        </div>
+        <div>
+          <div class="metric-label">SGD / USD</div>
+          <div class="fx-val">0.7747</div>
+          <span class="fx-delta down">较昨日 ▼ -0.01%</span>
+        </div>
+      </div>
     </div>
-    <div class="col-right">
-      <ul>
-                <li><strong>[榜鹅社区] 苏芒巷第 232C 座夜间喊叫扰民惊动警方：</strong>据 Mothership 引述《新明日报》11 月 29 日 21:34 SGT 报道，榜鹅苏芒巷（Sumang Lane）第 232C 座一名 48 岁居民投诉，过去约 6 个月来 9 楼一名女住户几乎每晚 22:00–23:00 及凌晨 04:00–05:00 大声喊叫唱歌，每次持续约 10 分钟，严重影响邻里作息，居民已多次报警求助（<a href="https://mothership.sg/2026/11/punggol-neighbour-sings-loudly/" target="_blank" rel="noopener noreferrer">Mothership</a>）。</li>
+  </section>
+
+  <!-- 模块 4：本地新闻 -->
+  <section class="sec" id="local-news">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">04</span>
+        <h2>本地新闻</h2>
+      </div>
+      <span class="sec-tag">SINGAPORE LOCAL</span>
+    </div>
+    <ul class="news-columns news-lead">
+      <li><strong>[榜鹅社区] 苏芒巷第 232C 座夜间喊叫扰民惊动警方：</strong>据 Mothership 引述《新明日报》11 月 29 日 21:34 SGT 报道，榜鹅苏芒巷（Sumang Lane）第 232C 座一名 48 岁居民投诉，过去约 6 个月来 9 楼一名女住户几乎每晚 22:00–23:00 及凌晨 04:00–05:00 大声喊叫唱歌，每次持续约 10 分钟，严重影响邻里作息，居民已多次报警求助（<a href="https://mothership.sg/2026/11/punggol-neighbour-sings-loudly/" target="_blank" rel="noopener noreferrer">Mothership</a>）。</li>
         <li><strong>《海峡时报》总编辑何伟明将于 2027 年 3 月底卸任：</strong>新报业媒体（SPH Media）11 月 30 日 08:00 SGT 宣布，自 2022 年 10 月掌舵《海峡时报》逾 4 年的总编辑何伟明（Jaime Ho）将于 2027 年 3 月 31 日卸任，继任者将适时公布；其任内推动编辑室数字化转型，并于 2026 年 8 月 1 日委任 Karamjit Kaur 出任执行编辑（<a href="https://www.straitstimes.com/singapore/jaime-ho-to-step-down-as-st-editor" target="_blank" rel="noopener noreferrer">The Straits Times</a>）。</li>
         <li><strong>CNA Verify 核查揭台湾中天新闻逾 180 条视频散播涉新不实信息：</strong>CNA 11 月 30 日 06:00 SGT 发布调查报道，指出台湾中天新闻（CTi News）过去发布逾 180 条涉新加坡视频，大量搬运社媒未经查证传言或曲解真实事件，并对黄循财总理及新加坡制度进行失实报道与人身攻击（<a href="https://www.channelnewsasia.com/singapore/cti-news-taiwan-falsehoods-lawrence-wong-6587296" target="_blank" rel="noopener noreferrer">CNA</a>）。</li>
         <li><strong>KKH 青少年情绪压力相关躯体疼痛急诊比例升至 17%：</strong>《海峡时报》11 月 30 日 06:00 SGT 报道，竹脚妇幼医院（KKH）儿童急诊部每月接诊约 2,000 名 10 至 18 岁患者，资深顾问医生 Angelina Ang 披露约 17% 青少年就诊呈现学业压力、家庭冲突或霸凌引发的心因性腹痛、头痛与胸痛，较 2023 年约 12% 明显攀升（<a href="https://www.straitstimes.com/singapore/health/rising-share-of-youth-seen-at-kkh-childrens-emergency-for-physical-issues-linked-to-stress" target="_blank" rel="noopener noreferrer">The Straits Times</a>）。</li>
@@ -349,75 +688,103 @@ tr.totals td {
         <li><strong>自然爱好者夜间发现 1950 年来首只雄性巨蜻蜓及本岛首笔纯白蜻蜓：</strong>《海峡时报》11 月 30 日 05:00 SGT 报道，《Nature In Singapore》期刊 10 月收录两项夜间新记录——8 月在旧汤申路上段公园连道发现自 1950 年以来首只雄性巨晏蜓（翼展 14 厘米，现存最重蜻蜓物种），以及 7 月在双溪加株录得本岛首笔白灰蜻目击（<a href="https://www.straitstimes.com/singapore/environment/chasing-dragons-wildlife-enthusiasts-make-night-time-discoveries-of-rare-dragonflies" target="_blank" rel="noopener noreferrer">The Straits Times</a>）。</li>
         <li><strong>本地导演洪玉玉受访谈历时十余年将童年经历搬上银幕《Ah Girl》：</strong>CNA 11 月 30 日 07:12 SGT 报道，新加坡电影人洪玉玉（Priscilla Ang）分享耗时十余年完成剧情片《Ah Girl》的创作过程，探讨如何借电影作品直面父母离异的成长伤痛并实现疗愈（<a href="https://www.channelnewsasia.com/women/ah-girl-director-ang-geck-geck-childhood-film-6583261" target="_blank" rel="noopener noreferrer">CNA</a>）。</li>
         <li><strong>武吉班让 23 岁失踪青年已平安寻获：</strong>《海峡时报》11 月 30 日 06:12 SGT 更新警方通告，确认 11 月 29 日下午 2 时在武吉班让 Jelebu Rd 第 8 座一带失踪的 23 岁男子 Kang Keat Hong 已被寻获（<a href="https://www.straitstimes.com/singapore/missing-man-23-last-seen-in-bukit-panjang-on-nov-29" target="_blank" rel="noopener noreferrer">The Straits Times</a>）。</li>
-      </ul>
-    </div>
+    </ul>
   </section>
 
-  <section class="sec sec-split">
-    <div class="col-left">
-      <h2>重大工程跟踪</h2>
-    </div>
-    <div class="col-right">
-      <ul>
-                <li><strong>暂无新增动态：</strong>昨晚 20:00 至今早 08:00（SGT），陆路交通管理局（LTA）、市区重建局（URA）、海事及港务管理局（MPA）、公用事业局（PUB）及本地主流媒体未发布新的地铁/轻轨、南北交通廊道、巴士车队、巴耶利峇空军基地迁移、长岛计划、南部濒水区或大士港工程招标与建设进展（大士港二期已于 11-20 动工、TEL5 与 DTL3e 维持 12-26 通车预期，丹那美拉海岸路扩建正处 GeBiz 招标期）。</li>
+  <!-- 模块 5：军队动态 + 模块 6：专题跟踪 -->
+  <div class="spread-two">
+    <section class="sec" id="military">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">05</span>
+          <h2>军队动态</h2>
+        </div>
+        <span class="sec-tag">DEFENCE &amp; SAF</span>
+      </div>
+      <ul class="news-single">
+        <li><strong>暂无新增动态：</strong>昨晚 20:00 至今早 08:00（SGT），新加坡国防部（MINDEF）及陆海空三军未发布新的装备采购、列装、升级或双边/多边演训新闻（第七届女性军训营已于 11-29 闭幕；例行实弹射击安全通告自今起进入 11-30 至 12-07 周期，详见 <a href="https://www.mindef.gov.sg/" target="_blank" rel="noopener noreferrer">MINDEF</a>）。</li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec sec-split">
-    <div class="col-left">
-      <h2>军队动态跟踪</h2>
-    </div>
-    <div class="col-right">
-      <ul>
-                <li><strong>暂无新增动态：</strong>昨晚 20:00 至今早 08:00（SGT），新加坡国防部（MINDEF）及陆海空三军未发布新的装备采购、列装、升级或双边/多边演训新闻（第七届女性军训营已于 11-29 闭幕；例行实弹射击安全通告自今起进入 11-30 至 12-07 周期，详见 <a href="https://www.mindef.gov.sg/" target="_blank" rel="noopener noreferrer">MINDEF</a>）。</li>
+    <section class="sec" id="special-topics">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-num">06</span>
+          <h2>专题跟踪</h2>
+        </div>
+        <span class="sec-tag">SPECIAL TOPICS</span>
+      </div>
+      <ul class="news-single">
+        <li><strong>暂无新增动态：</strong>昨晚 20:00 至今早 08:00（SGT），陆路交通管理局（LTA）、市区重建局（URA）、海事及港务管理局（MPA）、公用事业局（PUB）及本地主流媒体未发布新的地铁/轻轨、南北交通廊道、巴士车队、巴耶利峇空军基地迁移、长岛计划、南部濒水区或大士港工程招标与建设进展（大士港二期已于 11-20 动工、TEL5 与 DTL3e 维持 12-26 通车预期，丹那美拉海岸路扩建正处 GeBiz 招标期）。</li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="sec sec-split">
-    <div class="col-left">
-      <h2>SpaceX动态跟踪</h2>
+  <!-- 模块 7：SpaceX -->
+  <section class="sec" id="spacex">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">07</span>
+        <h2>SpaceX</h2>
+      </div>
+      <span class="sec-tag">STARSHIP &amp; FALCON</span>
     </div>
-    <div class="col-right">
-      <ul>
-                <li><strong>Falcon 9 · Cygnus XL（NG-25）成功升空并展开太阳翼奔赴 ISS：</strong>美东 11 月 29 日 10:47:23（<strong>SGT 11 月 29 日 23:47:23</strong>），猎鹰 9 号从卡纳维拉尔角 SLC-40 成功发射诺斯罗普·格鲁曼升级版 <strong>Cygnus XL（S.S. James "Jim" A. Lovell）</strong> 货运飞船，携约 11,000 磅科研与生活物资飞往国际空间站；一级助推器于升空约 7 分 51 秒后顺利垂直降落卡角 LZ-40 着陆区。NASA 于 <strong>SGT 11 月 30 日 04:16</strong> 通报飞船已顺利展开太阳翼并正常轨道飞行，计划美东 12 月 1 日 02:35（SGT 15:35）对接空间站（<a href="https://www.spacex.com/launches/ng25" target="_blank" rel="noopener noreferrer">SpaceX</a>，<a href="https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-deploys-solar-arrays-and-orbits-earth-toward-station/" target="_blank" rel="noopener noreferrer">NASA</a>，<a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25" target="_blank" rel="noopener noreferrer">Space.com</a>，<a href="https://spacepolicyonline.com/news/whats-happening-in-space-policy-november-29-december-5-2026/" target="_blank" rel="noopener noreferrer">SpacePolicyOnline</a>）。</li>
+    <ul class="news-columns">
+      <li><strong>Falcon 9 · Cygnus XL（NG-25）成功升空并展开太阳翼奔赴 ISS：</strong>美东 11 月 29 日 10:47:23（<strong>SGT 11 月 29 日 23:47:23</strong>），猎鹰 9 号从卡纳维拉尔角 SLC-40 成功发射诺斯罗普·格鲁曼升级版 <strong>Cygnus XL（S.S. James "Jim" A. Lovell）</strong> 货运飞船，携约 11,000 磅科研与生活物资飞往国际空间站；一级助推器于升空约 7 分 51 秒后顺利垂直降落卡角 LZ-40 着陆区。NASA 于 <strong>SGT 11 月 30 日 04:16</strong> 通报飞船已顺利展开太阳翼并正常轨道飞行，计划美东 12 月 1 日 02:35（SGT 15:35）对接空间站（<a href="https://www.spacex.com/launches/ng25" target="_blank" rel="noopener noreferrer">SpaceX</a>，<a href="https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-deploys-solar-arrays-and-orbits-earth-toward-station/" target="_blank" rel="noopener noreferrer">NASA</a>，<a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25" target="_blank" rel="noopener noreferrer">Space.com</a>，<a href="https://spacepolicyonline.com/news/whats-happening-in-space-policy-november-29-december-5-2026/" target="_blank" rel="noopener noreferrer">SpacePolicyOnline</a>）。</li>
         <li><strong>Falcon 9 · USSF-380 最新窗口顺延至今日 12:22 SGT（Go）：</strong>自加州范登堡太空军基地 SLC-4E 发射的美国太空军 <strong>USSF-380</strong> 任务（27 飞老箭 B1082，计划着陆 <em>Of Course I Still Love You</em> 无人船），经窗口微调后最新瞄准 <strong>今日（11 月 30 日）12:22:05 SGT</strong>（04:22:05 UTC / 美西 11-29 20:22:05 PST），状态为 Go（<a href="https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=15" target="_blank" rel="noopener noreferrer">Launch Library 2</a>，<a href="https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/" target="_blank" rel="noopener noreferrer">Spaceflight Now</a>，<a href="https://www.reddit.com/r/spacex/comments/1y6kf7d/rspacex_ussf380_official_launch_discussion/" target="_blank" rel="noopener noreferrer">Reddit r/spacex</a> <span class="tag-unverified">[未经证实，仅供参考]</span>）。后续待发任务：NROL-132（SGT 12-03 04:30，SLC-4E，TBC）及 CHORUS（SGT 12-04 20:55，SLC-40，Go）。</li>
         <li><strong>Starship 深度追踪 · Flight 16（B23/S43）移出 FAA 12 月简报清单，LC-39A 首飞面临顺延压力：</strong>据 Starship Desk 汇总 FAA ATO（AJR-1800）11 月 25 日 CADENA 运营规划简报，先前于 10 月至 11 月初列入 12 月 10 日（NET Dec 10）的 <strong>Flight 16（Starlink 30-1，配对 Booster 23 / Ship 43）</strong> 已被移出近期高优先级发射清单且未给出新目标日期；追踪社区就 Flight 16 留守 Starbase Pad 2 抑或启用佛州 LC-39A 仍存争论，主流评估认为佛州 39A 首飞受地面验收与年末假期影响或顺延至 2027 年一季度（<a href="https://starshipdesk.com/flights/F16/" target="_blank" rel="noopener noreferrer">Starship Desk F16</a>，<a href="https://www.reddit.com/r/SpaceXLounge/comments/1y23qbm/is_a_39a_starship_launch_by_the_end_of_2026_still/" target="_blank" rel="noopener noreferrer">Reddit r/SpaceXLounge</a> <span class="tag-unverified">[未经证实，仅供参考]</span>）。</li>
         <li><strong>Starship 深度追踪 · Block 3 箭体流水线、Raptor 3 装机与低温测试：</strong>继 Flight 15（Block 3 + Raptor 3）11-14 实现 Ship 42 首次轨道级塔架捕获后，<strong>Ship 43</strong> 正于 Starbase Mega Bay 2 内安装 Raptor 3 发动机（已知最高序列号已达 291）；下一批次 <strong>Booster 24</strong>（11-23）与 <strong>Ship 44</strong>（11-20）均在 Massey's 试验场完成低温压力测试（Cryo/Proof）；<strong>Booster 25</strong> 于 11-25 在 Mega Bay 1 完成最新舱段合体，<strong>Ship 46</strong> 共底穹顶段亦进驻 Mega Bay 2 总装（<a href="https://starshipdesk.com/raptor/" target="_blank" rel="noopener noreferrer">Starship Desk Raptor</a>，<a href="https://starshipdesk.com/sites/" target="_blank" rel="noopener noreferrer">Starship Desk Sites</a>，<a href="https://starshipdesk.com/pipeline/" target="_blank" rel="noopener noreferrer">Starship Desk Pipeline</a> <span class="tag-unverified">[未经证实，仅供参考]</span>）。</li>
         <li><strong>Starbase 封路与跨州发射台建设（Pad 1 / McGregor / 佛州 / 路州）：</strong>Starbase Events 截至美中 11-29 17:56（<strong>SGT 11-30 07:56</strong>）显示，4 号州际公路与 Boca Chica 海滩维持开放且未来 7 天（11-29 至 12-05）无封路公告；社区目击 <strong>Starbase Pad 1</strong> 其中一支捕获“筷子”臂仍完全包裹在脚手架中且旧滑轮系统尚待拆改。德州 McGregor 试车场维持 Raptor 3 高频试车，佛州 <strong>LC-39A</strong>、卡角 <strong>SLC-37A/B</strong>、Roberts Road 厂房及路易斯安那 Vermilion Parish 基地均在持续施工（<a href="https://www.starbaseevents.com/road-closures" target="_blank" rel="noopener noreferrer">Starbase Events</a>，<a href="https://starshipdesk.com/florida/" target="_blank" rel="noopener noreferrer">Starship Desk Florida</a> <span class="tag-unverified">[未经证实，仅供参考]</span>）。</li>
-      </ul>
-    </div>
+    </ul>
   </section>
 
-  <section class="sec sec-split">
-    <div class="col-left">
-      <h2>全球航天动态（排除SpaceX）</h2>
+  <!-- 模块 8：全球航天 -->
+  <section class="sec" id="global-space">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">08</span>
+        <h2>全球航天</h2>
+      </div>
+      <span class="sec-tag">GLOBAL AEROSPACE · EX-SPACEX</span>
     </div>
-    <div class="col-right">
-      <ul>
-                <li><strong>神舟二十三号凌晨成功着陆东风着陆场，巴基斯坦首位航天员圆满返地：</strong>神舟二十三号飞船于 <strong>SGT 11 月 29 日 23:42</strong>（15:42 UTC）撤离天宫空间站，并在约 5.5 小时后于 <strong>今日（11 月 30 日）05:21 SGT</strong>（美东 11-29 16:21 / 21:21 UTC）顺利着陆内蒙古东风着陆场。此次乘神舟二十三号返回的有驻留约 189 天的指令长张智渊与香港首位载荷专家黎家盈（Lai Ka-ying），以及此前随神舟二十四号上行短期驻留的巴基斯坦空军飞行员 <strong>Muhammad Zeeshan Ali</strong>（首位进入太空及到访天宫的巴基斯坦人）；原乘组航天员朱杨柱留轨执行中国首个一年期空间站驻留任务（<a href="https://www.space.com/space-exploration/human-spaceflight/pakistan-astronaut-returns-earth-from-tiangong-space-station-china-shenzhou-23-mission" target="_blank" rel="noopener noreferrer">Space.com</a>，<a href="https://www.channelnewsasia.com/east-asia/chinas-shenzhou-23-spacecraft-carrying-pakistani-astronaut-begins-journey-back-earth-6590936" target="_blank" rel="noopener noreferrer">CNA</a>，<a href="https://spacepolicyonline.com/news/whats-happening-in-space-policy-november-29-december-5-2026/" target="_blank" rel="noopener noreferrer">SpacePolicyOnline</a>，<a href="https://www.thehindu.com/sci-tech/science/chinas-shenzhou-23-spacecraft-with-pakistani-astronaut-returns-safely-state-media/article71759342.ece" target="_blank" rel="noopener noreferrer">The Hindu</a>）。</li>
+    <ul class="news-columns">
+      <li><strong>神舟二十三号凌晨成功着陆东风着陆场，巴基斯坦首位航天员圆满返地：</strong>神舟二十三号飞船于 <strong>SGT 11 月 29 日 23:42</strong>（15:42 UTC）撤离天宫空间站，并在约 5.5 小时后于 <strong>今日（11 月 30 日）05:21 SGT</strong>（美东 11-29 16:21 / 21:21 UTC）顺利着陆内蒙古东风着陆场。此次乘神舟二十三号返回的有驻留约 189 天的指令长张智渊与香港首位载荷专家黎家盈（Lai Ka-ying），以及此前随神舟二十四号上行短期驻留的巴基斯坦空军飞行员 <strong>Muhammad Zeeshan Ali</strong>（首位进入太空及到访天宫的巴基斯坦人）；原乘组航天员朱杨柱留轨执行中国首个一年期空间站驻留任务（<a href="https://www.space.com/space-exploration/human-spaceflight/pakistan-astronaut-returns-earth-from-tiangong-space-station-china-shenzhou-23-mission" target="_blank" rel="noopener noreferrer">Space.com</a>，<a href="https://www.channelnewsasia.com/east-asia/chinas-shenzhou-23-spacecraft-carrying-pakistani-astronaut-begins-journey-back-earth-6590936" target="_blank" rel="noopener noreferrer">CNA</a>，<a href="https://spacepolicyonline.com/news/whats-happening-in-space-policy-november-29-december-5-2026/" target="_blank" rel="noopener noreferrer">SpacePolicyOnline</a>，<a href="https://www.thehindu.com/sci-tech/science/chinas-shenzhou-23-spacecraft-with-pakistani-astronaut-returns-safely-state-media/article71759342.ece" target="_blank" rel="noopener noreferrer">The Hindu</a>）。</li>
         <li><strong>美参众两院今日复会，临近 12 月 11 日持续决议大限聚焦 NASA 拨款：</strong>SpacePolicyOnline 于 <strong>SGT 11 月 30 日 02:38</strong> 刊发本周空间政策动向指出，美国国会两院今日起复会，距离现行临时持续决议（CR）于 <strong>12 月 11 日</strong> 到期仅余不足两周；面对 2027 财年国防授权法案（NDAA）收官及政府停摆风险，国会在正式拨款法案与新一轮 CR（含白宫对 NASA 等项追加预算诉求）间面临关键抉择（<a href="https://spacepolicyonline.com/news/whats-happening-in-space-policy-november-29-december-5-2026/" target="_blank" rel="noopener noreferrer">SpacePolicyOnline</a>）。</li>
         <li><strong>全球近期非 SpaceX 发射排期速览：</strong>据 Launch Library 2 截至 11 月 30 日 08:00 SGT 实时清单，接下来重要发射包括中科宇航力箭一号（Kinetica-1，南海 4 号海上发射场，瞄准 <strong>SGT 12 月 1 日 09:45</strong>，Go）、航天科工快舟十一号（12 月 2 日 19:55 SGT，Go）及阿丽亚娜航天公司 Ariane 62 发射 Metop-SG B1 卫星（SGT 12 月 18 日 08:36，Go）（<a href="https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=15" target="_blank" rel="noopener noreferrer">Launch Library 2</a>）。</li>
-      </ul>
-    </div>
+    </ul>
   </section>
 
-  <section class="sec">
-    <div class="sec-split" style="margin-bottom: 20px;">
-      <div class="col-left">
-        <h2>小嶋阳菜动态</h2>
-        <span class="sec-badge">早报专属 · Her lip to 与风评追踪</span>
+  <!-- 模块 9：金州勇士 -->
+  <section class="sec" id="warriors">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">09</span>
+        <h2>金州勇士</h2>
       </div>
-      <div class="col-right">
-        <ul>
-                  <li><strong>产后圣诞造型大片连日登媒获赞“状态惊艳”：</strong>11 月 7 日官宣婚讯与第一胎出生的小嶋阳菜（38 岁），于 11 月 29 日前在 Instagram（@nyanchan22）发布「Dreaming of a White Christmas」修身白色针织与黑灰系节日穿搭；ENCOUNT 11 月 29 日发文报道日网反响热烈，大批网友赞叹“完全看不出是产后妈妈”、“优雅闪耀如初”（<a href="https://encount.press/archives/1107155/" target="_blank" rel="noopener noreferrer">ENCOUNT</a>）。</li>
+      <span class="sec-tag">NBA · GOLDEN STATE WARRIORS</span>
+    </div>
+    <div class="matchup-banner">赛前前瞻：今日 09:30 SGT 主场迎战洛杉矶快船（大通中心） · 赛前战绩：10–9（主场 8 连胜） · 斯蒂芬·库里继续因右腹斜肌撕裂缺阵</div>
+    <ul class="news-columns">
+      <li><strong>今日 09:30 SGT 主场对阵快船，冲击主场 9 连胜：</strong>截至早报截稿（08:00 SGT），金州勇士尚未开赛，将于上午 09:30 SGT 在大通中心迎战洛杉矶快船；斯蒂芬·库里（右腹斜肌撕裂）、吉米·巴特勒、摩西·穆迪与波尔津吉斯继续缺阵，完整赛果与技术统计将于 <strong>Evening Newspaper</strong> 复盘。</li>
+    </ul>
+    
+  </section>
+
+  <!-- 模块 10：小嶋阳菜 -->
+  <section class="sec" id="kojima-haruna">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">10</span>
+        <h2>小嶋阳菜</h2>
+      </div>
+      <span class="sec-tag">HER LIP TO &amp; REVIEWS</span>
+    </div>
+    <ul class="news-columns">
+      <li><strong>产后圣诞造型大片连日登媒获赞“状态惊艳”：</strong>11 月 7 日官宣婚讯与第一胎出生的小嶋阳菜（38 岁），于 11 月 29 日前在 Instagram（@nyanchan22）发布「Dreaming of a White Christmas」修身白色针织与黑灰系节日穿搭；ENCOUNT 11 月 29 日发文报道日网反响热烈，大批网友赞叹“完全看不出是产后妈妈”、“优雅闪耀如初”（<a href="https://encount.press/archives/1107155/" target="_blank" rel="noopener noreferrer">ENCOUNT</a>）。</li>
         <li><strong>表参道 HOLIDAY 2026 先行会今转自由入场、LATTEST 联名咖啡今日收官：</strong>Her lip to「HOLIDAY 2026 "Dreaming of a White Christmas"」东京表参道旗舰店 House of Herme 先行发售会（11-28 至 12-02）于 11 月 29 日结束预约制阶段，<strong>今日（11 月 30 日）起转为全天自由入场</strong>；同步配合美容液唇膏「LIP TO LOVE SERUM」在表参道 <strong>LATTEST</strong> 开设的限定主题咖啡快闪活动亦于<strong>今日（11 月 30 日）迎来最终营业日</strong>（<a href="https://prtimes.jp/main/html/rd/p/000000197.000074953.html" target="_blank" rel="noopener noreferrer">PR TIMES</a>，<a href="https://trepo.jp/trip/365009/" target="_blank" rel="noopener noreferrer">Trepo</a>，<a href="https://shibuya.reload.co.jp/zh/content/34/" target="_blank" rel="noopener noreferrer">reload</a>）。</li>
         <li><strong>AKB48「献给 M.T.」复刻公演 11-29 开幕，媒体重温小嶋阳菜初代舞台：</strong>11 月 29 日，AKB48 剧场时隔约 8 年半重启 Team A 7th Stage「M.T.に捧ぐ」复刻公演（16 名现役成员担纲）；日刊エンタメクリップ等日媒在 11-29 晚间首日战报中再度回顾 2016 年原版公演阵容与小嶋阳菜时期的经典记忆（<a href="https://entameclip.com/news/495634/" target="_blank" rel="noopener noreferrer">日刊エンタメクリップ</a>）。</li>
         <li><strong>真实口碑与消费风评深度拆解（美妆口碑稳健、服饰品控两极）：</strong>截至 11 月 30 日清晨，Her lip to BEAUTY 乐天官方店评分为 <strong>4.66 分（329 条，较昨日增 2 条 5 星好评）</strong>，好评集中于礼盒精致感、护发柔顺与发货快；LIPS 与 @cosme 上，主力单品「LIP TO LOVE SERUM」（3,300 日元）与身体乳「SENSUAL RICH BODY CREAM」（4,300 日元）获高保湿、显气色好评，但消费者亦直指<strong>软管挤出费力、金属头碰牙微凉刺激</strong>与部分新品香气偏淡。服饰主线在 netshopQ 累计 <strong>4,284 条评价（3.77 分）</strong>中呈现鲜明分化：忠实客群高度认可小嶋阳菜担任 CCO 延续的显瘦剪裁与品牌世界观，但批评声音同样集中于<strong>高单价下的缝线瑕疵、同尺码个体差异偏大、初期不良换货流程繁琐及仅发自动发货邮件</strong>等（<a href="https://review.rakuten.co.jp/review/review/rd/0_423937_423937_0/" target="_blank" rel="noopener noreferrer">楽天市場</a>，<a href="https://lipscosme.com/brands/39808" target="_blank" rel="noopener noreferrer">LIPS</a>，<a href="https://www.cosme.net/products/10292212/" target="_blank" rel="noopener noreferrer">@cosme</a>，<a href="https://www.netshopq.com/shops/d1360ef5d5f35a3d7fe6bf59b8fe115a/comments" target="_blank" rel="noopener noreferrer">netshopQ</a>）。</li>
-        </ul>
-      </div>
-    </div>
+    </ul>
     <div class="table-wrap">
       <table>
         <thead>
@@ -428,7 +795,7 @@ tr.totals td {
           </tr>
         </thead>
         <tbody>
-                    <tr>
+          <tr>
             <td>楽天市場 · Her lip to BEAUTY 官方店</td>
             <td class="num">4.66 分 · 329 条</td>
             <td class="note">11-29 及 11-30 均新增 5 星好评：包装箱精致有安全感、发膜/护发香气出众且顺滑、发货迅捷；少数评价提及仅发自动邮件通知。</td>
@@ -459,10 +826,16 @@ tr.totals td {
     </div>
   </section>
 
-  <section class="sec">
-    <h2>Sources</h2>
+  <section class="sec" id="sources">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <span class="sec-num">REF</span>
+        <h2>Sources</h2>
+      </div>
+      <span class="sec-tag">INDEX &amp; CITATIONS</span>
+    </div>
     <ol class="sources-list">
-            <li>NEA / Data.gov.sg — <a href="https://www.nea.gov.sg/" target="_blank" rel="noopener noreferrer">Singapore 24-hour Forecast, PSI &amp; PM2.5 Real-Time Readings (30 Nov 2026)</a></li>
+      <li>NEA / Data.gov.sg — <a href="https://www.nea.gov.sg/" target="_blank" rel="noopener noreferrer">Singapore 24-hour Forecast, PSI &amp; PM2.5 Real-Time Readings (30 Nov 2026)</a></li>
       <li>Mothership — <a href="https://mothership.sg/2026/11/punggol-neighbour-sings-loudly/" target="_blank" rel="noopener noreferrer">Punggol resident complains neighbour sings &amp; shouts loudly every night</a></li>
       <li>The Straits Times — <a href="https://www.straitstimes.com/singapore/jaime-ho-to-step-down-as-st-editor" target="_blank" rel="noopener noreferrer">Jaime Ho to step down as ST Editor on March 31, 2027</a></li>
       <li>CNA — <a href="https://www.channelnewsasia.com/singapore/cti-news-taiwan-falsehoods-lawrence-wong-6587296" target="_blank" rel="noopener noreferrer">Distorted ‘facts’, personal attacks – how Taiwan’s CTi News spreads falsehoods about Singapore</a></li>
@@ -499,8 +872,15 @@ tr.totals td {
       <li>netshopQ — <a href="https://www.netshopq.com/shops/d1360ef5d5f35a3d7fe6bf59b8fe115a/comments" target="_blank" rel="noopener noreferrer">Her lip to ショップ口コミ・評判（4,284件）</a></li>
       <li>株探（Kabutan） — <a href="https://kabutan.jp/stock/?code=5892" target="_blank" rel="noopener noreferrer">ｙｕｔｏｒｉ（5892）基本情報・株価推移</a></li>
       <li>みんかぶ（Minkabu） — <a href="https://minkabu.jp/stock/5892/daily_bar" target="_blank" rel="noopener noreferrer">ｙｕｔｏｒｉ（5892）日足・株価データ</a></li>
+      <li>Wise — <a href="https://wise.com/us/currency-converter/sgd-to-cny-rate/history" target="_blank" rel="noopener noreferrer">SGD to CNY Mid-Market Exchange Rate &amp; Daily Change (30 Nov 2026)</a></li>
+      <li>Wise — <a href="https://wise.com/us/currency-converter/sgd-to-usd-rate/history" target="_blank" rel="noopener noreferrer">SGD to USD Mid-Market Exchange Rate &amp; Daily Change (30 Nov 2026)</a></li>
     </ol>
   </section>
+
+  <footer class="colophon">
+    <span>Morning Newspaper · Singapore Daily Broadsheet</span>
+    <span>2026年11月30日（周一） · Generated 2026-11-30 08:12 SGT</span>
+  </footer>
 </main>
 </body>
 </html>
