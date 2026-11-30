@@ -3,29 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Evening Newspaper — 新加坡晚报、气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天、金州勇士与小嶋阳菜每日精选。">
+<meta name="description" content="Evening Newspaper — 新加坡电子晚报：气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与金州勇士。">
 <title>Evening Newspaper · {{RUN_DATE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Broadsheet Newspaper · Evening Edition | Warm Newsprint | Editorial Rules | Multi-Column Flow */
+/* Modern Digital E-Paper · Evening Edition | Crisp Neutral Surface | Comfortable Sans-Serif Reading */
 :root {
-  --paper: #FAF7F0;
-  --paper-tint: #F1ECE1;
-  --ink: #161513;
-  --ink2: #2D2B27;
-  --mute: #5E5A52;
-  --rule: #161513;
-  --hair: #D4CDC0;
-  --accent: #8C1D18;
-  --accent-link: #1C4B82;
-  --up: #166534;
-  --up-bg: #E5F4EB;
-  --down: #991B1B;
-  --down-bg: #FCE8E8;
-  --flat: #5E5A52;
-  --flat-bg: #EAE4D8;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-soft: #F1F5F9;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #64748B;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --accent: #2563EB;
+  --accent-soft: #EFF6FF;
+  --accent-text: #1D4ED8;
+  --up: #047857;
+  --up-bg: #ECFDF5;
+  --down: #B91C1C;
+  --down-bg: #FEF2F2;
+  --flat: #475569;
+  --flat-bg: #F1F5F9;
+  --radius: 12px;
 }
 
 * {
@@ -34,126 +37,121 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 15.5px;
-  line-height: 1.72;
+  line-height: 1.78;
   -webkit-font-smoothing: antialiased;
 }
 
 .page {
-  max-width: 1240px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 24px clamp(18px, 4.5vw, 56px) 72px;
+  padding: 28px clamp(16px, 4vw, 36px) 72px;
 }
 
-/* Top Utility Bar */
+/* Top Edition Bar */
 .edition-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--hair);
+  margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
 .edition-brand {
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mute);
 }
 
 .edition-switch {
   display: inline-flex;
-  border: 1px solid var(--rule);
+  background: var(--surface-soft);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  gap: 4px;
 }
 
 .edition-tab {
   padding: 6px 14px;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12.5px;
+  border-radius: 7px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
-  color: var(--ink);
-  background: var(--paper);
-  border-right: 1px solid var(--rule);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.edition-tab:last-child {
-  border-right: none;
+  color: var(--mute);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .edition-tab:hover {
-  background: var(--paper-tint);
   color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .edition-tab.active {
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 700;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
-/* Masthead */
+/* Main E-Paper Sheet */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(24px, 4.5vw, 48px);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+/* Masthead + Module 1 */
 .masthead {
-  text-align: center;
-  padding: 6px 0 0;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
 }
 
 .masthead-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 700;
-  margin-bottom: 6px;
+  color: var(--accent-text);
+  margin-bottom: 8px;
 }
 
 h1.masthead-title {
-  font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-  font-size: clamp(38px, 6vw, 68px);
-  font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  margin: 0 0 18px;
+  font-size: clamp(30px, 4.2vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
   color: var(--ink);
 }
 
-/* Module 1: Dateline Bar (运行日期、时间、生成时间) */
+/* Module 1: 运行日期、运行时间、生成时间 */
 .dateline-bar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 24px;
-  padding: 10px 0;
-  border-top: 3px double var(--rule);
-  border-bottom: 1.5px solid var(--rule);
-  text-align: left;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 13px;
   color: var(--ink2);
 }
 
 .dateline-item {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: baseline;
   gap: 6px;
-}
-
-.dateline-item:nth-child(2) {
-  justify-content: center;
-}
-
-.dateline-item:nth-child(3) {
-  justify-content: flex-end;
 }
 
 .dateline-label {
@@ -162,99 +160,107 @@ h1.masthead-title {
 }
 
 .dateline-val {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--ink);
-  font-weight: 700;
 }
 
-/* Front-Page Utility Strip: Module 2 (Weather) + Module 3 (FX) */
-.front-strip {
+/* Front Utility Panels: Module 2 (Weather) & Module 3 (FX) */
+.utility-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  border-bottom: 2px solid var(--rule);
-  margin-bottom: 34px;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
 }
 
-.strip-pane {
-  padding: 16px 0 18px;
+.utility-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
 }
 
-.strip-weather {
-  padding-right: 26px;
-  border-right: 1px solid var(--hair);
-}
-
-.strip-fx {
-  padding-left: 26px;
-}
-
-.strip-kicker {
+.utility-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
+  margin-bottom: 14px;
+}
+
+.utility-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.05em;
   color: var(--ink);
-  margin-bottom: 12px;
 }
 
-.strip-kicker .rubric {
-  color: var(--accent);
-  margin-right: 6px;
+.mod-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.strip-kicker .src-links {
-  font-weight: 400;
+.utility-src {
+  font-size: 12px;
   color: var(--mute);
 }
 
 .weather-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .fx-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .metric-label {
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--mute);
   margin-bottom: 4px;
 }
 
 .metric-val {
-  font-family: 'Noto Serif SC', Georgia, serif;
-  font-size: clamp(19px, 2vw, 24px);
+  font-size: clamp(17px, 1.8vw, 20px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .fx-val {
   font-family: 'JetBrains Mono', monospace;
-  font-size: clamp(20px, 2.1vw, 25px);
+  font-size: clamp(19px, 2vw, 23px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .fx-delta {
   display: inline-block;
-  margin-top: 5px;
-  padding: 2px 7px;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-weight: 600;
 }
 
 .fx-delta.up {
@@ -272,188 +278,139 @@ h1.masthead-title {
   background: var(--flat-bg);
 }
 
-/* Newspaper Sections */
+/* Independent Full-Width Sections */
 .sec {
-  margin-bottom: 36px;
-  padding-top: 14px;
-  border-top: 2px solid var(--rule);
+  padding-top: 28px;
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.sec:first-of-type {
+  margin-top: 0;
 }
 
 .sec-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 10px;
+  gap: 12px;
   margin-bottom: 18px;
-  border-bottom: 1px solid var(--hair);
   flex-wrap: wrap;
 }
 
 .sec-title-wrap {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 
-.sec-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.04em;
-}
-
 h2 {
-  font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
-  font-size: clamp(21px, 2.2vw, 26px);
-  line-height: 1.2;
-  font-weight: 900;
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0;
   color: var(--ink);
 }
 
 .sec-tag {
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--mute);
 }
 
-/* Two-Section Broadsheet Spread (Modules 5 & 6) */
-.spread-two {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 36px;
-  border-top: 2px solid var(--rule);
-}
-
-.spread-two .sec {
-  border-top: none;
-  margin-bottom: 0;
-  padding-top: 14px;
-}
-
-.spread-two .sec:first-child {
-  padding-right: 28px;
-  border-right: 1px solid var(--hair);
-}
-
-.spread-two .sec:last-child {
-  padding-left: 28px;
-}
-
-/* Multi-Column Newspaper Article Flow */
-.news-columns {
+/* Comfortable Single-Column Digital Reading List */
+.article-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  column-count: 2;
-  column-gap: 36px;
-  column-rule: 1px solid var(--hair);
 }
 
-.news-columns:has(> li:only-child) {
-  column-count: 1;
-}
-
-.news-columns li {
-  break-inside: avoid;
-  margin-bottom: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--hair);
+.article-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface-soft);
   color: var(--ink2);
-  text-align: justify;
 }
 
-.news-columns li:last-child {
+.article-list li:first-child {
+  padding-top: 0;
+}
+
+.article-list li:last-child {
   border-bottom: none;
   padding-bottom: 0;
-  margin-bottom: 0;
 }
 
-.news-columns li strong {
+.article-list li strong {
   color: var(--ink);
+  font-weight: 600;
 }
 
-/* Front-Page Lead Story inside Module 4 */
-.news-lead > li:first-child:not(:only-child) {
-  column-span: all;
-  padding: 4px 0 18px;
-  margin-bottom: 20px;
-  border-bottom: 1.5px solid var(--rule);
-  font-size: 16px;
+/* Subtle highlight for single-item empty/no-update status */
+.article-list:has(> li:only-child) li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  color: var(--mute);
 }
 
-.news-lead > li:first-child:not(:only-child) > strong:first-child {
-  display: block;
-  font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
-  font-size: clamp(20px, 2.3vw, 26px);
-  line-height: 1.32;
-  font-weight: 900;
+.article-list:has(> li:only-child) li strong {
+  color: var(--ink2);
+}
+
+/* Lead Story Accent in Local News */
+.article-lead > li:first-child:not(:only-child) {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 20px;
   margin-bottom: 8px;
-  color: var(--ink);
 }
 
-/* Single-Column Brief List (for narrow spread panes) */
-.news-single {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.news-single li {
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--hair);
-  color: var(--ink2);
-  text-align: justify;
-}
-
-.news-single li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-
-.news-single li strong {
-  color: var(--ink);
-}
-
-/* Matchup / Scoreboard Banner */
+/* Matchup Banner */
 .matchup-banner {
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink);
-  padding: 11px 16px;
-  border-left: 4px solid var(--accent);
-  background: var(--paper-tint);
+  font-weight: 600;
+  color: var(--accent-text);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #BFDBFE;
+  background: var(--accent-soft);
   margin-bottom: 18px;
 }
 
 a {
-  color: var(--accent-link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(29, 78, 216, 0.28);
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 .tag-unverified {
-  font-size: 11.5px;
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #FFF7ED;
+  color: #C2410C;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  color: #9A3412;
+  font-size: 11.5px;
 }
 
-/* Editorial Tables */
+/* Tables */
 .table-wrap {
   overflow-x: auto;
-  margin-top: 20px;
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
 table {
@@ -463,31 +420,34 @@ table {
 }
 
 thead tr {
-  background: var(--paper-tint);
+  background: var(--bg);
 }
 
 th {
   text-align: left;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink);
-  border-top: 1.5px solid var(--rule);
-  border-bottom: 1.5px solid var(--rule);
-  padding: 9px 10px;
+  font-weight: 600;
+  color: var(--mute);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
   white-space: nowrap;
 }
 
 td {
-  border-bottom: 1px solid var(--hair);
-  padding: 9px 10px;
+  border-bottom: 1px solid var(--surface-soft);
+  padding: 11px 14px;
   color: var(--ink2);
   white-space: nowrap;
   vertical-align: top;
 }
 
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
 tbody tr:hover {
-  background: rgba(241, 236, 225, 0.55);
+  background: #F8FAFC;
 }
 
 td.note {
@@ -502,90 +462,56 @@ td.num, th.num {
 }
 
 tr.totals td {
-  border-top: 1.5px solid var(--rule);
-  border-bottom: 1.5px solid var(--rule);
-  font-weight: 700;
+  border-top: 1px solid var(--border-strong);
+  font-weight: 600;
   color: var(--ink);
-  background: var(--paper-tint);
+  background: var(--bg);
 }
 
 .table-caption {
   font-size: 12.5px;
   color: var(--mute);
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
-/* Sources Colophon */
+/* Sources */
 .sources-list {
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--mute);
   margin: 0;
-  padding-left: 22px;
-  column-count: 2;
-  column-gap: 36px;
+  padding-left: 20px;
 }
 
 .sources-list li {
-  break-inside: avoid;
   margin-bottom: 6px;
 }
 
 .colophon {
   margin-top: 32px;
-  padding-top: 14px;
-  border-top: 3px double var(--rule);
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--mute);
 }
 
-@media (max-width: 960px) {
-  .dateline-bar {
+@media (max-width: 820px) {
+  .utility-grid {
     grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  .dateline-item:nth-child(2),
-  .dateline-item:nth-child(3) {
-    justify-content: flex-start;
-  }
-  .front-strip {
-    grid-template-columns: 1fr;
-  }
-  .strip-weather {
-    padding-right: 0;
-    border-right: none;
-    border-bottom: 1px solid var(--hair);
-  }
-  .strip-fx {
-    padding-left: 0;
-  }
-  .spread-two {
-    grid-template-columns: 1fr;
-  }
-  .spread-two .sec:first-child {
-    padding-right: 0;
-    border-right: none;
-    border-bottom: 2px solid var(--rule);
-    padding-bottom: 24px;
-    margin-bottom: 12px;
-  }
-  .spread-two .sec:last-child {
-    padding-left: 0;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
   .weather-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .news-columns,
-  .sources-list {
-    column-count: 1;
+  .sheet {
+    border-radius: 12px;
   }
 }
 </style>
@@ -593,219 +519,205 @@ tr.totals td {
 <body>
 <main class="page">
   <nav class="edition-bar" aria-label="Newspaper edition switcher">
-    <div class="edition-brand">SINGAPORE DAILY BROADSHEET · PERSONAL EDITION</div>
+    <div class="edition-brand">SINGAPORE DIGITAL EDITION</div>
     <div class="edition-switch">
       <a href="morning.html" class="edition-tab">Morning Newspaper · 08:00</a>
       <a href="evening.html" class="edition-tab active" aria-current="page">Evening Newspaper · 20:00</a>
     </div>
   </nav>
 
-  <header class="masthead">
-    <div class="masthead-kicker">EVENING EDITION · SINGAPORE &amp; GLOBAL DISPATCH</div>
-    <h1 class="masthead-title">Evening Newspaper</h1>
-    <!-- 模块 1：运行日期、时间、生成时间 -->
-    <div class="dateline-bar" aria-label="发行日期与时间信息">
-      <div class="dateline-item">
-        <span class="dateline-label">运行日期</span>
-        <span class="dateline-val">{{RUN_DATE}}</span>
+  <article class="sheet">
+    <header class="masthead">
+      <div class="masthead-kicker">EVENING EDITION · 20:00 SGT</div>
+      <h1 class="masthead-title">Evening Newspaper</h1>
+      <!-- 模块 1：运行日期、时间、生成时间 -->
+      <div class="dateline-bar" aria-label="发行日期与时间信息">
+        <div class="dateline-item">
+          <span class="dateline-label">运行日期</span>
+          <span class="dateline-val">{{RUN_DATE}}</span>
+        </div>
+        <div class="dateline-item">
+          <span class="dateline-label">运行时间</span>
+          <span class="dateline-val">{{RUN_TIME}}</span>
+        </div>
+        <div class="dateline-item">
+          <span class="dateline-label">生成时间</span>
+          <span class="dateline-val">{{GENERATED_TIME}}</span>
+        </div>
       </div>
-      <div class="dateline-item">
-        <span class="dateline-label">运行时间</span>
-        <span class="dateline-val">{{RUN_TIME}}</span>
-      </div>
-      <div class="dateline-item">
-        <span class="dateline-label">生成时间</span>
-        <span class="dateline-val">{{GENERATED_TIME}}</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
-  <section class="front-strip" aria-label="气象状况与汇率信息">
-    <div class="strip-pane strip-weather">
-      <div class="strip-kicker">
-        <span><span class="rubric">02</span>气象状况 · 新加坡</span>
-        <span class="src-links"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
-      </div>
-      <div class="weather-strip">
-        <div>
-          <div class="metric-label">今日天气</div>
-          <div class="metric-val">{{WEATHER_CONDITION}}</div>
+    <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
+    <div class="utility-grid" aria-label="气象状况与汇率信息">
+      <section class="utility-card" id="weather">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">02</span>气象状况 · 新加坡</span>
+          <span class="utility-src"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
         </div>
-        <div>
-          <div class="metric-label">气温</div>
-          <div class="metric-val">{{TEMP_RANGE}}</div>
+        <div class="weather-strip">
+          <div>
+            <div class="metric-label">今日天气</div>
+            <div class="metric-val">{{WEATHER_CONDITION}}</div>
+          </div>
+          <div>
+            <div class="metric-label">气温</div>
+            <div class="metric-val">{{TEMP_RANGE}}</div>
+          </div>
+          <div>
+            <div class="metric-label">24小时 PSI</div>
+            <div class="metric-val">{{PSI_RANGE}}</div>
+          </div>
+          <div>
+            <div class="metric-label">1小时 PM2.5</div>
+            <div class="metric-val">{{PM25_RANGE}}</div>
+          </div>
         </div>
-        <div>
-          <div class="metric-label">24小时 PSI</div>
-          <div class="metric-val">{{PSI_RANGE}}</div>
+      </section>
+
+      <section class="utility-card" id="fx">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">03</span>汇率信息</span>
+          <span class="utility-src">{{FX_SOURCE_NOTE}}</span>
         </div>
-        <div>
-          <div class="metric-label">1小时 PM2.5</div>
-          <div class="metric-val">{{PM25_RANGE}}</div>
+        <div class="fx-strip">
+          <div>
+            <div class="metric-label">SGD / CNY</div>
+            <div class="fx-val">{{FX_SGD_CNY}}</div>
+            <span class="fx-delta {{FX_SGD_CNY_DIR}}">较昨日 {{FX_SGD_CNY_CHANGE}}</span>
+          </div>
+          <div>
+            <div class="metric-label">SGD / USD</div>
+            <div class="fx-val">{{FX_SGD_USD}}</div>
+            <span class="fx-delta {{FX_SGD_USD_DIR}}">较昨日 {{FX_SGD_USD_CHANGE}}</span>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
 
-    <div class="strip-pane strip-fx">
-      <div class="strip-kicker">
-        <span><span class="rubric">03</span>汇率信息</span>
-        <span class="src-links">{{FX_SOURCE_NOTE}}</span>
-      </div>
-      <div class="fx-strip">
-        <div>
-          <div class="metric-label">SGD / CNY</div>
-          <div class="fx-val">{{FX_SGD_CNY}}</div>
-          <span class="fx-delta {{FX_SGD_CNY_DIR}}">较昨日 {{FX_SGD_CNY_CHANGE}}</span>
+    <!-- 模块 4：本地新闻 -->
+    <section class="sec" id="local-news">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">04</span>
+          <h2>本地新闻</h2>
         </div>
-        <div>
-          <div class="metric-label">SGD / USD</div>
-          <div class="fx-val">{{FX_SGD_USD}}</div>
-          <span class="fx-delta {{FX_SGD_USD_DIR}}">较昨日 {{FX_SGD_USD_CHANGE}}</span>
-        </div>
+        <span class="sec-tag">SINGAPORE LOCAL</span>
       </div>
-    </div>
-  </section>
+      <ul class="article-list article-lead">
+        {{LOCAL_NEWS_ITEMS}}
+      </ul>
+    </section>
 
-  <!-- 模块 4：本地新闻 -->
-  <section class="sec" id="local-news">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">04</span>
-        <h2>本地新闻</h2>
-      </div>
-      <span class="sec-tag">SINGAPORE LOCAL</span>
-    </div>
-    <ul class="news-columns news-lead">
-      {{LOCAL_NEWS_ITEMS}}
-    </ul>
-  </section>
-
-  <!-- 模块 5：军队动态 + 模块 6：专题跟踪 -->
-  <div class="spread-two">
+    <!-- 模块 5：军队动态 -->
     <section class="sec" id="military">
       <div class="sec-head">
         <div class="sec-title-wrap">
-          <span class="sec-num">05</span>
+          <span class="mod-num">05</span>
           <h2>军队动态</h2>
         </div>
         <span class="sec-tag">DEFENCE &amp; SAF</span>
       </div>
-      <ul class="news-single">
+      <ul class="article-list">
         {{SAF_ITEMS}}
       </ul>
     </section>
 
+    <!-- 模块 6：专题跟踪 -->
     <section class="sec" id="special-topics">
       <div class="sec-head">
         <div class="sec-title-wrap">
-          <span class="sec-num">06</span>
+          <span class="mod-num">06</span>
           <h2>专题跟踪</h2>
         </div>
         <span class="sec-tag">SPECIAL TOPICS</span>
       </div>
-      <ul class="news-single">
+      <ul class="article-list">
         {{SPECIAL_TOPICS_ITEMS}}
       </ul>
     </section>
-  </div>
 
-  <!-- 模块 7：SpaceX -->
-  <section class="sec" id="spacex">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">07</span>
-        <h2>SpaceX</h2>
+    <!-- 模块 7：SpaceX -->
+    <section class="sec" id="spacex">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">07</span>
+          <h2>SpaceX</h2>
+        </div>
+        <span class="sec-tag">STARSHIP &amp; FALCON</span>
       </div>
-      <span class="sec-tag">STARSHIP &amp; FALCON</span>
-    </div>
-    <ul class="news-columns">
-      {{SPACEX_ITEMS}}
-    </ul>
-  </section>
+      <ul class="article-list">
+        {{SPACEX_ITEMS}}
+      </ul>
+    </section>
 
-  <!-- 模块 8：全球航天 -->
-  <section class="sec" id="global-space">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">08</span>
-        <h2>全球航天</h2>
+    <!-- 模块 8：全球航天 -->
+    <section class="sec" id="global-space">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">08</span>
+          <h2>全球航天</h2>
+        </div>
+        <span class="sec-tag">GLOBAL AEROSPACE · EX-SPACEX</span>
       </div>
-      <span class="sec-tag">GLOBAL AEROSPACE · EX-SPACEX</span>
-    </div>
-    <ul class="news-columns">
-      {{GLOBAL_SPACE_ITEMS}}
-    </ul>
-  </section>
+      <ul class="article-list">
+        {{GLOBAL_SPACE_ITEMS}}
+      </ul>
+    </section>
 
-  <!-- 模块 9：金州勇士 -->
-  <section class="sec" id="warriors">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">09</span>
-        <h2>金州勇士</h2>
+    <!-- 模块 9（晚报专属）：金州勇士 -->
+    <section class="sec" id="warriors">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">09</span>
+          <h2>金州勇士</h2>
+        </div>
+        <span class="sec-tag">晚报专属 · NBA 赛果与技战术复盘</span>
       </div>
-      <span class="sec-tag">NBA · GOLDEN STATE WARRIORS</span>
-    </div>
-    <div class="matchup-banner">{{GSW_MATCHUP_SUMMARY}}</div>
-    <ul class="news-columns">
-      {{GSW_ITEMS}}
-    </ul>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>球员（{{GSW_BOXSCORE_TITLE}}）</th>
-            <th class="num">MIN</th>
-            <th class="num">PTS</th>
-            <th class="num">REB</th>
-            <th class="num">AST</th>
-            <th class="num">FG</th>
-            <th class="num">3PT</th>
-            <th class="num">+/-</th>
-            <th>场上表现与状态备注</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{GSW_BOXSCORE_ROWS}}
-        </tbody>
-      </table>
+      <div class="matchup-banner">{{GSW_MATCHUP_SUMMARY}}</div>
+      <ul class="article-list">
+        {{GSW_ITEMS}}
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>球员（{{GSW_BOXSCORE_TITLE}}）</th>
+              <th class="num">MIN</th>
+              <th class="num">PTS</th>
+              <th class="num">REB</th>
+              <th class="num">AST</th>
+              <th class="num">FG</th>
+              <th class="num">3PT</th>
+              <th class="num">+/-</th>
+              <th>场上表现与状态备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{GSW_BOXSCORE_ROWS}}
+          </tbody>
+        </table>
+      </div>
       <div class="table-caption">{{GSW_BOXSCORE_CAPTION}}</div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 模块 10：小嶋阳菜 -->
-  <section class="sec" id="kojima-haruna">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">10</span>
-        <h2>小嶋阳菜</h2>
+    <section class="sec" id="sources">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">REF</span>
+          <h2>Sources</h2>
+        </div>
+        <span class="sec-tag">参考来源</span>
       </div>
-      <span class="sec-tag">HER LIP TO &amp; REVIEWS</span>
-    </div>
-    <ul class="news-columns">
-      {{HLT_ITEMS}}
-    </ul>
-    {{HLT_TABLE_BLOCK}}
-  </section>
+      <ol class="sources-list">
+        {{SOURCES_ITEMS}}
+      </ol>
+    </section>
 
-  <section class="sec" id="sources">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">REF</span>
-        <h2>Sources</h2>
-      </div>
-      <span class="sec-tag">INDEX &amp; CITATIONS</span>
-    </div>
-    <ol class="sources-list">
-      {{SOURCES_ITEMS}}
-    </ol>
-  </section>
-
-  <footer class="colophon">
-    <span>Evening Newspaper · Singapore Daily Broadsheet</span>
-    <span>{{RUN_DATE}} · Generated {{GENERATED_TIME}}</span>
-  </footer>
+    <footer class="colophon">
+      <span>Evening Newspaper · Digital Edition</span>
+      <span>{{RUN_DATE}} · Generated {{GENERATED_TIME}}</span>
+    </footer>
+  </article>
 </main>
 </body>
 </html>

@@ -3,29 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Evening Newspaper — 新加坡晚报、气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天、金州勇士与小嶋阳菜每日精选。">
+<meta name="description" content="Evening Newspaper — 新加坡电子晚报：气象、汇率、本地新闻、军队动态、专题跟踪、SpaceX、全球航天与金州勇士。">
 <title>Evening Newspaper · 2026年11月30日（周一）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Broadsheet Newspaper · Evening Edition | Warm Newsprint | Editorial Rules | Multi-Column Flow */
+/* Modern Digital E-Paper · Evening Edition | Crisp Neutral Surface | Comfortable Sans-Serif Reading */
 :root {
-  --paper: #FAF7F0;
-  --paper-tint: #F1ECE1;
-  --ink: #161513;
-  --ink2: #2D2B27;
-  --mute: #5E5A52;
-  --rule: #161513;
-  --hair: #D4CDC0;
-  --accent: #8C1D18;
-  --accent-link: #1C4B82;
-  --up: #166534;
-  --up-bg: #E5F4EB;
-  --down: #991B1B;
-  --down-bg: #FCE8E8;
-  --flat: #5E5A52;
-  --flat-bg: #EAE4D8;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-soft: #F1F5F9;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #64748B;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --accent: #2563EB;
+  --accent-soft: #EFF6FF;
+  --accent-text: #1D4ED8;
+  --up: #047857;
+  --up-bg: #ECFDF5;
+  --down: #B91C1C;
+  --down-bg: #FEF2F2;
+  --flat: #475569;
+  --flat-bg: #F1F5F9;
+  --radius: 12px;
 }
 
 * {
@@ -34,126 +37,121 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-size: 15.5px;
-  line-height: 1.72;
+  line-height: 1.78;
   -webkit-font-smoothing: antialiased;
 }
 
 .page {
-  max-width: 1240px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 24px clamp(18px, 4.5vw, 56px) 72px;
+  padding: 28px clamp(16px, 4vw, 36px) 72px;
 }
 
-/* Top Utility Bar */
+/* Top Edition Bar */
 .edition-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--hair);
+  margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
 .edition-brand {
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mute);
 }
 
 .edition-switch {
   display: inline-flex;
-  border: 1px solid var(--rule);
+  background: var(--surface-soft);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  gap: 4px;
 }
 
 .edition-tab {
   padding: 6px 14px;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12.5px;
+  border-radius: 7px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
-  color: var(--ink);
-  background: var(--paper);
-  border-right: 1px solid var(--rule);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.edition-tab:last-child {
-  border-right: none;
+  color: var(--mute);
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .edition-tab:hover {
-  background: var(--paper-tint);
   color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .edition-tab.active {
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 700;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
-/* Masthead */
+/* Main E-Paper Sheet */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(24px, 4.5vw, 48px);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+/* Masthead + Module 1 */
 .masthead {
-  text-align: center;
-  padding: 6px 0 0;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
 }
 
 .masthead-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 700;
-  margin-bottom: 6px;
+  color: var(--accent-text);
+  margin-bottom: 8px;
 }
 
 h1.masthead-title {
-  font-family: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
-  font-size: clamp(38px, 6vw, 68px);
-  font-weight: 900;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  margin: 0 0 18px;
+  font-size: clamp(30px, 4.2vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
   color: var(--ink);
 }
 
-/* Module 1: Dateline Bar (运行日期、时间、生成时间) */
+/* Module 1: 运行日期、运行时间、生成时间 */
 .dateline-bar {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 24px;
-  padding: 10px 0;
-  border-top: 3px double var(--rule);
-  border-bottom: 1.5px solid var(--rule);
-  text-align: left;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 13px;
   color: var(--ink2);
 }
 
 .dateline-item {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: baseline;
   gap: 6px;
-}
-
-.dateline-item:nth-child(2) {
-  justify-content: center;
-}
-
-.dateline-item:nth-child(3) {
-  justify-content: flex-end;
 }
 
 .dateline-label {
@@ -162,99 +160,107 @@ h1.masthead-title {
 }
 
 .dateline-val {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--ink);
-  font-weight: 700;
 }
 
-/* Front-Page Utility Strip: Module 2 (Weather) + Module 3 (FX) */
-.front-strip {
+/* Front Utility Panels: Module 2 (Weather) & Module 3 (FX) */
+.utility-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  border-bottom: 2px solid var(--rule);
-  margin-bottom: 34px;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
 }
 
-.strip-pane {
-  padding: 16px 0 18px;
+.utility-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
 }
 
-.strip-weather {
-  padding-right: 26px;
-  border-right: 1px solid var(--hair);
-}
-
-.strip-fx {
-  padding-left: 26px;
-}
-
-.strip-kicker {
+.utility-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
+  margin-bottom: 14px;
+}
+
+.utility-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.05em;
   color: var(--ink);
-  margin-bottom: 12px;
 }
 
-.strip-kicker .rubric {
-  color: var(--accent);
-  margin-right: 6px;
+.mod-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.strip-kicker .src-links {
-  font-weight: 400;
+.utility-src {
+  font-size: 12px;
   color: var(--mute);
 }
 
 .weather-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .fx-strip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .metric-label {
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--mute);
   margin-bottom: 4px;
 }
 
 .metric-val {
-  font-family: 'Noto Serif SC', Georgia, serif;
-  font-size: clamp(19px, 2vw, 24px);
+  font-size: clamp(17px, 1.8vw, 20px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .fx-val {
   font-family: 'JetBrains Mono', monospace;
-  font-size: clamp(20px, 2.1vw, 25px);
+  font-size: clamp(19px, 2vw, 23px);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .fx-delta {
   display: inline-block;
-  margin-top: 5px;
-  padding: 2px 7px;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-weight: 600;
 }
 
 .fx-delta.up {
@@ -272,188 +278,139 @@ h1.masthead-title {
   background: var(--flat-bg);
 }
 
-/* Newspaper Sections */
+/* Independent Full-Width Sections */
 .sec {
-  margin-bottom: 36px;
-  padding-top: 14px;
-  border-top: 2px solid var(--rule);
+  padding-top: 28px;
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.sec:first-of-type {
+  margin-top: 0;
 }
 
 .sec-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 10px;
+  gap: 12px;
   margin-bottom: 18px;
-  border-bottom: 1px solid var(--hair);
   flex-wrap: wrap;
 }
 
 .sec-title-wrap {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 
-.sec-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 0.04em;
-}
-
 h2 {
-  font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
-  font-size: clamp(21px, 2.2vw, 26px);
-  line-height: 1.2;
-  font-weight: 900;
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0;
   color: var(--ink);
 }
 
 .sec-tag {
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  font-weight: 500;
   color: var(--mute);
 }
 
-/* Two-Section Broadsheet Spread (Modules 5 & 6) */
-.spread-two {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 36px;
-  border-top: 2px solid var(--rule);
-}
-
-.spread-two .sec {
-  border-top: none;
-  margin-bottom: 0;
-  padding-top: 14px;
-}
-
-.spread-two .sec:first-child {
-  padding-right: 28px;
-  border-right: 1px solid var(--hair);
-}
-
-.spread-two .sec:last-child {
-  padding-left: 28px;
-}
-
-/* Multi-Column Newspaper Article Flow */
-.news-columns {
+/* Comfortable Single-Column Digital Reading List */
+.article-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  column-count: 2;
-  column-gap: 36px;
-  column-rule: 1px solid var(--hair);
 }
 
-.news-columns:has(> li:only-child) {
-  column-count: 1;
-}
-
-.news-columns li {
-  break-inside: avoid;
-  margin-bottom: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--hair);
+.article-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface-soft);
   color: var(--ink2);
-  text-align: justify;
 }
 
-.news-columns li:last-child {
+.article-list li:first-child {
+  padding-top: 0;
+}
+
+.article-list li:last-child {
   border-bottom: none;
   padding-bottom: 0;
-  margin-bottom: 0;
 }
 
-.news-columns li strong {
+.article-list li strong {
   color: var(--ink);
+  font-weight: 600;
 }
 
-/* Front-Page Lead Story inside Module 4 */
-.news-lead > li:first-child:not(:only-child) {
-  column-span: all;
-  padding: 4px 0 18px;
-  margin-bottom: 20px;
-  border-bottom: 1.5px solid var(--rule);
-  font-size: 16px;
+/* Subtle highlight for single-item empty/no-update status */
+.article-list:has(> li:only-child) li {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  color: var(--mute);
 }
 
-.news-lead > li:first-child:not(:only-child) > strong:first-child {
-  display: block;
-  font-family: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
-  font-size: clamp(20px, 2.3vw, 26px);
-  line-height: 1.32;
-  font-weight: 900;
+.article-list:has(> li:only-child) li strong {
+  color: var(--ink2);
+}
+
+/* Lead Story Accent in Local News */
+.article-lead > li:first-child:not(:only-child) {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 20px;
   margin-bottom: 8px;
-  color: var(--ink);
 }
 
-/* Single-Column Brief List (for narrow spread panes) */
-.news-single {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.news-single li {
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--hair);
-  color: var(--ink2);
-  text-align: justify;
-}
-
-.news-single li:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-
-.news-single li strong {
-  color: var(--ink);
-}
-
-/* Matchup / Scoreboard Banner */
+/* Matchup Banner */
 .matchup-banner {
-  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink);
-  padding: 11px 16px;
-  border-left: 4px solid var(--accent);
-  background: var(--paper-tint);
+  font-weight: 600;
+  color: var(--accent-text);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #BFDBFE;
+  background: var(--accent-soft);
   margin-bottom: 18px;
 }
 
 a {
-  color: var(--accent-link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(29, 78, 216, 0.28);
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 .tag-unverified {
-  font-size: 11.5px;
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #FFF7ED;
+  color: #C2410C;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  color: #9A3412;
+  font-size: 11.5px;
 }
 
-/* Editorial Tables */
+/* Tables */
 .table-wrap {
   overflow-x: auto;
-  margin-top: 20px;
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
 table {
@@ -463,31 +420,34 @@ table {
 }
 
 thead tr {
-  background: var(--paper-tint);
+  background: var(--bg);
 }
 
 th {
   text-align: left;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
   font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink);
-  border-top: 1.5px solid var(--rule);
-  border-bottom: 1.5px solid var(--rule);
-  padding: 9px 10px;
+  font-weight: 600;
+  color: var(--mute);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
   white-space: nowrap;
 }
 
 td {
-  border-bottom: 1px solid var(--hair);
-  padding: 9px 10px;
+  border-bottom: 1px solid var(--surface-soft);
+  padding: 11px 14px;
   color: var(--ink2);
   white-space: nowrap;
   vertical-align: top;
 }
 
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
 tbody tr:hover {
-  background: rgba(241, 236, 225, 0.55);
+  background: #F8FAFC;
 }
 
 td.note {
@@ -502,90 +462,56 @@ td.num, th.num {
 }
 
 tr.totals td {
-  border-top: 1.5px solid var(--rule);
-  border-bottom: 1.5px solid var(--rule);
-  font-weight: 700;
+  border-top: 1px solid var(--border-strong);
+  font-weight: 600;
   color: var(--ink);
-  background: var(--paper-tint);
+  background: var(--bg);
 }
 
 .table-caption {
   font-size: 12.5px;
   color: var(--mute);
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
-/* Sources Colophon */
+/* Sources */
 .sources-list {
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--mute);
   margin: 0;
-  padding-left: 22px;
-  column-count: 2;
-  column-gap: 36px;
+  padding-left: 20px;
 }
 
 .sources-list li {
-  break-inside: avoid;
   margin-bottom: 6px;
 }
 
 .colophon {
   margin-top: 32px;
-  padding-top: 14px;
-  border-top: 3px double var(--rule);
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
   font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--mute);
 }
 
-@media (max-width: 960px) {
-  .dateline-bar {
+@media (max-width: 820px) {
+  .utility-grid {
     grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  .dateline-item:nth-child(2),
-  .dateline-item:nth-child(3) {
-    justify-content: flex-start;
-  }
-  .front-strip {
-    grid-template-columns: 1fr;
-  }
-  .strip-weather {
-    padding-right: 0;
-    border-right: none;
-    border-bottom: 1px solid var(--hair);
-  }
-  .strip-fx {
-    padding-left: 0;
-  }
-  .spread-two {
-    grid-template-columns: 1fr;
-  }
-  .spread-two .sec:first-child {
-    padding-right: 0;
-    border-right: none;
-    border-bottom: 2px solid var(--rule);
-    padding-bottom: 24px;
-    margin-bottom: 12px;
-  }
-  .spread-two .sec:last-child {
-    padding-left: 0;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
   .weather-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .news-columns,
-  .sources-list {
-    column-count: 1;
+  .sheet {
+    border-radius: 12px;
   }
 }
 </style>
@@ -593,190 +519,190 @@ tr.totals td {
 <body>
 <main class="page">
   <nav class="edition-bar" aria-label="Newspaper edition switcher">
-    <div class="edition-brand">SINGAPORE DAILY BROADSHEET · PERSONAL EDITION</div>
+    <div class="edition-brand">SINGAPORE DIGITAL EDITION</div>
     <div class="edition-switch">
       <a href="morning.html" class="edition-tab">Morning Newspaper · 08:00</a>
       <a href="evening.html" class="edition-tab active" aria-current="page">Evening Newspaper · 20:00</a>
     </div>
   </nav>
 
-  <header class="masthead">
-    <div class="masthead-kicker">EVENING EDITION · SINGAPORE &amp; GLOBAL DISPATCH</div>
-    <h1 class="masthead-title">Evening Newspaper</h1>
-    <!-- 模块 1：运行日期、时间、生成时间 -->
-    <div class="dateline-bar" aria-label="发行日期与时间信息">
-      <div class="dateline-item">
-        <span class="dateline-label">运行日期</span>
-        <span class="dateline-val">2026年11月30日（周一）</span>
+  <article class="sheet">
+    <header class="masthead">
+      <div class="masthead-kicker">EVENING EDITION · 20:00 SGT</div>
+      <h1 class="masthead-title">Evening Newspaper</h1>
+      <!-- 模块 1：运行日期、时间、生成时间 -->
+      <div class="dateline-bar" aria-label="发行日期与时间信息">
+        <div class="dateline-item">
+          <span class="dateline-label">运行日期</span>
+          <span class="dateline-val">2026年11月30日（周一）</span>
+        </div>
+        <div class="dateline-item">
+          <span class="dateline-label">运行时间</span>
+          <span class="dateline-val">11-30 08:00 – 15:00 SGT（试运行）</span>
+        </div>
+        <div class="dateline-item">
+          <span class="dateline-label">生成时间</span>
+          <span class="dateline-val">2026-11-30 15:05 SGT</span>
+        </div>
       </div>
-      <div class="dateline-item">
-        <span class="dateline-label">运行时间</span>
-        <span class="dateline-val">11-30 08:00 – 15:00 SGT（试运行）</span>
-      </div>
-      <div class="dateline-item">
-        <span class="dateline-label">生成时间</span>
-        <span class="dateline-val">2026-11-30 15:05 SGT</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
-  <section class="front-strip" aria-label="气象状况与汇率信息">
-    <div class="strip-pane strip-weather">
-      <div class="strip-kicker">
-        <span><span class="rubric">02</span>气象状况 · 新加坡</span>
-        <span class="src-links"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
-      </div>
-      <div class="weather-strip">
-        <div>
-          <div class="metric-label">今日天气</div>
-          <div class="metric-val">小雨</div>
+    <!-- 模块 2：气象状况 + 模块 3：汇率信息 -->
+    <div class="utility-grid" aria-label="气象状况与汇率信息">
+      <section class="utility-card" id="weather">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">02</span>气象状况 · 新加坡</span>
+          <span class="utility-src"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
         </div>
-        <div>
-          <div class="metric-label">气温</div>
-          <div class="metric-val">23 – 31 °C</div>
+        <div class="weather-strip">
+          <div>
+            <div class="metric-label">今日天气</div>
+            <div class="metric-val">小雨</div>
+          </div>
+          <div>
+            <div class="metric-label">气温</div>
+            <div class="metric-val">23 – 31 °C</div>
+          </div>
+          <div>
+            <div class="metric-label">24小时 PSI</div>
+            <div class="metric-val">43 – 53</div>
+          </div>
+          <div>
+            <div class="metric-label">1小时 PM2.5</div>
+            <div class="metric-val">5 – 10 µg/m³</div>
+          </div>
         </div>
-        <div>
-          <div class="metric-label">24小时 PSI</div>
-          <div class="metric-val">43 – 53</div>
+      </section>
+
+      <section class="utility-card" id="fx">
+        <div class="utility-head">
+          <span class="utility-title"><span class="mod-num">03</span>汇率信息</span>
+          <span class="utility-src"><a href="https://wise.com/us/currency-converter/sgd-to-cny-rate/history" target="_blank" rel="noopener noreferrer">Wise</a> · 中间价</span>
         </div>
-        <div>
-          <div class="metric-label">1小时 PM2.5</div>
-          <div class="metric-val">5 – 10 µg/m³</div>
+        <div class="fx-strip">
+          <div>
+            <div class="metric-label">SGD / CNY</div>
+            <div class="fx-val">5.1546</div>
+            <span class="fx-delta down">较昨日 ▼ -0.03%</span>
+          </div>
+          <div>
+            <div class="metric-label">SGD / USD</div>
+            <div class="fx-val">0.7747</div>
+            <span class="fx-delta down">较昨日 ▼ -0.01%</span>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
 
-    <div class="strip-pane strip-fx">
-      <div class="strip-kicker">
-        <span><span class="rubric">03</span>汇率信息</span>
-        <span class="src-links"><a href="https://wise.com/us/currency-converter/sgd-to-cny-rate/history" target="_blank" rel="noopener noreferrer">Wise</a> · 中间价</span>
-      </div>
-      <div class="fx-strip">
-        <div>
-          <div class="metric-label">SGD / CNY</div>
-          <div class="fx-val">5.1546</div>
-          <span class="fx-delta down">较昨日 ▼ -0.03%</span>
+    <!-- 模块 4：本地新闻 -->
+    <section class="sec" id="local-news">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">04</span>
+          <h2>本地新闻</h2>
         </div>
-        <div>
-          <div class="metric-label">SGD / USD</div>
-          <div class="fx-val">0.7747</div>
-          <span class="fx-delta down">较昨日 ▼ -0.01%</span>
-        </div>
+        <span class="sec-tag">SINGAPORE LOCAL</span>
       </div>
-    </div>
-  </section>
-
-  <!-- 模块 4：本地新闻 -->
-  <section class="sec" id="local-news">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">04</span>
-        <h2>本地新闻</h2>
-      </div>
-      <span class="sec-tag">SINGAPORE LOCAL</span>
-    </div>
-    <ul class="news-columns news-lead">
-      <li><strong>内政部（MHA）民调显示逾八成半居民支持死刑并认为废除将加剧毒品流入：</strong>国务资政兼国家安全统筹部长及内政部长尚穆根今日（11 月 30 日）在青年防毒研讨会上公布 2025 年 4 至 7 月面向约 <strong>2,000 名</strong>新加坡公民及永久居民的调查结果，<strong>86.9%</strong> 受访者支持对最严重罪行适用死刑（高于 2023 年的 77.4% 与 2021 年的 73.1%），<strong>85.6%</strong> 认为废除死刑可能导致流入本地的毒品增加（2023 年为 83%）；运毒、涉枪与蓄意谋杀的强制死刑支持率分别升至 <strong>76.9%</strong>、<strong>83.3%</strong> 与 <strong>87.6%</strong>。尚穆根指出去年录得 <strong>68 宗</strong>涉毒死亡个案，重申政府将坚持对毒品零容忍立场。（<a href="https://www.channelnewsasia.com/singapore/shanmugam-drugs-death-penalty-trafficking-serious-crimes-6591921" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
+      <ul class="article-list article-lead">
+        <li><strong>内政部（MHA）民调显示逾八成半居民支持死刑并认为废除将加剧毒品流入：</strong>国务资政兼国家安全统筹部长及内政部长尚穆根今日（11 月 30 日）在青年防毒研讨会上公布 2025 年 4 至 7 月面向约 <strong>2,000 名</strong>新加坡公民及永久居民的调查结果，<strong>86.9%</strong> 受访者支持对最严重罪行适用死刑（高于 2023 年的 77.4% 与 2021 年的 73.1%），<strong>85.6%</strong> 认为废除死刑可能导致流入本地的毒品增加（2023 年为 83%）；运毒、涉枪与蓄意谋杀的强制死刑支持率分别升至 <strong>76.9%</strong>、<strong>83.3%</strong> 与 <strong>87.6%</strong>。尚穆根指出去年录得 <strong>68 宗</strong>涉毒死亡个案，重申政府将坚持对毒品零容忍立场。（<a href="https://www.channelnewsasia.com/singapore/shanmugam-drugs-death-penalty-trafficking-serious-crimes-6591921" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
         <li><strong>华侨银行（OCBC）360 账户明日起加息至最高年利率 5.25%：</strong>OCBC 今日宣布自 <strong>12 月 1 日</strong>起上调旗舰 360 账户首 <strong>10 万新元</strong>存款最高年利率，由现行 <strong>4.45%</strong> 升至 <strong>5.25%</strong>（系今年 5 月自 5.45% 下调后再度调升）。其中入薪奖励（月薪至少 1,800 新元）由 1.25% 升至 <strong>1.5%</strong>、储蓄增长奖励（月均余额增至少 500 新元）由 0.4% 升至 <strong>0.85%</strong>、信用卡消费奖励（月刷至少 500 新元）由 0.25% 升至 <strong>0.35%</strong>，保险与投资奖励维持各 1.25%；日均余额达 <strong>25 万新元</strong>以上的“Grow”奖励亦由 1.2% 升至 <strong>2%</strong>，合资格存户每年可多赚 <strong>800 新元</strong>奖励利息。（<a href="https://www.channelnewsasia.com/singapore/ocbc-raise-interest-rates-savings-360-account-dec-1-6592086" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
         <li><strong>新加坡能源集团（SP Group）应用及公用事业门户故障，波及电动车充电服务：</strong>SP Group 手机应用及线上公用事业门户今日上午出现服务中断，影响用户管理水电账户、缴付账单及使用电动车充电桩；公司已建议客户暂时改用其他渠道缴付水电费。（<a href="https://www.channelnewsasia.com/singapore/cna-now-nov-30-live-blog-6587106" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
         <li><strong>AEM 控股、子公司及首席执行官在美遭起诉窃取商业秘密，股价盘中一度跌 8.9%：</strong>《海峡时报》与市场快讯今日报道，新加坡半导体测试方案商 <strong>AEM Holdings</strong> 及其子公司和 CEO 在美国被半导体测试同行 Cohu 与 Delta 提起商业秘密诉讼，AEM 表示将“全力抗辩”；消息公布后 AEM 早盘股价一度下挫 <strong>8.9%</strong>。（<a href="https://www.straitstimes.com/business/aem-subsidiaries-and-ceo-named-in-us-trade-secrets-complaint-aem-to-vigorously-defend-itself?ai-allowed=1" target="_blank" rel="noopener noreferrer">The Straits Times</a>，<a href="https://www.kucoin.com/news/flash/aem-shares-drop-8-9-amid-trade-secrets-dispute" target="_blank" rel="noopener noreferrer">KuCoin</a>）</li>
         <li><strong>当局将于 2027 年试行新评估工具，强化弱势青少年抗毒韧性：</strong>CNA 今日报道，因应本地吸毒者年轻化趋势（2025 年被捕的新增吸毒者中有一半年龄在 <strong>30 岁以下</strong>），当局计划于 <strong>2027 年</strong>试行一套新评估工具，用于评估弱势青少年抵御毒品诱惑的韧性并开展前置干预。（<a href="https://www.channelnewsasia.com/singapore" target="_blank" rel="noopener noreferrer">CNA</a>）</li>
         <li><strong>经营逾 40 年的汤申上段老字号“Biscuit King”将于 2027 年 1 月 31 日结业：</strong>位于 130 Casuarina Road、前身为 1982 年创立的 Chua Seng Minimart 的怀旧零食店 Biscuit King 确认将于 <strong>2027 年 1 月 31 日</strong>停业。店主 Benny Ong 表示，马来西亚与泰国来货成本不断攀升、包装供应商预告涨价逾 <strong>30%</strong> 且业主有意出售店屋，因“不忍心不断向顾客加价”而选择结束营业。（<a href="https://cnalifestyle.channelnewsasia.com/dining/biscuit-king-closure-592441" target="_blank" rel="noopener noreferrer">CNA Lifestyle</a>）</li>
-    </ul>
-  </section>
+      </ul>
+    </section>
 
-  <!-- 模块 5：军队动态 + 模块 6：专题跟踪 -->
-  <div class="spread-two">
+    <!-- 模块 5：军队动态 -->
     <section class="sec" id="military">
       <div class="sec-head">
         <div class="sec-title-wrap">
-          <span class="sec-num">05</span>
+          <span class="mod-num">05</span>
           <h2>军队动态</h2>
         </div>
         <span class="sec-tag">DEFENCE &amp; SAF</span>
       </div>
-      <ul class="news-single">
+      <ul class="article-list">
         <li><strong>暂无新增官方动态：</strong>2026年11月30日 08:00 至 15:00 SGT 期间，新加坡国防部（MINDEF）与新加坡武装部队（SAF）未发布新装备采购或演训通报；实弹射击例行安全通告按 11 月 30 日至 12 月 7 日周期执行。</li>
       </ul>
     </section>
 
+    <!-- 模块 6：专题跟踪 -->
     <section class="sec" id="special-topics">
       <div class="sec-head">
         <div class="sec-title-wrap">
-          <span class="sec-num">06</span>
+          <span class="mod-num">06</span>
           <h2>专题跟踪</h2>
         </div>
         <span class="sec-tag">SPECIAL TOPICS</span>
       </div>
-      <ul class="news-single">
+      <ul class="article-list">
         <li><strong>暂无新增官方工程或规划发布：</strong>2026年11月30日 08:00 至 15:00 SGT 期间，新加坡地铁（MRT/LRT）、大士港、南北交通廊道（NSC）、巴耶利峇空军基地（PLAB）迁移、长岛计划及南部濒水区均无新增官方施工或招标通报。</li>
       </ul>
     </section>
-  </div>
 
-  <!-- 模块 7：SpaceX -->
-  <section class="sec" id="spacex">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">07</span>
-        <h2>SpaceX</h2>
+    <!-- 模块 7：SpaceX -->
+    <section class="sec" id="spacex">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">07</span>
+          <h2>SpaceX</h2>
+        </div>
+        <span class="sec-tag">STARSHIP &amp; FALCON</span>
       </div>
-      <span class="sec-tag">STARSHIP &amp; FALCON</span>
-    </div>
-    <ul class="news-columns">
-      <li><strong>Falcon 9 USSF-380 今日 12:22 SGT 自范登堡成功发射，B1082 完成第 27 飞回收：</strong>Spaceflight Now 与 Venture Atlas 报道，猎鹰 9 号于美西 11 月 29 日 20:22 PST（<strong>新加坡时间 11 月 30 日 12:22 SGT / 04:22 UTC</strong>）自加州范登堡 <strong>SLC-4E</strong> 升空，执行美国太空军“太空数据网络（SDN）”第 7 批卫星任务 <strong>USSF-380</strong>（属 SpaceX 22.9 亿美元合同，目标 2027 年底建成全球通信骨干网）。一级助推器 <strong>B1082</strong> 完成第 <strong>27 次</strong>飞行，起飞约 8.5 分钟后着陆太平洋无人船 <em>Of Course I Still Love You</em>（该船第 <strong>237 次</strong>回收、猎鹰系列累计第 <strong>682 次</strong>一级回收）；下一任务瞄准 12 月 4 日自卡纳维拉尔角 SLC-40 发射的 MDA CHORUS。（<a href="https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/" target="_blank" rel="noopener noreferrer">Spaceflight Now</a>，<a href="https://www.ventureatlas.org/news/2026-11-30-spacex-ussf-380-liftoff" target="_blank" rel="noopener noreferrer">Venture Atlas</a>）</li>
+      <ul class="article-list">
+        <li><strong>Falcon 9 USSF-380 今日 12:22 SGT 自范登堡成功发射，B1082 完成第 27 飞回收：</strong>Spaceflight Now 与 Venture Atlas 报道，猎鹰 9 号于美西 11 月 29 日 20:22 PST（<strong>新加坡时间 11 月 30 日 12:22 SGT / 04:22 UTC</strong>）自加州范登堡 <strong>SLC-4E</strong> 升空，执行美国太空军“太空数据网络（SDN）”第 7 批卫星任务 <strong>USSF-380</strong>（属 SpaceX 22.9 亿美元合同，目标 2027 年底建成全球通信骨干网）。一级助推器 <strong>B1082</strong> 完成第 <strong>27 次</strong>飞行，起飞约 8.5 分钟后着陆太平洋无人船 <em>Of Course I Still Love You</em>（该船第 <strong>237 次</strong>回收、猎鹰系列累计第 <strong>682 次</strong>一级回收）；下一任务瞄准 12 月 4 日自卡纳维拉尔角 SLC-40 发射的 MDA CHORUS。（<a href="https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/" target="_blank" rel="noopener noreferrer">Spaceflight Now</a>，<a href="https://www.ventureatlas.org/news/2026-11-30-spacex-ussf-380-liftoff" target="_blank" rel="noopener noreferrer">Venture Atlas</a>）</li>
         <li><strong>《华尔街日报》称 SpaceX 与特斯拉接近达成全股票合并，合计估值约 3.4 万亿美元：</strong>Venture Atlas 与 Seeking Alpha 今日引述《华尔街日报》报道，知情人士称 SpaceX（估值约 <strong>1.8 万亿美元</strong>）与特斯拉（约 <strong>1.6 万亿美元</strong>）有望在 <strong>2026 年底前</strong>或明年初敲定全股票合并协议，核心待定条款为换股比例（顾问认为或需约 <strong>20% 或以上</strong>溢价），且须获过半数特斯拉股东表决通过；马斯克未直接参与谈判，两家公司尚未正式确认。（<a href="https://www.ventureatlas.org/news/2026-11-29-wsj-spacex-tesla-merger" target="_blank" rel="noopener noreferrer">Venture Atlas</a>，<a href="https://seekingalpha.com/news/4677149-spacex-tesla-mega-merger-could-be-sealed-before-2026-ends-wsj" target="_blank" rel="noopener noreferrer">Seeking Alpha</a>）</li>
         <li><strong>SpaceX 否认伊朗使用星链袭击美军，Starbase 道路维持开放：</strong>CNA 今日快讯指出，SpaceX 驳斥《华盛顿邮报》有关伊朗使用星链协助攻击美军的报道，称相关说法“明显不实”且公司与五角大楼均无证据。Starship 方面，博卡奇卡 Starbase 海滩及 4 号州道维持开放、暂未发布新封路通告，Block 3/4 产线整备延续早报基线。（<a href="https://www.channelnewsasia.com/singapore/cna-now-nov-30-live-blog-6587106" target="_blank" rel="noopener noreferrer">CNA</a>，<a href="https://www.starbaseevents.com/road-closures" target="_blank" rel="noopener noreferrer">Starbase Events</a>）</li>
-    </ul>
-  </section>
+      </ul>
+    </section>
 
-  <!-- 模块 8：全球航天 -->
-  <section class="sec" id="global-space">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">08</span>
-        <h2>全球航天</h2>
+    <!-- 模块 8：全球航天 -->
+    <section class="sec" id="global-space">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">08</span>
+          <h2>全球航天</h2>
+        </div>
+        <span class="sec-tag">GLOBAL AEROSPACE · EX-SPACEX</span>
       </div>
-      <span class="sec-tag">GLOBAL AEROSPACE · EX-SPACEX</span>
-    </div>
-    <ul class="news-columns">
-      <li><strong>窗口内暂无新增重大非 SpaceX 发射或政策通报：</strong>2026年11月30日 08:00 至 15:00 SGT 期间，除早报已播报的神舟二十三号今晨 05:21 SGT 着陆东风着陆场及美国国会复会面临 NASA 拨款抉择外，全球非 SpaceX 航天机构暂无新增重大发射或公告。维基百科 2026 航天年表显示截至今日全球累计轨道发射 <strong>282 次</strong>（成功 <strong>274 次</strong>），后续重点关注明日（12 月 1 日）力箭一号及 12 月 2 日快舟十一号发射。（<a href="https://en.wikipedia.org/wiki/2026_in_spaceflight" target="_blank" rel="noopener noreferrer">Wikipedia</a>）</li>
-    </ul>
-  </section>
+      <ul class="article-list">
+        <li><strong>窗口内暂无新增重大非 SpaceX 发射或政策通报：</strong>2026年11月30日 08:00 至 15:00 SGT 期间，除早报已播报的神舟二十三号今晨 05:21 SGT 着陆东风着陆场及美国国会复会面临 NASA 拨款抉择外，全球非 SpaceX 航天机构暂无新增重大发射或公告。维基百科 2026 航天年表显示截至今日全球累计轨道发射 <strong>282 次</strong>（成功 <strong>274 次</strong>），后续重点关注明日（12 月 1 日）力箭一号及 12 月 2 日快舟十一号发射。（<a href="https://en.wikipedia.org/wiki/2026_in_spaceflight" target="_blank" rel="noopener noreferrer">Wikipedia</a>）</li>
+      </ul>
+    </section>
 
-  <!-- 模块 9：金州勇士 -->
-  <section class="sec" id="warriors">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">09</span>
-        <h2>金州勇士</h2>
+    <!-- 模块 9（晚报专属）：金州勇士 -->
+    <section class="sec" id="warriors">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">09</span>
+          <h2>金州勇士</h2>
+        </div>
+        <span class="sec-tag">晚报专属 · NBA 赛果与技战术复盘</span>
       </div>
-      <span class="sec-tag">NBA · GOLDEN STATE WARRIORS</span>
-    </div>
-    <div class="matchup-banner">今日赛果：勇士 105–103 逆转绝杀快船（最多落后 16 分） · 最新战绩：11–9（主场 9 连胜 / 9–1，客场 2–8） · 下一战：12 月 2 日 11:00 SGT 主场迎战爵士</div>
-    <ul class="news-columns">
-      <li><strong>16 分大逆转！吉·桑托斯带伤接 Lendeborg 妙传压哨上篮绝杀快船：</strong>勇士今日上午（11 月 30 日 09:30 SGT）在大通中心以 <strong>105–103</strong> 险胜快船，豪取主场 <strong>9 连胜</strong>并送给对手 7 连败。末节还剩 2 分 04 秒勇士以 99–103 落后，波杰姆斯基命中关键三分、巴锡终场前 56.6 秒两罚一中追平至 103–103；终场前 12 秒德雷蒙德·格林传球被斯特鲁斯抢断，但加兰上篮不中，梅尔顿保护篮板叫暂停留给勇士 <strong>2.5 秒</strong>。边线球交由 <strong>Yaxel Lendeborg</strong> 吸引双人包夹，随即妙传篮下空切的 <strong>Gui Santos</strong>（赛前因左膝酸痛出战成疑）压哨上篮绝杀，裁判回看录像确认出手在红灯前有效。（<a href="https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261129_LAC@GS/" target="_blank" rel="noopener noreferrer">CBS Sports</a>，<a href="https://www.gmanetwork.com/news/sports/basketball/1011182/nba-gui-santos-buzzer-beater-lifts-warriors-past-clippers/story/" target="_blank" rel="noopener noreferrer">GMA News</a>）</li>
+      <div class="matchup-banner">今日赛果：勇士 105–103 逆转绝杀快船（最多落后 16 分） · 最新战绩：11–9（主场 9 连胜 / 9–1，客场 2–8） · 下一战：12 月 2 日 11:00 SGT 主场迎战爵士</div>
+      <ul class="article-list">
+        <li><strong>16 分大逆转！吉·桑托斯带伤接 Lendeborg 妙传压哨上篮绝杀快船：</strong>勇士今日上午（11 月 30 日 09:30 SGT）在大通中心以 <strong>105–103</strong> 险胜快船，豪取主场 <strong>9 连胜</strong>并送给对手 7 连败。末节还剩 2 分 04 秒勇士以 99–103 落后，波杰姆斯基命中关键三分、巴锡终场前 56.6 秒两罚一中追平至 103–103；终场前 12 秒德雷蒙德·格林传球被斯特鲁斯抢断，但加兰上篮不中，梅尔顿保护篮板叫暂停留给勇士 <strong>2.5 秒</strong>。边线球交由 <strong>Yaxel Lendeborg</strong> 吸引双人包夹，随即妙传篮下空切的 <strong>Gui Santos</strong>（赛前因左膝酸痛出战成疑）压哨上篮绝杀，裁判回看录像确认出手在红灯前有效。（<a href="https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261129_LAC@GS/" target="_blank" rel="noopener noreferrer">CBS Sports</a>，<a href="https://www.gmanetwork.com/news/sports/basketball/1011182/nba-gui-santos-buzzer-beater-lifts-warriors-past-clippers/story/" target="_blank" rel="noopener noreferrer">GMA News</a>）</li>
           <li><strong>Lendeborg、波杰姆斯基合砍 50 分，巴锡两双与梅尔顿 9 助 0 失误撑起攻防：</strong>新秀锋线 <strong>Yaxel Lendeborg</strong> 砍下全场最高的 <strong>26 分、8 篮板、6 助攻</strong>（18 投 10 中、三分 7 中 3、正负值 +6），赛季第 9 次得分 20+ 且近 14 场 13 战上双，并于终场前 3 分 55 秒命中反超三分；<strong>Brandin Podziemski</strong> 贡献 <strong>24 分</strong>（15 投 9 中、三分 10 中 5），二人合投 33 中 19。内线 <strong>Charles Bassey</strong> 12 投 8 中摘下 <strong>17 分 12 篮板</strong>（+8）连续 6 场得分上双，率队在篮板球上以 <strong>50–41</strong> 压制快船；<strong>De'Anthony Melton</strong> 虽 9 投仅 1 中得 3 分，但送出全场最高的 <strong>9 次助攻且 0 失误</strong>外加 6 篮板 2 抢断 1 盖帽，末节连续助飞内线与外线射手。（<a href="https://www.si.com/nba/scoreboard/clippers-vs-warriors-11-29-2026-1785" target="_blank" rel="noopener noreferrer">Sports Illustrated</a>，<a href="https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261129_LAC@GS/" target="_blank" rel="noopener noreferrer">CBS Sports</a>）</li>
           <li><strong>库里复出时间表曝光，有望最早 12 月 8 日客战鹈鹕回归：</strong>美联社（AP）赛后报道，因右腹斜肌撕裂连续缺席第 8 场的<strong>斯蒂芬·库里</strong>已恢复个人场上训练，<strong>有望最早于美东 12 月 7 日（新加坡时间 12 月 8 日 09:00 SGT）客战鹈鹕时复出</strong>；在他缺阵的这 8 场比赛中，勇士战绩为 <strong>3 胜 5 负</strong>（主场全胜、客场全败）。勇士下一战将于新加坡时间 <strong>12 月 2 日 11:00 SGT</strong> 主场迎战犹他爵士。（<a href="https://www.cbsnews.com/sanfrancisco/news/gui-santos-beats-buzzer-with-layup-as-warriors-beat-clippers-105-103/" target="_blank" rel="noopener noreferrer">CBS San Francisco / AP</a>，<a href="https://www.si.com/nba/scoreboard/clippers-vs-warriors-11-29-2026-1785" target="_blank" rel="noopener noreferrer">Sports Illustrated</a>）</li>
-    </ul>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>球员（勇士 105–103 快船 · 2026-11-30 赛果技术统计）</th>
-            <th class="num">MIN</th>
-            <th class="num">PTS</th>
-            <th class="num">REB</th>
-            <th class="num">AST</th>
-            <th class="num">FG</th>
-            <th class="num">3PT</th>
-            <th class="num">+/-</th>
-            <th>场上表现与状态备注</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Yaxel Lendeborg（首发 F）</td><td class="num">38</td><td class="num">26</td><td class="num">8</td><td class="num">6</td><td class="num">10-18</td><td class="num">3-7</td><td class="num">+6</td><td class="note">全场最高分，末节反超三分并送出压哨绝杀助攻</td></tr>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>球员（勇士 105–103 快船 · 2026-11-30 赛果技术统计）</th>
+              <th class="num">MIN</th>
+              <th class="num">PTS</th>
+              <th class="num">REB</th>
+              <th class="num">AST</th>
+              <th class="num">FG</th>
+              <th class="num">3PT</th>
+              <th class="num">+/-</th>
+              <th>场上表现与状态备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Yaxel Lendeborg（首发 F）</td><td class="num">38</td><td class="num">26</td><td class="num">8</td><td class="num">6</td><td class="num">10-18</td><td class="num">3-7</td><td class="num">+6</td><td class="note">全场最高分，末节反超三分并送出压哨绝杀助攻</td></tr>
           <tr><td>Brandin Podziemski（首发 G）</td><td class="num">34</td><td class="num">24</td><td class="num">2</td><td class="num">2</td><td class="num">9-15</td><td class="num">5-10</td><td class="num">+4</td><td class="note">外线命中 5 记三分，终场前 1 分 29 秒飙中续命三分</td></tr>
           <tr><td>Charles Bassey（首发 F-C）</td><td class="num">23</td><td class="num">17</td><td class="num">12</td><td class="num">0</td><td class="num">8-12</td><td class="num">0-0</td><td class="num">+8</td><td class="note">连续第 6 场上双，12 篮板护筐并罚中追平关键球</td></tr>
           <tr><td>Draymond Green（首发 F-C）</td><td class="num">26</td><td class="num">6</td><td class="num">5</td><td class="num">2</td><td class="num">2-6</td><td class="num">2-4</td><td class="num">-1</td><td class="note">第三节连中两记三分提振反击，末节最后 12 秒传球失误</td></tr>
@@ -788,75 +714,22 @@ tr.totals td {
           <tr><td>Al Horford（替补 C）</td><td class="num">16</td><td class="num">2</td><td class="num">7</td><td class="num">1</td><td class="num">1-5</td><td class="num">0-4</td><td class="num">—</td><td class="note">外线手感欠佳但抢下 7 篮板并贡献 1 次封盖、0 失误</td></tr>
           <tr><td>Gary Payton II（替补 G）</td><td class="num">12</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">1-3</td><td class="num">0-2</td><td class="num">—</td><td class="note">短时间出场提供外线撕咬防守与空切终结</td></tr>
           <tr class="totals"><td>全队合计（W 105–103）</td><td class="num">240</td><td class="num">105</td><td class="num">50</td><td class="num">31</td><td class="num">41-89</td><td class="num">16-46</td><td class="num">+2</td><td class="note">单节比分 22-31、28-28、30-25、25-19；篮板 50–41 占优</td></tr>
-        </tbody>
-      </table>
+          </tbody>
+        </table>
+      </div>
       <div class="table-caption">数据来源：Sports Illustrated 与 CBS Sports 2026 年 11 月 29 日（美西）/ 11 月 30 日（新加坡时间）赛后官方技术统计（Stephen Curry、Jimmy Butler III、Moses Moody、Kristaps Porzingis 缺阵；替补球员正负值源页未单列故留空）。</div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 模块 10：小嶋阳菜 -->
-  <section class="sec" id="kojima-haruna">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">10</span>
-        <h2>小嶋阳菜</h2>
+    <section class="sec" id="sources">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">REF</span>
+          <h2>Sources</h2>
+        </div>
+        <span class="sec-tag">参考来源</span>
       </div>
-      <span class="sec-tag">HER LIP TO &amp; REVIEWS</span>
-    </div>
-    <ul class="news-columns">
-      <li><strong>午间窗口暂无新增动态，延续今日早报基线：</strong>2026年11月30日 08:00 至 15:00 SGT 期间，小嶋阳菜与 Her lip to 暂无新增官方公告；表参道旗舰店 House of Herme「HOLIDAY 2026」先行发售会今日起转为自由入场（至 12 月 2 日），表参道 LATTEST 联名快闪咖啡亦于今日收官。详细动态与口碑追踪见 <strong>Morning Newspaper</strong> 及下方数据速览。</li>
-    </ul>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>渠道 / 单品维度</th>
-            <th class="num">关键数据 / 评价数</th>
-            <th>近期动态与消费者真实风评摘要</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>楽天市場 · Her lip to BEAUTY 官方店</td>
-            <td class="num">4.66 分 · 329 条</td>
-            <td class="note">11-29 及 11-30 均新增 5 星好评：包装箱精致有安全感、发膜/护发香气出众且顺滑、发货迅捷；少数评价提及仅发自动邮件通知。</td>
-          </tr>
-          <tr>
-            <td>LIPS · SENSUAL RICH BODY CREAM</td>
-            <td class="num">4.44 分 · 88 条</td>
-            <td class="note">LIPS 品牌人气榜第 1（4,300 日元），滋润度与标志性优雅香调获女性用户一致肯定；少数反馈新款留香略淡。</td>
-          </tr>
-          <tr>
-            <td>@cosme / LIPS · LIP TO LOVE SERUM</td>
-            <td class="num">5.1/7 (94) · 4.28 (78)</td>
-            <td class="note">3,300 日元精华唇彩居 @cosme 护唇榜第 18 位，粘膜显色与润唇效果获赞；集中槽点为软管偏硬难挤出、金属涂抹头碰牙发酸。</td>
-          </tr>
-          <tr>
-            <td>netshopQ · Her lip to 服饰主线综合</td>
-            <td class="num">3.77 分 · 4,284 条</td>
-            <td class="note">设计感与显瘦版型粘性极高，但较多评论认为对标高单价而言缝制与品控不稳、同款尺码个体差异大、瑕疵退换耗时。</td>
-          </tr>
-          <tr class="totals">
-            <td>母公司 yutori（5892 · 东证 Growth）</td>
-            <td class="num">2,243 日元 (+1.45%)</td>
-            <td class="note">最近完整收盘（11-27）市值 125 亿日元、PER 15.6 倍；2027 财年中期营收同比 +49.3%、营利 +36.4%，全资并购后保留小嶋阳菜 CCO 美学主导。</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="table-caption">数据截至 2026 年 11 月 30 日 08:00 SGT（东京时间 09:00 JST；东证行情以最近完整交易日 11 月 27 日收盘计）。</div>
-    </div>
-  </section>
-
-  <section class="sec" id="sources">
-    <div class="sec-head">
-      <div class="sec-title-wrap">
-        <span class="sec-num">REF</span>
-        <h2>Sources</h2>
-      </div>
-      <span class="sec-tag">INDEX &amp; CITATIONS</span>
-    </div>
-    <ol class="sources-list">
-      <li>National Environment Agency (NEA) — <a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">24-Hour Weather Forecast &amp; 4-Day Outlook (30 Nov 2026)</a></li>
+      <ol class="sources-list">
+        <li>National Environment Agency (NEA) — <a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">24-Hour Weather Forecast &amp; 4-Day Outlook (30 Nov 2026)</a></li>
       <li>Haze.sg — <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Singapore Air Quality PSI &amp; PM2.5 Readings (30 Nov 2026)</a></li>
       <li>CNA — <a href="https://www.channelnewsasia.com/singapore/shanmugam-drugs-death-penalty-trafficking-serious-crimes-6591921" target="_blank" rel="noopener noreferrer">More Singapore residents polled back death penalty, believe removing it will bring more drugs in: Shanmugam</a></li>
       <li>CNA — <a href="https://www.channelnewsasia.com/singapore/ocbc-raise-interest-rates-savings-360-account-dec-1-6592086" target="_blank" rel="noopener noreferrer">OCBC to raise 360 Account interest rate to up to 5.25% from Dec 1</a></li>
@@ -877,13 +750,14 @@ tr.totals td {
       <li>CBS San Francisco / AP — <a href="https://www.cbsnews.com/sanfrancisco/news/gui-santos-beats-buzzer-with-layup-as-warriors-beat-clippers-105-103/" target="_blank" rel="noopener noreferrer">Gui Santos beats buzzer with layup as Warriors beat Clippers 105-103</a></li>
       <li>Wise — <a href="https://wise.com/us/currency-converter/sgd-to-cny-rate/history" target="_blank" rel="noopener noreferrer">SGD to CNY Mid-Market Exchange Rate &amp; Daily Change (30 Nov 2026)</a></li>
       <li>Wise — <a href="https://wise.com/us/currency-converter/sgd-to-usd-rate/history" target="_blank" rel="noopener noreferrer">SGD to USD Mid-Market Exchange Rate &amp; Daily Change (30 Nov 2026)</a></li>
-    </ol>
-  </section>
+      </ol>
+    </section>
 
-  <footer class="colophon">
-    <span>Evening Newspaper · Singapore Daily Broadsheet</span>
-    <span>2026年11月30日（周一） · Generated 2026-11-30 15:05 SGT</span>
-  </footer>
+    <footer class="colophon">
+      <span>Evening Newspaper · Digital Edition</span>
+      <span>2026年11月30日（周一） · Generated 2026-11-30 15:05 SGT</span>
+    </footer>
+  </article>
 </main>
 </body>
 </html>
