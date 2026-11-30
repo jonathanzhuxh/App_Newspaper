@@ -74,31 +74,48 @@ body {
   display: inline-flex;
   background: var(--surface-soft);
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   gap: 4px;
 }
 
 .edition-tab {
-  padding: 6px 14px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 40px;
+  border-radius: 999px;
   text-decoration: none;
+  border-bottom: none;
   color: var(--mute);
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.edition-tab svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
 .edition-tab:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.75);
+  border-bottom: none;
 }
 
 .edition-tab.active {
   background: var(--surface);
   color: var(--ink);
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+
+.edition-tab.active.sun {
+  color: #D97706;
+}
+
+.edition-tab.active.moon {
+  color: #4338CA;
 }
 
 /* Main E-Paper Sheet */
@@ -521,8 +538,8 @@ tr.totals td {
   <nav class="edition-bar" aria-label="Newspaper edition switcher">
     <div class="edition-brand">SINGAPORE DIGITAL EDITION</div>
     <div class="edition-switch">
-      <a href="morning.html" class="edition-tab">Morning Newspaper · 08:00</a>
-      <a href="evening.html" class="edition-tab active" aria-current="page">Evening Newspaper · 20:00</a>
+      <a href="morning.html" class="edition-tab sun" aria-label="Morning Newspaper" title="Morning Newspaper · 08:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a>
+      <a href="evening.html" class="edition-tab moon active" aria-current="page" aria-label="Evening Newspaper" title="Evening Newspaper · 20:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></a>
     </div>
   </nav>
 
