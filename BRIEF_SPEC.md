@@ -18,9 +18,9 @@
      - `SPACEX_FALCON_LATEST`：最新猎鹰火箭发射与回收动态（一句话）
      - `SPACEX_DRAGON_LATEST`：最新龙飞船（载人/货运）发射与返回动态（一句话）
    - **正文章节（早/晚报通用）**：
-     - `LOCAL_NEWS_ITEMS`：**本地新闻**（含榜鹅社区等新加坡本地新闻，`<li><strong>标题：</strong>正文（链接）</li>`）
+     - `LOCAL_NEWS_ITEMS`：**本地新闻**（新加坡本地新闻、民生与社区动态，`<li><strong>标题：</strong>正文（链接）</li>`）
      - `SAF_ITEMS`：**军队动态**（新加坡国防部 MINDEF 与 SAF）
-     - `SPECIAL_TOPICS_ITEMS`：**专题跟踪**（仅追踪新加坡重大工程与城市规划：MRT/LRT、大士港、南北交通廊道 NSC、巴耶利峇空军基地 PLAB 迁移、长岛计划、南部濒水区等；**榜鹅社区不放这里，归入本地新闻**）
+     - `SPECIAL_TOPICS_ITEMS`：**专题跟踪**（仅追踪新加坡重大工程与城市规划：MRT/LRT、大士港、南北交通廊道 NSC、巴耶利峇空军基地 PLAB 迁移、长岛计划、南部濒水区等）
      - `SPACEX_ITEMS`：**SpaceX**（着重 Starship、Starbase 产线/测试、公司战略动态等）
      - `GLOBAL_SPACE_ITEMS`：**全球航天**（排除 SpaceX）
    - **早报专属（`morning`，不含【金州勇士】正文章节）**：
