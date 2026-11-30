@@ -247,7 +247,7 @@ def main() -> int:
         print("Error: GEMINI_API_KEY environment variable is required.", file=sys.stderr)
         return 1
 
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
     now_sgt = datetime.now(SGT)
 
     edition_env = os.environ.get("EDITION", "auto").strip().lower()
