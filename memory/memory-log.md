@@ -1,6 +1,6 @@
 # **Daily Brief Memory Log（去重与状态基准）**
 
-最后更新：2026-11-30 22:23 SGT
+最后更新：2026-12-01 08:05 SGT
 
 ## **一、重大项目与长期追踪当前状态基线（防过时误报）**
 
@@ -15,6 +15,15 @@
 
 ## **二、近期已播报新闻记录（保留最近两期去重记录，后续简报跳过重复）**
 
+### **2026-12-01 早报窗口（11-30 20:00 – 12-01 08:00 SGT）**
+
+* 本地新闻：榜鹅新体育中心 5,000 座足球场获评估有望 2027/28 赛季起承办 SPL 并成为俱乐部主场（CNA）；HDB 12-01 起收紧新双层/合并大户型组屋家庭人数门槛（≥114㎡至少 5 名亲属、<114㎡至少 2 名，CNA）；《道路交通法令》修订案 12-01 生效禁行驶中仅手持手机并增蓄意危及道路安全罪；康福德高 Zig 与 NPHVA/NTA 费率佣金强制协商机制生效；BTS THE CITY ARIRANG SINGAPORE 全岛企划 12-01 揭幕；CNA 评论吁将食品冷链纳入国家网络安全框架。
+* 军队动态：暂无新增动态（2026 国庆奖章已于 11-30 闭幕，实弹射击通告处 11-30 至 12-07 周期）。
+* 专题跟踪：乌节路地铁站预告 12-04 举行 SGSecure 应急安检演习；TEL5/DTL3e、大士港二期、NSC、PLAB、长岛计划、南部濒水区与樟宜 T5 无新增官方招标通报。
+* SpaceX：WSJ/彭博披露 SpaceX 与特斯拉 3.4 万亿美元全股票合并由独立董事特别委员会主导（高盛/大摩与 Evercore 介入），马斯克回避谈判、焦点卡在换股比例；Falcon 9 NROL-132 转 Go 瞄准 12-03 04:30 SGT（SLC-4E）；Cygnus XL（NG-25）计划今日 15:35 SGT 对接 ISS；Starship Flight 16 维持移出 FAA 12 月清单且 Starbase 无新封路。
+* 全球航天：NASA 服役近 27 年的对地观测卫星 Terra 于 12-01 正式停止科学数据采集（2027-01 彻底退役）；中科宇航力箭一号（Kinetica-1）瞄准 12-01 09:45 SGT 海上发射（Go）；ESA 罗马 12-15 部长级会议前力推 100 亿欧元独立载人航天计划。
+* 小嶋阳菜：Her lip to BEAUTY 11-30 官宣时隔约 2 年全新淡香精「DEAR ME」（8,500 日元，12-19 发售）并首度进驻伊势丹新宿办快闪店（12-09 至 12-15）；大阪康莱德「Her lip to Lounge Osaka」节日下午茶 12-01 启幕；表参道 House of Herme HOLIDAY 2026 自由入场延续至 12-02，LATTEST 快闪咖啡 11-30 收官；母公司 yutori（5892）11-30 收报 2,195 日元（-2.14%）。
+
 ### **2026-11-30 晚报窗口（11-30 08:00 – 11-30 20:00 SGT）**
 
 * 本地新闻：黄循财总理晚间主持新加坡伊斯兰研究学院（SCIS）成立仪式，2028 年招收首批四年制本科生、永久校址毗邻梧槽 SUSS（[CNA](https://www.channelnewsasia.com/singapore/singapore-college-islamic-studies-launch-undergraduate-lawrence-wong-6592326)）；2026 吴作栋协立奖表彰 13 名残障人士（[CNA](https://www.channelnewsasia.com/singapore/goh-chok-tong-enable-awards-2026-13-people-disabilities-6592606)）；黄循财反驳美方“产能过剩”指控并将全力交涉最高 20% 关税（[CNA](https://www.channelnewsasia.com/singapore/us-tariffs-singapore-rejects-claims-lawrence-wong-6592371)）；MHA 民调显示 86.9% 支持死刑、2027 上半年试行 Youth CRADA（[CNA](https://www.channelnewsasia.com/singapore/shanmugam-drugs-death-penalty-trafficking-serious-crimes-6591921)）；OCBC 360 账户 12-01 起最高年利率升至 5.25%（[CNA](https://www.channelnewsasia.com/singapore/ocbc-raise-interest-rates-savings-360-account-dec-1-6592086)）；林继修与梁瑞玲认罪罚款（[CNA](https://www.channelnewsasia.com/singapore/lim-kay-siu-neo-swee-lin-anti-death-penalty-public-assembly-6592181)）；AEM 在美遭商业秘密诉讼股价一度跌 8.9%，SP Group 应用故障波及电动车充电；Biscuit King 明年 1 月 31 日结业（[CNA](https://www.channelnewsasia.com/dining/biscuit-king-closure-6591846)）。
@@ -23,12 +32,3 @@
 * SpaceX：Falcon 9 USSF-380 今日 12:22 SGT 升空、B1082 第 27 飞降落 OCISLY，NROL-132 排期浮现（12-03 04:30 SGT TBC）；Crew-13 载人龙飞船 Grace 在轨驻留 ISS；WSJ 称 SpaceX 与特斯拉接近达成 3.4 万亿美元全股票合并；FCC 获批后马斯克再度力挺 Starmind 天基数据中心星座。
 * 全球航天：德国 Isar Aerospace 公布 101 米、50 吨 LEO 运力可复用超重型火箭 Spectrum Super Heavy（目标 2031 首飞，[European Spaceflight](https://europeanspaceflight.com/isar-aerospace-unveils-plans-for-reusable-super-heavy-rocket/)）；神舟二十三号着陆东风着陆场创外籍航天员在华着陆里程碑；2026 全球轨道发射达 282 次（成功 274 次）。
 * 金州勇士：主场 105–103 逆转 16 分绝杀快船（11–9，主场 9 连胜），桑托斯 0.2 秒压哨上篮绝杀，Lendeborg 26/8/6、波杰姆斯基 24 分、巴锡 17/12、格林末段 3 次关键防守；库里确认缺席 12-02 对爵士战并于周三复查，瞄准 12-07 客战鹈鹕或 12-10 主战掘金复出。
-
-### **2026-11-30 早报窗口（2026-11-29 20:00 – 11-30 08:00 SGT；小嶋阳菜：11-29 08:00 – 11-30 08:00 SGT）**
-
-* 本地重要新闻：榜鹅苏芒巷 232C 座 9 楼邻居夜间喊叫扰民惊动警方（[Mothership](https://mothership.sg/2026/11/punggol-neighbour-sings-loudly/)）；《海峡时报》总编辑何伟明将于 2027-03-31 卸任（[ST](https://www.straitstimes.com/singapore/jaime-ho-to-step-down-as-st-editor)）；CNA Verify 揭台湾中天新闻逾 180 条视频散播涉新虚假信息（[CNA](https://www.channelnewsasia.com/singapore/cti-news-taiwan-falsehoods-lawrence-wong-6587296)）；KKH 青少年压力性躯体疼痛急诊比例升至约 17%（[ST](https://www.straitstimes.com/singapore/health/rising-share-of-youth-seen-at-kkh-childrens-emergency-for-physical-issues-linked-to-stress)）；直击 MSF 家暴紧急应变小组 DVERT 12 小时值勤（[CNA](https://www.channelnewsasia.com/singapore/domestic-violence-emergency-responder-dvert-child-abuse-spousal-msf-6581426)）；NHG Health 主席陈智豪谈缩小 10 年健康寿命差（[ST](https://www.straitstimes.com/singapore/health/reclaiming-a-decade-nhg-health-chairman-tan-tee-hows-mission-to-add-10-healthy-years-to-1-5m-lives)）；本地共享居住向商住一体与乐龄业态转型（[ST](https://www.straitstimes.com/business/how-the-co-living-model-is-evolving-to-changing-lifestyles-and-demographics-in-singapore)）；双溪布洛新“鳄王”The Boss 现身与 NParks 区域管理研讨会（[ST](https://www.straitstimes.com/singapore/environment/visiting-sungei-buloh-keep-an-eye-out-for-the-boss-the-reserves-reigning-crocodile)）；夜间发现 1950 年来首只雄性巨晏蜓及本岛首笔白灰蜻记录（[ST](https://www.straitstimes.com/singapore/environment/chasing-dragons-wildlife-enthusiasts-make-night-time-discoveries-of-rare-dragonflies)）；导演洪玉玉谈《Ah Girl》创作疗愈（[CNA](https://www.channelnewsasia.com/women/ah-girl-director-ang-geck-geck-childhood-film-6583261)）；武吉班让 23 岁失踪男子 Kang Keat Hong 清晨确认寻获（[ST](https://www.straitstimes.com/singapore/missing-man-23-last-seen-in-bukit-panjang-on-nov-29)）。
-* 重大工程跟踪：暂无新增动态。
-* 军队动态跟踪：暂无新增动态。
-* SpaceX动态跟踪：Falcon 9 NG-25（Cygnus XL）11-29 23:47:23 SGT 成功发射、一级着陆 LZ-40 并于 11-30 04:16 SGT 展开太阳翼（[SpaceX](https://www.spacex.com/launches/ng25)，[NASA](https://www.nasa.gov/blogs/spacestation/2026/11/29/cygnus-xl-deploys-solar-arrays-and-orbits-earth-toward-station/)）；USSF-380 顺延至今日 12:22:05 SGT（Go，[Launch Library 2](https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=15)）；Starship Flight 16（B23/S43）移出 FAA 11-25 CADENA 12 月简报清单，S43 在 Mega Bay 2 安装 Raptor 3（最高序列号 291），B24/S44 完成低温测压、B25 合体段完成、S46 穹顶入 Mega Bay 2，Pad 1 捕获臂脚手架未撤、Starbase 未来 7 天无封路（[Starship Desk](https://starshipdesk.com/flights/F16/)，[Starbase Events](https://www.starbaseevents.com/road-closures)）。
-* 全球航天动态（排除SpaceX）：神舟二十三号 11-30 05:21 SGT 成功返回东风着陆场，巴基斯坦首位航天员及香港首位载荷专家同舱返地（[Space.com](https://www.space.com/space-exploration/human-spaceflight/pakistan-astronaut-returns-earth-from-tiangong-space-station-china-shenzhou-23-mission)，[CNA](https://www.channelnewsasia.com/east-asia/chinas-shenzhou-23-spacecraft-carrying-pakistani-astronaut-begins-journey-back-earth-6590936)）；美国国会 11-30 复会面临 12-11 CR 到期与 NASA 拨款抉择（[SpacePolicyOnline](https://spacepolicyonline.com/news/whats-happening-in-space-policy-november-29-december-5-2026/)）；后续非 SpaceX 发射清单（力箭一号 12-01、快舟十一号 12-02、Ariane 62 12-18，[Launch Library 2](https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=15)）。
-* 小嶋阳菜动态：产后圣诞穿搭大片登 ENCOUNT 热议（[ENCOUNT](https://encount.press/archives/1107155/)）；表参道 House of Herme HOLIDAY 2026 先行会 11-30 转自由入场、LATTEST 快闪咖啡 11-30 收官（[PR TIMES](https://prtimes.jp/main/html/rd/p/000000197.000074953.html)，[Trepo](https://trepo.jp/trip/365009/)）；AKB48「献给 M.T.」11-29 复刻首日重温初代阵容（[日刊エンタメクリップ](https://entameclip.com/news/495634/)）；乐天 Her lip to BEAUTY 升至 329 条 / 4.66 分、@cosme 唇膏精华 5.1 分（94 条）、LIPS 4.28–4.44 分、netshopQ 服饰 4,284 条 / 3.77 分，yutori 最近完整收盘 2,243 日元（[楽天市場](https://review.rakuten.co.jp/review/review/rd/0_423937_423937_0/)，[@cosme](https://www.cosme.net/products/10292212/)，[株探](https://kabutan.jp/stock/?code=5892)）。
