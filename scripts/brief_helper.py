@@ -50,7 +50,7 @@ WEATHER_ZH_MAP = {
 def http_get_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "NewspaperHelper/1.0 (+https://github.com/jonathanzhuxh/Newspaper)"},
+        headers={"User-Agent": "NewspaperHelper/1.0 (+https://github.com/jonathanzhuxh/App_Newspaper)"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
