@@ -1,6 +1,6 @@
 # **Daily Brief Memory Log（去重与状态基准）**
 
-最后更新：2026-12-01 08:05 SGT
+最后更新：2026-12-01 20:04 SGT
 
 ## **一、重大项目与长期追踪当前状态基线（防过时误报）**
 
@@ -15,6 +15,15 @@
 
 ## **二、近期已播报新闻记录（保留最近两期去重记录，后续简报跳过重复）**
 
+### **2026-12-01 晚报窗口（12-01 08:00 – 12-01 20:00 SGT）**
+
+* 本地新闻：维文表态新加坡将本着诚意就美国关税谈判但绝不放弃国家根本利益与 CPF 保障（CNA）；美副国务卿赞扬新加坡配合 AI 芯片出口管制并看好新方助推可信赖 AI 数据中心标准（CNA）；MOM 与 TADM 调查已结业翡翠餐饮中央厨房涉嫌欠薪（至少 34 名前员工追薪，CNA）；勿洛北 4 死致命火患案 61 岁男子判监 22 个月（CNA）；裕廊西夫妇经营非法麻将馆 15 个月办 657 场抽水逾 3.1 万新元双双入狱（CNA）；CNA 解析 BCRS 退费机蓄意钻空子领 10 分钱可涉欺诈罪。
+* 军队动态：泰国驻新大使 Waraphannee Damrongmanee 礼节性拜会防长陈振声重申新泰防务与亚细安安全合作；MINDEF 官网今日无新增演习或重大新闻稿，实弹射击通告处 11-30 至 12-07 周期。
+* 专题跟踪：URA 推进东海岸长岛计划新一阶段公众咨询（2027-01 启动前期技术研究）并规划活化丹那美拉 1 公里退役高架桥；新柔地铁（RTS Link）冲刺 12 月底完成系统测试、2027-02 通车；TEL5/DTL3e、大士港二期、NSC、PLAB 与南部濒水区无新增官方公告。
+* SpaceX：猎鹰 9 号承运的 Cygnus XL（NG-25）今日顺利抵达 ISS 并经 Canadarm2 对接团结号；Falcon 9 NROL-132 排期微调至 12-04 04:16 SGT（Go，一级第 21 飞），紧接 MDA CHORUS（12-04 20:55 SGT）；SpaceX-特斯拉全股票合并谈判成 12-03 特斯拉股东大会焦点；Starship Flight 16（B23/S43）继续整备，Starbase 无新封路。
+* 全球航天：中科宇航力箭一号遥十七（Kinetica-1 Y17）今日 09:49 SGT 广东阳江海域首次海上发射成功，将 3 颗天罡低轨导航增强卫星送入 SSO（计划年底前再海射）；ESA Hera 回传 Dimorphos 近距图像备战 12 月立方星部署；明日 19:55 SGT 关注快舟十一号发射（Go）。
+* 金州勇士：明日（12-02 11:00 SGT）主场迎战爵士（4–17，马尔卡宁/JJJ 缺阵）冲击主场 10 连胜，勇士 7 人进伤病名单，波杰姆斯基（左膝挫伤）、梅尔顿（右脚踝酸痛）、桑托斯（左膝酸痛）列为 Questionable，库里/巴特勒/穆迪/波尔津吉斯继续缺阵；打完爵士后迎 5 天休整期，库里瞄准 12-08 客战鹈鹕或 12-11 主战掘金复出。
+
 ### **2026-12-01 早报窗口（11-30 20:00 – 12-01 08:00 SGT）**
 
 * 本地新闻：榜鹅新体育中心 5,000 座足球场获评估有望 2027/28 赛季起承办 SPL 并成为俱乐部主场（CNA）；HDB 12-01 起收紧新双层/合并大户型组屋家庭人数门槛（≥114㎡至少 5 名亲属、<114㎡至少 2 名，CNA）；《道路交通法令》修订案 12-01 生效禁行驶中仅手持手机并增蓄意危及道路安全罪；康福德高 Zig 与 NPHVA/NTA 费率佣金强制协商机制生效；BTS THE CITY ARIRANG SINGAPORE 全岛企划 12-01 揭幕；CNA 评论吁将食品冷链纳入国家网络安全框架。
@@ -23,12 +32,3 @@
 * SpaceX：WSJ/彭博披露 SpaceX 与特斯拉 3.4 万亿美元全股票合并由独立董事特别委员会主导（高盛/大摩与 Evercore 介入），马斯克回避谈判、焦点卡在换股比例；Falcon 9 NROL-132 转 Go 瞄准 12-03 04:30 SGT（SLC-4E）；Cygnus XL（NG-25）计划今日 15:35 SGT 对接 ISS；Starship Flight 16 维持移出 FAA 12 月清单且 Starbase 无新封路。
 * 全球航天：NASA 服役近 27 年的对地观测卫星 Terra 于 12-01 正式停止科学数据采集（2027-01 彻底退役）；中科宇航力箭一号（Kinetica-1）瞄准 12-01 09:45 SGT 海上发射（Go）；ESA 罗马 12-15 部长级会议前力推 100 亿欧元独立载人航天计划。
 * 小嶋阳菜：Her lip to BEAUTY 11-30 官宣时隔约 2 年全新淡香精「DEAR ME」（8,500 日元，12-19 发售）并首度进驻伊势丹新宿办快闪店（12-09 至 12-15）；大阪康莱德「Her lip to Lounge Osaka」节日下午茶 12-01 启幕；表参道 House of Herme HOLIDAY 2026 自由入场延续至 12-02，LATTEST 快闪咖啡 11-30 收官；母公司 yutori（5892）11-30 收报 2,195 日元（-2.14%）。
-
-### **2026-11-30 晚报窗口（11-30 08:00 – 11-30 20:00 SGT）**
-
-* 本地新闻：黄循财总理晚间主持新加坡伊斯兰研究学院（SCIS）成立仪式，2028 年招收首批四年制本科生、永久校址毗邻梧槽 SUSS（[CNA](https://www.channelnewsasia.com/singapore/singapore-college-islamic-studies-launch-undergraduate-lawrence-wong-6592326)）；2026 吴作栋协立奖表彰 13 名残障人士（[CNA](https://www.channelnewsasia.com/singapore/goh-chok-tong-enable-awards-2026-13-people-disabilities-6592606)）；黄循财反驳美方“产能过剩”指控并将全力交涉最高 20% 关税（[CNA](https://www.channelnewsasia.com/singapore/us-tariffs-singapore-rejects-claims-lawrence-wong-6592371)）；MHA 民调显示 86.9% 支持死刑、2027 上半年试行 Youth CRADA（[CNA](https://www.channelnewsasia.com/singapore/shanmugam-drugs-death-penalty-trafficking-serious-crimes-6591921)）；OCBC 360 账户 12-01 起最高年利率升至 5.25%（[CNA](https://www.channelnewsasia.com/singapore/ocbc-raise-interest-rates-savings-360-account-dec-1-6592086)）；林继修与梁瑞玲认罪罚款（[CNA](https://www.channelnewsasia.com/singapore/lim-kay-siu-neo-swee-lin-anti-death-penalty-public-assembly-6592181)）；AEM 在美遭商业秘密诉讼股价一度跌 8.9%，SP Group 应用故障波及电动车充电；Biscuit King 明年 1 月 31 日结业（[CNA](https://www.channelnewsasia.com/dining/biscuit-king-closure-6591846)）。
-* 军队动态：MINDEF 举行 2026 国庆奖章授勋典礼，1,091 人获颁 1,129 枚奖章（[MINDEF](https://www.mindef.gov.sg/news-and-events/latest-releases/30nov26-nr)）。
-* 专题跟踪：URA 与 SIA 推进加东东海岸路 350 米步行街公开设计竞赛并引发保育与商机讨论（[CNA](https://www.channelnewsasia.com/singapore/katong-pedestrian-mall-walkable-cycling-greenery-6592131)）；MRT/LRT、大士港、NSC、PLAB、长岛计划与南部濒水区今日无新增官方招标通报。
-* SpaceX：Falcon 9 USSF-380 今日 12:22 SGT 升空、B1082 第 27 飞降落 OCISLY，NROL-132 排期浮现（12-03 04:30 SGT TBC）；Crew-13 载人龙飞船 Grace 在轨驻留 ISS；WSJ 称 SpaceX 与特斯拉接近达成 3.4 万亿美元全股票合并；FCC 获批后马斯克再度力挺 Starmind 天基数据中心星座。
-* 全球航天：德国 Isar Aerospace 公布 101 米、50 吨 LEO 运力可复用超重型火箭 Spectrum Super Heavy（目标 2031 首飞，[European Spaceflight](https://europeanspaceflight.com/isar-aerospace-unveils-plans-for-reusable-super-heavy-rocket/)）；神舟二十三号着陆东风着陆场创外籍航天员在华着陆里程碑；2026 全球轨道发射达 282 次（成功 274 次）。
-* 金州勇士：主场 105–103 逆转 16 分绝杀快船（11–9，主场 9 连胜），桑托斯 0.2 秒压哨上篮绝杀，Lendeborg 26/8/6、波杰姆斯基 24 分、巴锡 17/12、格林末段 3 次关键防守；库里确认缺席 12-02 对爵士战并于周三复查，瞄准 12-07 客战鹈鹕或 12-10 主战掘金复出。
