@@ -7,14 +7,20 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
   <title>Newspaper · Jonathan ZHU</title>
-  <link rel="stylesheet" href="/private/project.css?v=2">
-  <script type="module" src="/private/project.js?v=2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/private/project.css?v=3">
+  <script type="module" src="/private/project.js?v=4"></script>
 </head>
 <body>
   <header class="project-bar">
     <div class="project-identity">
-      <a id="return-link" href="/private/">私人主页</a>
-      <h1>Newspaper</h1>
+      <a id="return-link" class="project-home" href="/private/" aria-label="返回私人主页" title="返回私人主页">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>
+          <path d="M9 21v-7h6v7"/>
+        </svg>
+      </a>
+      <h1 class="project-brand">News<b>paper</b></h1>
     </div>
     <nav id="project-editions" aria-label="报纸期次" hidden>
       <a href="/App_Newspaper/" data-edition="newspaper">最新一期</a>
