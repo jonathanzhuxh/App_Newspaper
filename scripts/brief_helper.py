@@ -10,6 +10,7 @@ import argparse
 import json
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -235,11 +236,16 @@ def encrypt_editions() -> None:
         path = REPO_ROOT / f"{name}.html"
         if path.exists():
             bundle[name] = path.read_text(encoding="utf-8")
+    # Scheduled jobs often run with a minimal PATH, so also look in the usual Homebrew locations.
+    node = shutil.which("node") or next(
+        (c for c in ("/opt/homebrew/bin/node", "/usr/local/bin/node") if Path(c).exists()), None)
+    if not node:
+        raise RuntimeError("node not found. Install it (brew install node); refusing to publish plaintext.")
     tmp = REPO_ROOT / ".editions.plain.json"
     try:
         tmp.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
         subprocess.run(
-            ["node", str(REPO_ROOT / "scripts/encrypt-envelope.mjs"), "newspaper",
+            [node, str(REPO_ROOT / "scripts/encrypt-envelope.mjs"), "newspaper",
              str(key_file), str(tmp), str(REPO_ROOT / "editions.enc.json")],
             cwd=REPO_ROOT, check=True,
         )
