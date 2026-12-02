@@ -1,13 +1,26 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-project="__PRIVATE_ROUTE__">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="refresh" content="0; url=https://jonathanzhuxh.github.io/private/#__PRIVATE_ROUTE__">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
   <title>Newspaper · Jonathan ZHU</title>
+  <link rel="stylesheet" href="/private/project.css?v=1">
+  <script type="module" src="/private/project.js?v=1"></script>
 </head>
 <body>
-  <p><a href="https://jonathanzhuxh.github.io/private/#__PRIVATE_ROUTE__">进入私人领域</a></p>
+  <header class="project-bar">
+    <a id="return-link" href="/private/#__PRIVATE_ROUTE__">返回私人主页</a>
+    <nav id="project-editions" aria-label="报纸期次" hidden>
+      <a href="/App_Newspaper/" data-edition="newspaper">最新一期</a>
+      <a href="/App_Newspaper/morning.html" data-edition="newspaper-morning">早报</a>
+      <a href="/App_Newspaper/evening.html" data-edition="newspaper-evening">晚报</a>
+    </nav>
+  </header>
+  <p id="project-state" role="status">正在验证私人领域会话。</p>
+  <noscript><p><a href="/private/#__PRIVATE_ROUTE__">前往私人领域解锁</a></p></noscript>
+  <main id="project-view" aria-label="Newspaper"></main>
 </body>
 </html>
