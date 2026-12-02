@@ -1,4 +1,4 @@
-import { accessPath } from '/private/routes.js?v=8';
+import { accessPath } from '/private/routes.js?v=9';
 import { clearSession, readSession } from '/private/session.js?v=1';
 import { verifyContentKey } from '/private/vault.js?v=4';
 import { loadArchive } from '/private/envelope.js?v=1';
