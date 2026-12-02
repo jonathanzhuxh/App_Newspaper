@@ -1,14 +1,34 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-project="__PRIVATE_ROUTE__">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="refresh" content="0; url=https://jonathanzhuxh.github.io/private/__PRIVATE_PATH__">
-  <link rel="canonical" href="https://jonathanzhuxh.github.io/private/__PRIVATE_PATH__">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
   <title>Newspaper · Jonathan ZHU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site/newspaper.css?v=1">
+  <script type="module" src="./site/reader.js?v=1"></script>
 </head>
 <body>
-  <p><a href="https://jonathanzhuxh.github.io/private/__PRIVATE_PATH__">打开 Newspaper</a></p>
+  <header class="project-bar">
+    <div class="project-identity">
+      <a id="return-link" class="project-home" href="/private/" aria-label="返回私人主页" title="返回私人主页">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>
+          <path d="M9 21v-7h6v7"/>
+        </svg>
+      </a>
+      <h1 class="project-brand">News<b>paper</b></h1>
+    </div>
+    <nav id="project-editions" class="edition-switch" aria-label="报纸期次" hidden>
+      <a href="/App_Newspaper/morning.html" class="edition-tab sun" data-edition="newspaper-morning" aria-label="Morning Newspaper" title="Morning Newspaper · 08:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a>
+      <a href="/App_Newspaper/evening.html" class="edition-tab moon" data-edition="newspaper-evening" aria-label="Evening Newspaper" title="Evening Newspaper · 20:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></a>
+    </nav>
+  </header>
+  <p id="project-state" role="status">正在验证私人领域会话。</p>
+  <noscript><p><a href="/private/login/?next=__PRIVATE_ROUTE__">前往私人领域解锁</a></p></noscript>
+  <main id="project-view" aria-label="Newspaper"></main>
 </body>
 </html>

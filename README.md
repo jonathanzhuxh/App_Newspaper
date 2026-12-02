@@ -2,9 +2,9 @@
 
 个人资讯电子报，每日 **08:00 / 20:00 SGT** 自动更新，通过受保护的私人领域入口阅读（顶部支持太阳/月亮图标切换早晚报）：
 
-- **默认入口（最新一期）**：https://jonathanzhuxh.github.io/private/newspaper/
-- **Morning Newspaper（早报直达）**：https://jonathanzhuxh.github.io/private/newspaper/morning/
-- **Evening Newspaper（晚报直达）**：https://jonathanzhuxh.github.io/private/newspaper/evening/
+- **默认入口（最新一期）**：https://jonathanzhuxh.github.io/App_Newspaper/
+- **Morning Newspaper（早报直达）**：https://jonathanzhuxh.github.io/App_Newspaper/morning.html
+- **Evening Newspaper（晚报直达）**：https://jonathanzhuxh.github.io/App_Newspaper/evening.html
 
 ## 内容结构
 
@@ -30,4 +30,4 @@
 - `scripts/brief_helper.py`：本地辅助脚本（自动拉取时间、天气、汇率、RSS 参考，并渲染提交推送）
 - `BRIEF_SPEC.md`：简报生成规范与模板占位符说明
 - `memory/memory-log.md`：近期已播报新闻去重与状态基线
-- `.github/workflows/daily-brief.yml`：GitHub Pages 私人入口跳转页部署工作流
+- `.github/workflows/daily-brief.yml`：GitHub Pages 阅读器部署工作流
