@@ -1,14 +1,15 @@
-import { accessPath } from '/private/routes.js?v=6';
+import { accessPath } from '/private/routes.js?v=8';
 import { clearSession, readSession } from '/private/session.js?v=1';
 import { verifyContentKey } from '/private/vault.js?v=4';
+import { loadArchive } from '/private/envelope.js?v=1';
 import { readLocalVault, readPublishedVault } from '/private/vault-store.js?v=1';
 
 const source = 'https://raw.githubusercontent.com/jonathanzhuxh/app_newspaper/main/';
 const basePath = new URL("../", import.meta.url).pathname;
 const editions = new Map([
-  ['newspaper', { file: 'index.html', path: basePath }],
-  ['newspaper-morning', { file: 'morning.html', path: basePath + 'morning.html' }],
-  ['newspaper-evening', { file: 'evening.html', path: basePath + 'evening.html' }],
+  ['newspaper', { file: 'index', path: basePath }],
+  ['newspaper-morning', { file: 'morning', path: basePath + 'morning.html' }],
+  ['newspaper-evening', { file: 'evening', path: basePath + 'evening.html' }],
 ]);
 const first = document.documentElement.dataset.project;
 const view = document.getElementById('project-view');
@@ -18,6 +19,7 @@ let active = first;
 let expiryTimer;
 let controller;
 let authorized = false;
+let bundle = null;
 
 async function verify(key) {
   const local = readLocalVault();
@@ -32,6 +34,7 @@ function conceal() {
   authorized = false;
   menu.hidden = true;
   view.replaceChildren();
+  bundle = null;
 }
 
 function lock() {
@@ -48,9 +51,9 @@ function markEdition(route) {
 }
 
 async function renderEdition(route, signal) {
-  const response = await fetch(source + editions.get(route).file, { credentials: 'omit', cache: 'no-store', signal });
-  if (!response.ok) throw new Error('Newspaper source unavailable');
-  const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+  const html = bundle?.[editions.get(route).file];
+  if (typeof html !== 'string') throw new Error('Newspaper source unavailable');
+  const doc = new DOMParser().parseFromString(html, 'text/html');
   const title = doc.querySelector('h1.masthead-title')?.textContent ?? doc.title;
   const indicated = title.match(/morning|evening/i)?.[0].toLowerCase();
 
@@ -87,7 +90,7 @@ async function show(route) {
   const { signal } = controller = new AbortController();
   active = route;
   markEdition(route);
-  feedback.textContent = '正在从 GitHub 读取。';
+  feedback.textContent = '正在解密。';
   try {
     const { frame, selection } = await renderEdition(route, signal);
     if (signal.aborted || !authorized) return;
@@ -127,6 +130,14 @@ async function start() {
       lock();
       return;
     }
+    const opened = await loadArchive(session.rawKey, 'newspaper', source);
+    if (opened.status !== 'ready') {
+      feedback.textContent = opened.status === 'missing-key'
+        ? '尚未配置报纸加密密钥（请在私人领域「档案管理」生成 newspaper-key.json）。'
+        : '加密报纸尚未发布。';
+      return;
+    }
+    bundle = JSON.parse(opened.text);
   } catch {
     feedback.textContent = '暂时无法验证私人档案，请刷新后重试。';
     return;

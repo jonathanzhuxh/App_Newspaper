@@ -29,5 +29,12 @@
 - `template/`：`morning-template.html` 与 `evening-template.html`（早/晚报独立模板）
 - `scripts/brief_helper.py`：本地辅助脚本（自动拉取时间、天气、汇率、RSS 参考，并渲染提交推送）
 - `BRIEF_SPEC.md`：简报生成规范与模板占位符说明
-- `memory/memory-log.md`：近期已播报新闻去重与状态基线
+- `memory/memory-log.md`：近期已播报新闻去重与状态基线（**仅保存在本机，不提交**）
 - `.github/workflows/daily-brief.yml`：GitHub Pages 阅读器部署工作流
+
+## 加密发布
+
+- 仓库中**不再包含明文**：`index.html` / `morning.html` / `evening.html` / `memory/` 仅存在于本机（已 `.gitignore`）。
+- `brief_helper.py publish` 把三份 HTML 打包后用 `newspaper-key.json` 里的 **RSA 公钥**加密成 `editions.enc.json` 再 push（需要本机有 `node`）。
+- 阅读器在你登录私人领域后（任何设备）自动解密，无需额外令牌。
+- 初始配置：私人领域 → 档案管理 → 应用加密密钥 → 下载 `newspaper-key.json` → 放到仓库根目录并提交。缺少该文件时发布会中止，绝不推送明文。

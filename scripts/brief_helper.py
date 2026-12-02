@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lightweight local helper for Morning / Evening Newspaper:
 1) `base`: fetches SGT time, NEA weather, Frankfurter FX (with daily % change), and RSS hints in ~2s.
-2) `publish`: renders HTML template, updates index.html & memory-log.md, and git-pushes to main.
+2) `publish`: renders HTML template, updates local index.html & memory-log.md, publishes encrypted editions.enc.json, and git-pushes to main.
 """
 
 from __future__ import annotations
@@ -222,6 +222,31 @@ def update_memory_log(memory_path: Path, header: str, summary_bullets: list[str]
     memory_path.write_text(text, encoding="utf-8")
 
 
+def encrypt_editions() -> None:
+    """Bundle the local plaintext editions and publish ONLY ciphertext (public-key envelope encryption)."""
+    key_file = REPO_ROOT / "newspaper-key.json"
+    if not key_file.exists():
+        raise RuntimeError(
+            "newspaper-key.json is missing. Generate it in the private portal (档案管理 → 应用加密密钥) "
+            "and put it in the repo root; refusing to publish plaintext."
+        )
+    bundle = {}
+    for name in ("index", "morning", "evening"):
+        path = REPO_ROOT / f"{name}.html"
+        if path.exists():
+            bundle[name] = path.read_text(encoding="utf-8")
+    tmp = REPO_ROOT / ".editions.plain.json"
+    try:
+        tmp.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+        subprocess.run(
+            ["node", str(REPO_ROOT / "scripts/encrypt-envelope.mjs"), "newspaper",
+             str(key_file), str(tmp), str(REPO_ROOT / "editions.enc.json")],
+            cwd=REPO_ROOT, check=True,
+        )
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def run_git(args: list[str], use_caffeinate: bool = False) -> None:
     cmd = (["caffeinate", "-i"] if use_caffeinate and platform.system() == "Darwin" else []) + ["git", *args]
     subprocess.run(cmd, cwd=REPO_ROOT, check=True)
@@ -282,7 +307,8 @@ def main() -> int:
                 base["GENERATED_TIME"],
             )
 
-        run_git(["add", "index.html", f"{edition}.html", "memory/memory-log.md"])
+        encrypt_editions()
+        run_git(["add", "editions.enc.json"])
         status = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
         if status.returncode != 0:
             run_git(["commit", "-m", f"chore(brief): update {now_sgt.strftime('%Y-%m-%d')} {edition} newspaper"])
@@ -291,7 +317,7 @@ def main() -> int:
         else:
             print("No changes to commit.")
 
-        print(f"Published {edition}.html and index.html ({base['GENERATED_TIME']})")
+        print(f"Published encrypted editions.enc.json ({base['GENERATED_TIME']})")
         return 0
 
     return 1
