@@ -1,8 +1,8 @@
 # App_Newspaper · Morning & Evening Newspaper
 
-- **默认入口（自动展示最新一期，顶部可切换 Morning / Evening Newspaper）**：https://jonathanzhuxh.github.io/App_Newspaper/
-- **Morning Newspaper 直达**：https://jonathanzhuxh.github.io/App_Newspaper/morning.html
-- **Evening Newspaper 直达**：https://jonathanzhuxh.github.io/App_Newspaper/evening.html
+- **默认入口（自动展示最新一期，顶部可切换 Morning / Evening Newspaper）**：https://jonathanzhuxh.github.io/private/newspaper/
+- **Morning Newspaper 直达**：https://jonathanzhuxh.github.io/private/newspaper/morning/
+- **Evening Newspaper 直达**：https://jonathanzhuxh.github.io/private/newspaper/evening/
 
 ## 内容模块结构
 

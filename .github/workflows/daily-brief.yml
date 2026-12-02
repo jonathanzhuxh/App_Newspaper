@@ -34,9 +34,9 @@ jobs:
       - name: Stage static site files
         run: |
           mkdir -p _site
-          sed 's/__PRIVATE_ROUTE__/newspaper/g' private-entry.html > _site/index.html
-          sed 's/__PRIVATE_ROUTE__/newspaper-morning/g' private-entry.html > _site/morning.html
-          sed 's/__PRIVATE_ROUTE__/newspaper-evening/g' private-entry.html > _site/evening.html
+          sed 's|__PRIVATE_PATH__|newspaper/|g' private-entry.html > _site/index.html
+          sed 's|__PRIVATE_PATH__|newspaper/morning/|g' private-entry.html > _site/morning.html
+          sed 's|__PRIVATE_PATH__|newspaper/evening/|g' private-entry.html > _site/evening.html
           cp .nojekyll _site/
 
       - name: Upload Pages artifact
