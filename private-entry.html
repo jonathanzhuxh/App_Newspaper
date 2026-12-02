@@ -7,12 +7,15 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
   <title>Newspaper · Jonathan ZHU</title>
-  <link rel="stylesheet" href="/private/project.css?v=1">
-  <script type="module" src="/private/project.js?v=1"></script>
+  <link rel="stylesheet" href="/private/project.css?v=2">
+  <script type="module" src="/private/project.js?v=2"></script>
 </head>
 <body>
   <header class="project-bar">
-    <a id="return-link" href="/private/#__PRIVATE_ROUTE__">返回私人主页</a>
+    <div class="project-identity">
+      <a id="return-link" href="/private/">私人主页</a>
+      <h1>Newspaper</h1>
+    </div>
     <nav id="project-editions" aria-label="报纸期次" hidden>
       <a href="/App_Newspaper/" data-edition="newspaper">最新一期</a>
       <a href="/App_Newspaper/morning.html" data-edition="newspaper-morning">早报</a>
@@ -20,7 +23,7 @@
     </nav>
   </header>
   <p id="project-state" role="status">正在验证私人领域会话。</p>
-  <noscript><p><a href="/private/#__PRIVATE_ROUTE__">前往私人领域解锁</a></p></noscript>
+  <noscript><p><a href="/private/login/?next=__PRIVATE_ROUTE__">前往私人领域解锁</a></p></noscript>
   <main id="project-view" aria-label="Newspaper"></main>
 </body>
 </html>
