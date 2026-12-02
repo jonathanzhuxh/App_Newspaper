@@ -5,3 +5,5 @@
 /memory/
 .editions.plain.json
 .DS_Store
+__pycache__/
+*.pyc
