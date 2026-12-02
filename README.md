@@ -2,9 +2,9 @@
 
 个人资讯电子报，每日 **08:00 / 20:00 SGT** 自动更新，通过受保护的私人领域入口阅读（顶部支持太阳/月亮图标切换早晚报）：
 
-- **默认入口（最新一期）**：https://jonathanzhuxh.github.io/App_Newspaper/
-- **Morning Newspaper（早报直达）**：https://jonathanzhuxh.github.io/App_Newspaper/morning.html
-- **Evening Newspaper（晚报直达）**：https://jonathanzhuxh.github.io/App_Newspaper/evening.html
+- **默认入口（最新一期）**：https://jonathanzhuxh.github.io/app_newspaper/
+- **Morning Newspaper（早报直达）**：https://jonathanzhuxh.github.io/app_newspaper/morning.html
+- **Evening Newspaper（晚报直达）**：https://jonathanzhuxh.github.io/app_newspaper/evening.html
 
 ## 内容结构
 

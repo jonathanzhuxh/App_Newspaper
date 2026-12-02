@@ -3,11 +3,12 @@ import { clearSession, readSession } from '/private/session.js?v=1';
 import { verifyContentKey } from '/private/vault.js?v=4';
 import { readLocalVault, readPublishedVault } from '/private/vault-store.js?v=1';
 
-const source = 'https://raw.githubusercontent.com/jonathanzhuxh/App_Newspaper/main/';
+const source = 'https://raw.githubusercontent.com/jonathanzhuxh/app_newspaper/main/';
+const basePath = new URL("../", import.meta.url).pathname;
 const editions = new Map([
-  ['newspaper', { file: 'index.html', path: '/App_Newspaper/' }],
-  ['newspaper-morning', { file: 'morning.html', path: '/App_Newspaper/morning.html' }],
-  ['newspaper-evening', { file: 'evening.html', path: '/App_Newspaper/evening.html' }],
+  ['newspaper', { file: 'index.html', path: basePath }],
+  ['newspaper-morning', { file: 'morning.html', path: basePath + 'morning.html' }],
+  ['newspaper-evening', { file: 'evening.html', path: basePath + 'evening.html' }],
 ]);
 const first = document.documentElement.dataset.project;
 const view = document.getElementById('project-view');
