@@ -7,9 +7,9 @@
   --mute: #64748B;
   --border: #E2E8F0;
   --border-strong: #CBD5E1;
-  --accent: #2563EB;
-  --accent-soft: #EFF6FF;
-  --accent-text: #1D4ED8;
+  --accent: #0F766E;
+  --accent-soft: #F0FDFA;
+  --accent-text: #115E59;
   --up: #047857;
   --up-bg: #ECFDF5;
   --down: #B91C1C;
@@ -87,13 +87,13 @@ body {
 }
 
 .edition-tab:hover {
-  color: var(--ink);
+  color: var(--accent-text);
   background: rgba(255, 255, 255, 0.75);
   border-bottom: none;
 }
 
 .edition-tab.active {
-  background: var(--surface);
+  background: var(--accent-soft);
   color: var(--ink);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
 }
@@ -416,15 +416,15 @@ h2 {
 }
 
 a {
-  color: var(--accent-text);
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px solid rgba(29, 78, 216, 0.28);
+  border-bottom: 1px solid rgba(15, 118, 110, 0.28);
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 a:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--accent-text);
+  border-bottom-color: var(--accent-text);
 }
 
 .tag-unverified {
