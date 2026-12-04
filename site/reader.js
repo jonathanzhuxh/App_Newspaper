@@ -90,7 +90,7 @@ async function show(route) {
   const { signal } = controller = new AbortController();
   active = route;
   markEdition(route);
-  feedback.textContent = '正在解密。';
+  feedback.textContent = '加载中';
   try {
     const { frame, selection } = await renderEdition(route, signal);
     if (signal.aborted || !authorized) return;
