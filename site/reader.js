@@ -15,10 +15,15 @@ const first = document.documentElement.dataset.project;
 const view = document.getElementById('project-view');
 const feedback = document.getElementById('project-state');
 const menu = document.getElementById('project-editions');
+const bar = document.getElementById('project-bar');
+const loading = document.getElementById('project-loading');
+const lockBtn = document.getElementById('lock-btn');
 let active = first;
 let expiryTimer;
+let sessionExpiry;
 let controller;
 let authorized = false;
+let concealed = false;
 let bundle = null;
 
 async function verify(key) {
@@ -28,11 +33,19 @@ async function verify(key) {
   return Boolean(published && await verifyContentKey(published, key));
 }
 
+function fail(message) {
+  loading.hidden = true;
+  feedback.textContent = message;
+}
+
 function conceal() {
   clearTimeout(expiryTimer);
   controller?.abort();
   authorized = false;
-  menu.hidden = true;
+  concealed = true;
+  bar.hidden = true;
+  loading.hidden = false;
+  feedback.textContent = '';
   view.replaceChildren();
   bundle = null;
 }
@@ -90,18 +103,24 @@ async function show(route) {
   const { signal } = controller = new AbortController();
   active = route;
   markEdition(route);
-  feedback.textContent = '加载中';
+  feedback.textContent = '';
   try {
     const { frame, selection } = await renderEdition(route, signal);
     if (signal.aborted || !authorized) return;
+    frame.addEventListener('load', () => {
+      if (signal.aborted || !authorized) return;
+      if (sessionExpiry <= Date.now()) { lock(); return; }
+      markEdition(selection);
+      loading.hidden = true;
+      bar.hidden = false;
+    }, { once: true });
     view.replaceChildren(frame);
-    markEdition(selection);
-    feedback.textContent = '';
   } catch {
-    if (!signal.aborted) feedback.textContent = '暂时无法读取报纸，请稍后刷新。';
+    if (!signal.aborted) fail('暂时无法读取报纸，请稍后刷新。');
   }
 }
 
+lockBtn.addEventListener('click', lock);
 menu.addEventListener('click', event => {
   const link = event.target.closest('a[data-edition]');
   if (!link || !authorized || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -123,34 +142,40 @@ window.addEventListener('pageshow', event => {
 });
 
 async function start() {
-  if (!editions.has(first)) return;
+  if (!editions.has(first)) {
+    fail('无法识别报纸期次，请从私人领域重新打开。');
+    return;
+  }
   const session = await readSession();
   try {
     if (!session || !await verify(session.rawKey) || session.expires <= Date.now()) {
-      lock();
+      if (!concealed) lock();
       return;
     }
+    if (concealed) return;
     const opened = await loadArchive(session.rawKey, 'newspaper', source);
+    if (concealed) return;
     if (opened.status !== 'ready') {
-      feedback.textContent = opened.status === 'missing-key'
-        ? '尚未配置报纸加密密钥（请在私人领域「档案管理」生成 newspaper-key.json）。'
-        : '加密报纸尚未发布。';
+      fail(opened.status === 'missing-key'
+        ? '尚未配置报纸加密密钥（请在私人领域「Profile」生成 newspaper-key.json）。'
+        : '加密报纸尚未发布。');
       return;
     }
     bundle = JSON.parse(opened.text);
   } catch {
-    feedback.textContent = '暂时无法验证私人档案，请刷新后重试。';
+    if (!concealed) fail('暂时无法验证私人档案，请刷新后重试。');
     return;
   } finally {
     session?.rawKey.fill(0);
   }
 
+  if (session.expires <= Date.now()) { lock(); return; }
   authorized = true;
-  expiryTimer = setTimeout(lock, Math.max(0, session.expires - Date.now()));
+  sessionExpiry = session.expires;
+  expiryTimer = setTimeout(lock, Math.max(0, sessionExpiry - Date.now()));
   const url = new URL(location.href);
   url.searchParams.delete('entry');
   history.replaceState({ route: first }, '', url);
-  menu.hidden = false;
   show(first);
 }
 start();
