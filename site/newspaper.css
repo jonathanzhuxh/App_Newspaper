@@ -14,6 +14,12 @@
 
 * { box-sizing: border-box; }
 [hidden], #project-state:empty { display: none !important; }
+.project-shell-loading { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; pointer-events: none; }
+@media (scripting: none) { .project-shell-loading { display: none; } }
+#project-bar[hidden] ~ #project-view { visibility: hidden; }
+.project-bar .project-shell-tools { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.project-bar .project-shell-action { min-height: 44px; }
+.project-bar .project-shell-home { width: 44px; min-height: 44px; }
 
 body {
   margin: 0;
