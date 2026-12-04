@@ -51,7 +51,7 @@ WEATHER_ZH_MAP = {
 def http_get_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "NewspaperHelper/1.0 (+https://github.com/jonathanzhuxh/App_Newspaper)"},
+        headers={"User-Agent": "NewspaperHelper/1.0 (+https://github.com/jonathanzhuxh/app_newspaper)"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
@@ -290,8 +290,14 @@ def main() -> int:
             if k != "MEMORY_SUMMARY" and isinstance(v, str):
                 replacements[k] = v.strip()
 
-        tpl_path = REPO_ROOT / f"template/{edition}-template.html"
+        template_dir = REPO_ROOT / "template"
+        tpl_path = template_dir / f"{edition}-template.html"
         html = tpl_path.read_text(encoding="utf-8")
+        css_marker = "<!-- SHARED_EDITION_CSS -->"
+        if html.count(css_marker) != 1:
+            raise RuntimeError(f"Expected one shared CSS marker in {tpl_path.name}")
+        css = (template_dir / "edition.css").read_text(encoding="utf-8")
+        html = html.replace(css_marker, css, 1)
         for k, v in replacements.items():
             html = html.replace("{{" + k + "}}", v)
 
