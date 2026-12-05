@@ -275,11 +275,7 @@ def main() -> int:
     html = render_edition_html(display, payload, args.edition, REPO_ROOT / "template")
     with tempfile.TemporaryDirectory(prefix="newspaper-") as work:
         plain = Path(work) / "edition.json"
-        bundle = {"index": html, args.edition: html}
-        sources_file = REPO_ROOT / "sources.json"
-        if sources_file.is_file():
-            bundle["sources"] = json.loads(sources_file.read_text(encoding="utf-8"))
-        plain.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+        plain.write_text(json.dumps({"index": html, args.edition: html}, ensure_ascii=False), encoding="utf-8")
         sealed = Path(work) / "edition.enc.json"
         subprocess.run(
             ["node", str(REPO_ROOT / "scripts/encrypt-envelope.mjs"), "newspaper", str(key_file), str(plain), str(sealed)],

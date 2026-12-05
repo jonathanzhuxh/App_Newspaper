@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   generate:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NEWSPAPER_CLOUD_ENABLED != 'false')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     outputs:

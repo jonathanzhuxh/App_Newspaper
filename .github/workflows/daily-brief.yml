@@ -1,11 +1,16 @@
 name: Deploy Daily Brief to GitHub Pages
 
-# 简报内容由本机 Antigravity 定时任务生成并 git push；
-# GitHub Pages 发布阅读器，期次内容由阅读器在解锁后读取。
+# 仅在阅读器前端或本 workflow 变更时重新部署 GitHub Pages；
+# 日报内容更新（editions.enc.json / sources.json）由阅读器直接从 main 分支拉取，无需重复部署 Pages。
 on:
   push:
     branches:
       - main
+    paths:
+      - 'private-entry.html'
+      - 'site/**'
+      - '.nojekyll'
+      - '.github/workflows/daily-brief.yml'
   workflow_dispatch:
 
 permissions:

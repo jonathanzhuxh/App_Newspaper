@@ -624,9 +624,6 @@ def encrypt_editions() -> None:
         path = REPO_ROOT / f"{name}.html"
         if path.exists():
             bundle[name] = path.read_text(encoding="utf-8")
-    sources_file = REPO_ROOT / "sources.json"
-    if sources_file.exists():
-        bundle["sources"] = json.loads(sources_file.read_text(encoding="utf-8"))
     node = shutil.which("node") or next(
         (c for c in ("/opt/homebrew/bin/node", "/usr/local/bin/node") if Path(c).exists()), None)
     if not node:

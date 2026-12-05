@@ -9,7 +9,6 @@ const REPO_NAME = 'app_newspaper';
 const REPO_BRANCH = 'main';
 const source = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/`;
 const SOURCES_STORAGE_KEY = 'newspaper_sources_draft_v1';
-const GH_TOKEN_STORAGE_KEY = 'newspaper_gh_pat_v1';
 
 const editions = new Map([
   ['newspaper', 'index'],
@@ -142,13 +141,8 @@ async function renderEdition(route, partView) {
 /* ==================== 消息源管理 ==================== */
 
 async function loadRemoteSources() {
-  try {
-    const res = await fetch(`${source}sources.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (res.ok) return await res.json();
-  } catch { /* fall back to bundle.sources */ }
-  if (bundle?.sources && Array.isArray(bundle.sources.sources)) {
-    return structuredClone(bundle.sources);
-  }
+  const res = await fetch(`${source}sources.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (res.ok) return await res.json();
   return { version: 1, sections: [], sources: [] };
 }
 
@@ -189,65 +183,6 @@ function downloadSourcesJson() {
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
-}
-
-function utf8ToBase64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin);
-}
-
-async function syncSourcesToGitHub(statusEl) {
-  const token = (localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '').trim();
-  if (!token) {
-    statusEl.textContent = '请先点「GitHub 同步设置」填入具有本仓库 Contents 读写权限的 Fine-Grained Token。';
-    statusEl.className = 'sm-status err';
-    return;
-  }
-  statusEl.textContent = '正在同步 sources.json 到 GitHub main 分支…';
-  statusEl.className = 'sm-status';
-
-  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/sources.json`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-    'Content-Type': 'application/json',
-  };
-
-  try {
-    let sha = undefined;
-    const getRes = await fetch(`${apiUrl}?ref=${REPO_BRANCH}`, { headers });
-    if (getRes.ok) {
-      const existing = await getRes.json();
-      sha = existing.sha;
-    } else if (getRes.status !== 404) {
-      throw new Error(`读取远端失败 (HTTP ${getRes.status})`);
-    }
-
-    const contentStr = JSON.stringify(sourcesState, null, 2) + '\n';
-    const body = {
-      message: 'chore(sources): update sources.json from reader UI',
-      content: utf8ToBase64(contentStr),
-      branch: REPO_BRANCH,
-    };
-    if (sha) body.sha = sha;
-
-    const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
-    if (!putRes.ok) {
-      const errJson = await putRes.json().catch(() => ({}));
-      throw new Error(errJson.message || `写入失败 (HTTP ${putRes.status})`);
-    }
-
-    localStorage.removeItem(SOURCES_STORAGE_KEY);
-    sourcesDirty = false;
-    statusEl.textContent = '已成功同步到 GitHub main 分支，下一次运行 base 时将自动生效。';
-    statusEl.className = 'sm-status ok';
-    renderSourcesManager();
-  } catch (err) {
-    statusEl.textContent = `同步失败：${err.message}`;
-    statusEl.className = 'sm-status err';
-  }
 }
 
 function openSourceModal(existing = null, defaultSection = '') {
@@ -383,35 +318,24 @@ async function renderSourcesManager() {
     ...Object.entries(KIND_LABELS).map(([k, label]) => `<option value="${esc(k)}" ${filterKind === k ? 'selected' : ''}>${esc(label)}</option>`),
   ].join('');
 
-  const hasToken = Boolean((localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '').trim());
-
   wrapper.innerHTML = `
     <div class="sm-sheet">
       <div class="sm-header">
         <div>
           <h2 class="sm-title">消息源管理</h2>
-          <p class="sm-sub">共 ${allSources.length} 个固定数据源（已启用 ${enabledCount} 个）· 修改即时保存在本地草稿，可导出 <code>sources.json</code> 或直推 GitHub 生效。</p>
+          <p class="sm-sub">共 ${allSources.length} 个固定数据源（已启用 ${enabledCount} 个）· 直接读取仓库根目录明文 <code>sources.json</code>，修改后导出替换或直接在 GitHub 编辑即可生效。</p>
         </div>
         <div class="sm-actions">
           <button type="button" class="sm-btn primary" id="sm-add-btn">+ 新增消息源</button>
           <button type="button" class="sm-btn" id="sm-export-btn">导出 sources.json</button>
-          <button type="button" class="sm-btn" id="sm-sync-btn">同步到 GitHub</button>
-          <button type="button" class="sm-btn ghost" id="sm-token-toggle">${hasToken ? 'GitHub Token 已配置' : 'GitHub 同步设置'}</button>
+          <a class="sm-btn ghost" href="https://github.com/jonathanzhuxh/app_newspaper/edit/main/sources.json" target="_blank" rel="noopener noreferrer">在 GitHub 编辑</a>
           ${sourcesDirty ? '<button type="button" class="sm-btn danger-ghost" id="sm-reset-btn">放弃本地修改</button>' : ''}
         </div>
       </div>
-
-      <div id="sm-token-box" class="sm-token-box" hidden>
-        <label>GitHub Fine-Grained Token（仅存当前浏览器 localStorage，需对 <code>${REPO_OWNER}/${REPO_NAME}</code> 授予 Contents 读写权限）：
-          <div class="sm-token-row">
-            <input id="sm-token-input" type="password" placeholder="github_pat_..." value="${esc(localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '')}">
-            <button type="button" class="sm-btn primary" id="sm-token-save">保存 Token</button>
-            <button type="button" class="sm-btn" id="sm-token-clear">清除</button>
-          </div>
         </label>
       </div>
 
-      <p id="sm-status" class="sm-status">${sourcesDirty ? '检测到未同步的本地修改：请点击「导出 sources.json」覆盖本地仓库，或点击「同步到 GitHub」。' : ''}</p>
+      <p id="sm-status" class="sm-status">${sourcesDirty ? '检测到未保存回仓库的本地修改：请点击「导出 sources.json」覆盖提交到仓库。' : ''}</p>
 
       <div class="sm-filters">
         <select id="sm-filter-sec" aria-label="按板块筛选">${secOptions}</select>
@@ -496,20 +420,6 @@ async function renderSourcesManager() {
 
   wrapper.querySelector('#sm-add-btn').addEventListener('click', () => openSourceModal(null, filterSection.startsWith('part:') || filterSection === 'all' ? '' : filterSection));
   wrapper.querySelector('#sm-export-btn').addEventListener('click', downloadSourcesJson);
-  wrapper.querySelector('#sm-sync-btn').addEventListener('click', () => syncSourcesToGitHub(statusEl));
-
-  const tokenBox = wrapper.querySelector('#sm-token-box');
-  wrapper.querySelector('#sm-token-toggle').addEventListener('click', () => {
-    tokenBox.hidden = !tokenBox.hidden;
-  });
-  wrapper.querySelector('#sm-token-save').addEventListener('click', () => {
-    const val = wrapper.querySelector('#sm-token-input').value.trim();
-    if (val) localStorage.setItem(GH_TOKEN_STORAGE_KEY, val);
-    tokenBox.hidden = true;
-    statusEl.textContent = 'GitHub Token 已保存到当前浏览器。';
-    statusEl.className = 'sm-status ok';
-    renderSourcesManager();
-  });
   wrapper.querySelector('#sm-token-clear').addEventListener('click', () => {
     localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
     tokenBox.hidden = true;
