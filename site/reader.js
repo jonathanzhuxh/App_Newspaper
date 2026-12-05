@@ -10,11 +10,10 @@ const REPO_BRANCH = 'main';
 const source = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/`;
 const SOURCES_STORAGE_KEY = 'newspaper_sources_draft_v1';
 
-const basePath = new URL('../', import.meta.url).pathname;
 const editions = new Map([
-  ['newspaper', { file: 'index', path: basePath }],
-  ['newspaper-morning', { file: 'morning', path: basePath + 'morning.html' }],
-  ['newspaper-evening', { file: 'evening', path: basePath + 'evening.html' }],
+  ['newspaper', 'index'],
+  ['newspaper-morning', 'morning'],
+  ['newspaper-evening', 'evening'],
 ]);
 
 const KIND_LABELS = {
@@ -29,7 +28,6 @@ const KIND_LABELS = {
 const first = document.documentElement.dataset.project;
 const view = document.getElementById('project-view');
 const feedback = document.getElementById('project-state');
-const menu = document.getElementById('project-editions');
 const viewMenu = document.getElementById('project-views');
 const bar = document.getElementById('project-bar');
 const loading = document.getElementById('project-loading');
@@ -94,13 +92,6 @@ function lock() {
   location.replace(accessPath(active));
 }
 
-function markEdition(route) {
-  for (const link of menu.querySelectorAll('[data-edition]')) {
-    if (link.dataset.edition === route) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-}
-
 function markView(v) {
   if (!viewMenu) return;
   for (const btn of viewMenu.querySelectorAll('[data-view]')) {
@@ -110,11 +101,10 @@ function markView(v) {
 }
 
 async function renderEdition(route, partView) {
-  const html = bundle?.[editions.get(route).file];
+  const key = editions.get(route) || 'index';
+  const html = bundle?.[key] ?? bundle?.index;
   if (typeof html !== 'string') throw new Error('Newspaper source unavailable');
   const doc = new DOMParser().parseFromString(html, 'text/html');
-  const title = doc.querySelector('h1.masthead-title')?.textContent ?? doc.title;
-  const indicated = title.match(/morning|evening/i)?.[0].toLowerCase();
 
   for (const node of doc.querySelectorAll('script, base, meta[http-equiv], iframe, object, embed, link[rel="preconnect"], .edition-bar, .edition-tab, .edition-brand')) {
     node.remove();
@@ -153,7 +143,7 @@ async function renderEdition(route, partView) {
   frame.referrerPolicy = 'no-referrer';
   frame.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox');
   frame.srcdoc = '<!doctype html>\n' + doc.documentElement.outerHTML;
-  return { frame, selection: route === 'newspaper' && indicated ? 'newspaper-' + indicated : route };
+  return { frame };
 }
 
 /* ==================== 消息源管理 ==================== */
@@ -502,7 +492,6 @@ async function show(route) {
   controller?.abort();
   const { signal } = controller = new AbortController();
   active = route;
-  markEdition(route);
   markView(activeView);
   feedback.textContent = '';
 
@@ -512,12 +501,11 @@ async function show(route) {
   }
 
   try {
-    const { frame, selection } = await renderEdition(route, activeView);
+    const { frame } = await renderEdition(route, activeView);
     if (signal.aborted || !authorized) return;
     frame.addEventListener('load', () => {
       if (signal.aborted || !authorized) return;
       if (sessionExpiry <= Date.now()) { lock(); return; }
-      markEdition(selection);
       loading.hidden = true;
       bar.hidden = false;
     }, { once: true });
@@ -538,22 +526,6 @@ viewMenu?.addEventListener('click', event => {
   show(active);
 });
 
-menu.addEventListener('click', event => {
-  const link = event.target.closest('a[data-edition]');
-  if (!link || !authorized || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const route = link.dataset.edition;
-  if (!editions.has(route)) return;
-  event.preventDefault();
-  if (activeView === 'sources') activeView = 'general';
-  if (route === active && activeView !== 'sources') { show(route); return; }
-  history.pushState({ route }, '', editions.get(route).path);
-  show(route);
-});
-
-window.addEventListener('popstate', event => {
-  const route = event.state?.route ?? first;
-  if (authorized && editions.has(route) && route !== active) show(route);
-});
 window.addEventListener('pagehide', conceal);
 window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();

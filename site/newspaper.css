@@ -11,6 +11,7 @@
   --accent-soft: #F0FDFA;
   --danger: #b91c1c;
   --danger-bg: #fef2f2;
+  --mobile-tab-h: 62px;
   font: 14px/1.7 Inter, system-ui, sans-serif;
   color: var(--text);
   background: var(--page);
@@ -36,13 +37,12 @@ body {
 .project-bar {
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  padding: 14px 28px;
+  gap: 12px 18px;
+  padding: 12px 28px;
   background: var(--header);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -66,7 +66,7 @@ body {
 
 .project-brand b { color: var(--accent); }
 
-/* 3-Tab View Switcher: 常规新闻 | 专题新闻 | 消息源管理 */
+/* Desktop 3-Tab Pill Switcher: 常规新闻 | 专题新闻 | 消息源管理 */
 .project-bar nav.view-switch {
   display: inline-flex;
   align-items: center;
@@ -79,7 +79,11 @@ body {
 }
 
 .project-bar nav.view-switch button.view-tab {
-  padding: 7px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 15px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -87,12 +91,19 @@ body {
   font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
+  cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.project-bar nav.view-switch button.view-tab svg {
+  flex-shrink: 0;
+}
+
+.tab-label-short { display: none; }
+
 .project-bar nav.view-switch button.view-tab:hover {
   color: var(--accent-hover);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .project-bar nav.view-switch button.view-tab[aria-current="page"] {
@@ -124,43 +135,11 @@ body {
 }
 
 .project-bar a:hover, .project-bar button:hover { color: var(--accent-hover); }
-.project-bar a[aria-current="page"] {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
 .project-bar :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 #project-state { margin: .75rem 1rem; }
 #project-view { display: flex; flex: 1; min-height: 0; overflow: auto; }
 #project-view iframe { flex: 1; width: 100%; border: 0; }
-
-.project-bar nav.edition-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--page);
-}
-
-.project-bar nav.edition-switch a.edition-tab {
-  width: 40px;
-  height: 34px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #64748b;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.project-bar nav.edition-switch a.edition-tab svg { width: 18px; height: 18px; display: block; }
-.project-bar nav.edition-switch a.edition-tab:hover { color: var(--accent-hover); background: rgba(255, 255, 255, 0.8); }
-.project-bar nav.edition-switch a.edition-tab[aria-current="page"] { background: var(--accent-soft); border: 0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1); }
-.project-bar nav.edition-switch a.edition-tab.sun[aria-current="page"] { color: #d97706; }
-.project-bar nav.edition-switch a.edition-tab.moon[aria-current="page"] { color: #4338ca; }
 
 /* ==================== 消息源管理界面 ==================== */
 .sm-wrap {
@@ -174,7 +153,7 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: clamp(20px, 3.5vw, 36px);
+  padding: clamp(18px, 3.5vw, 36px);
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
 
@@ -229,7 +208,7 @@ body {
   font: inherit;
   font-size: 13.5px;
 }
-.sm-filters input { flex: 1; min-width: 200px; }
+.sm-filters input { flex: 1; min-width: 180px; }
 
 .sm-groups { display: flex; flex-direction: column; gap: 18px; }
 
@@ -329,7 +308,7 @@ body {
 .sm-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 40;
   background: rgba(15, 23, 42, 0.45);
   display: grid;
   place-items: center;
@@ -383,11 +362,68 @@ body {
   border-top: 1px solid var(--border);
 }
 
-@media (max-width: 720px) {
-  .project-bar { padding: 10px 14px; }
-  .project-bar nav.view-switch { order: 3; width: 100%; justify-content: center; }
+/* ==================== Mobile Native Bottom Tab Bar ==================== */
+@media (max-width: 680px) {
+  .project-bar {
+    padding: 10px 14px;
+  }
+
+  .project-bar nav.view-switch {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.94);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  .project-bar nav.view-switch button.view-tab {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 4px;
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.2;
+  }
+
+  .project-bar nav.view-switch button.view-tab svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .project-bar nav.view-switch button.view-tab[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: none;
+  }
+
+  .tab-label-full { display: none; }
+  .tab-label-short { display: inline; }
+
+  /* Keep content clear of the fixed bottom tab bar */
+  #project-view {
+    padding-bottom: calc(var(--mobile-tab-h) + env(safe-area-inset-bottom));
+  }
+
+  .sm-wrap {
+    padding-bottom: 24px;
+  }
+
   .sm-form-row { grid-template-columns: 1fr; }
   .sm-row { flex-wrap: wrap; }
 }
 
-@media print { .project-bar { display: none; } }
+@media print {
+  .project-bar, .project-bar nav.view-switch { display: none; }
+}

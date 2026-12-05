@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-project="__PRIVATE_ROUTE__">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
@@ -25,16 +25,24 @@
     </div>
 
     <nav id="project-views" class="view-switch" aria-label="版面切换">
-      <button type="button" class="view-tab project-shell-action" data-view="general" aria-current="page">常规新闻</button>
-      <button type="button" class="view-tab project-shell-action" data-view="special">专题新闻</button>
-      <button type="button" class="view-tab project-shell-action" data-view="sources">消息源管理</button>
+      <button type="button" class="view-tab" data-view="general" aria-current="page">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        <span class="tab-label-full">常规新闻</span>
+        <span class="tab-label-short">常规</span>
+      </button>
+      <button type="button" class="view-tab" data-view="special">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span class="tab-label-full">专题新闻</span>
+        <span class="tab-label-short">专题</span>
+      </button>
+      <button type="button" class="view-tab" data-view="sources">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+        <span class="tab-label-full">消息源管理</span>
+        <span class="tab-label-short">消息源</span>
+      </button>
     </nav>
 
     <div class="project-shell-tools">
-      <nav id="project-editions" class="edition-switch" aria-label="报纸期次">
-        <a href="./morning.html" class="edition-tab sun project-shell-action" data-edition="newspaper-morning" aria-label="Morning Newspaper" title="Morning Newspaper · 08:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a>
-        <a href="./evening.html" class="edition-tab moon project-shell-action" data-edition="newspaper-evening" aria-label="Evening Newspaper" title="Evening Newspaper · 20:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></a>
-      </nav>
       <button id="lock-btn" class="project-shell-action" type="button">锁定</button>
     </div>
   </header>
