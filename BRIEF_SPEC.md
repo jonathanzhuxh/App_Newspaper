@@ -12,7 +12,7 @@
    脚本输出 `RUN_DATE`、`RUN_TIME`、`GENERATED_TIME`、天气、汇率及 `rss_hints`（CNA 新加坡最新条目 + Launch Library 2 发射排期）。
 
 2. **联网补全新闻并写入 JSON 文件**（例如 `/tmp/brief_content.json`）：
-   按下方「优先参考来源」查找并核对新闻，参考 `memory/memory-log.md` 去重，补齐对应版本的栏目内容：
+   按下方「优先参考来源」查找并核对新闻，每期检查当期相关栏目的「固定社媒来源」，参考 `memory/memory-log.md` 去重，补齐对应版本的栏目内容：
    - **开头固定速览（早/晚报通用）**：
      - `GSW_LATEST_SCORE`：金州勇士最新比分、当前战绩与下一场赛程一句话速览
      - `SPACEX_FALCON_LATEST`：最新猎鹰火箭发射与回收动态（一句话）
@@ -40,7 +40,7 @@
 
 ## 二、优先参考来源（生成流程第 2 步）
 
-RSS、Atom 和媒体报道用来发现线索。日期、工程状态、赛果和发射结果优先核对发布方原文。下列来源是编辑优先级，不表示已接入 `base`；天气、空气质量、汇率及现有 `rss_hints` 保持原流程。
+RSS、Atom 和媒体报道用来发现线索。固定检查相关官方账号和本人发布的公开社媒原帖；原帖是其自身公告、发言和现场素材的一手来源。日期、工程状态、赛果和发射结果以相应正式记录为准。下列来源是编辑优先级，不表示已接入 `base`；天气、空气质量、汇率及现有 `rss_hints` 保持原流程。
 
 | 栏目 | 优先参考 | 补充与备用 |
 | --- | --- | --- |
@@ -50,7 +50,21 @@ RSS、Atom 和媒体报道用来发现线索。日期、工程状态、赛果和
 | SpaceX | [Launch Library 2](https://ll.thespacedevs.com/docs)给排期（已接入）；[SpaceX 发射页](https://www.spacex.com/launches/)核对发射时间与结果 | [NASASpaceflight 文章 RSS](https://www.nasaspaceflight.com/feed/)优先提供现场和行业线索；阅读器可读，Mac 直连待测，失败时用 [NSF YouTube Atom](https://www.youtube.com/feeds/videos.xml?channel_id=UCSUu1lih2RifWkKtDOJdsBA)。[Ars Technica Space](https://arstechnica.com/space/feed/)补技术背景。 |
 | 全球航天 | [NASA 新闻 RSS](https://www.nasa.gov/news-release/feed/)、[ESA 最新新闻 RSS](https://www.esa.int/rss/latest-news-homepage.rss) | [JPL 新闻 RSS](https://www.jpl.nasa.gov/feeds/news/)补深空任务；与 NASA 和 SpaceX 栏目去重。 |
 | 勇士 | [NBA 官方赛程及技术统计](https://www.nba.com/schedule/warriors)核对赛果、数据与下一场 | [Dubs Talk RSS](https://feeds.simplecast.com/XRRpWZze)和 [Golden State of Mind Atom](https://www.goldenstateofmind.com/rss/index.xml)补英文复盘和轮换分析；区分评论、传闻与事实。 |
-| 品牌动态 | [Her lip to 新闻 Atom](https://herlipto.jp/blogs/news.atom)、[品牌运营公告 Atom](https://herlipto.jp/blogs/information.atom)、[yutori IR](https://yutori.tokyo/ir/news/) | 公开社媒仅作相应栏目线索；X / Instagram 的 RSSHub 路由尚未验证，不作固定依赖。 |
+| 品牌动态 | [Her lip to 新闻 Atom](https://herlipto.jp/blogs/news.atom)、[品牌运营公告 Atom](https://herlipto.jp/blogs/information.atom)、[yutori IR](https://yutori.tokyo/ir/news/) | 固定查小嶋阳菜本人和 Her lip to 官方社媒（见下节）。 |
 
 - 同一事件在不同媒体、社媒或栏目出现，只留一次，优先链接原发公告或原创报道。转载不算第二个独立来源。
 - 单源超时、被拒绝或返回过期条目时，改查官方网页或备用源；不要把旧内容当本期新闻，也不要把抓取失败当作没有新闻。付费内容只用已核实的公开信息，不推断正文。
+
+## 三、固定社媒来源（X / Instagram）
+
+在第 2 步按当期栏目检查以下公开账号。优先核对与报道相关的原创帖，引用时给原帖链接及发布时间。同一消息跨平台只收一次；账号转发的说法不因此变成其一手消息。
+
+| 栏目 | X | Instagram |
+| --- | --- | --- |
+| SpaceX（早、晚） | [SpaceX](https://x.com/SpaceX) | [SpaceX](https://www.instagram.com/spacex/) |
+| 全球航天（早、晚） | [NASA](https://x.com/NASA)、[ESA](https://x.com/esa) | [NASA](https://www.instagram.com/nasa/)、[ESA](https://www.instagram.com/europeanspaceagency/) |
+| NBA / 勇士（早、晚核对速览；晚报用于正文） | [NBA](https://x.com/NBA)、[金州勇士](https://x.com/warriors) | [NBA](https://www.instagram.com/nba/)、[金州勇士](https://www.instagram.com/warriors/) |
+| 小嶋阳菜 / Her lip to（早报） | [小嶋阳菜](https://x.com/kojiharunyan)、[Her lip to](https://x.com/Herlipto_info) | [小嶋阳菜](https://www.instagram.com/nyanchan22/)、[Her lip to](https://www.instagram.com/herlipto/) |
+
+- 航天主要看首发公告、任务更新和现场影像；发射日期、状态和结果与任务官网核对。NBA 主要看联盟和球队的公告、声明、赛后发言及视频；比分和技术统计仍取官方比赛记录。品牌与本人原帖适合确认发布和发言，具体活动日期、销售或公司事项按对应官网或公告核对。
+- 固定检查不等于固定刊登，也不等于自动抓取已接入。RSSHub 生成的订阅只有在验证能持续读取新帖后才作为读取渠道；若不可用，直接查公开原帖，仍无法核实则用官网或其他已验证来源，不阻塞出报。不得把读不到写成「没有更新」。
