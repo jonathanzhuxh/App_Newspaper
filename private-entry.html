@@ -8,9 +8,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
   <title>Newspaper · Jonathan ZHU</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./site/newspaper.css?v=3">
+  <link rel="stylesheet" href="./site/newspaper.css?v=5">
   <link rel="stylesheet" href="/private/project-shell.css?v=2">
-  <script type="module" src="./site/reader.js?v=6"></script>
+  <script type="module" src="./site/reader.js?v=8"></script>
 </head>
 <body class="private-project">
   <header id="project-bar" class="project-bar project-shell-bar" hidden>
@@ -23,6 +23,13 @@
       </a>
       <h1 class="project-brand project-shell-title">News<b>paper</b></h1>
     </div>
+
+    <nav id="project-views" class="view-switch" aria-label="版面切换">
+      <button type="button" class="view-tab project-shell-action" data-view="general" aria-current="page">常规新闻</button>
+      <button type="button" class="view-tab project-shell-action" data-view="special">专题新闻</button>
+      <button type="button" class="view-tab project-shell-action" data-view="sources">消息源管理</button>
+    </nav>
+
     <div class="project-shell-tools">
       <nav id="project-editions" class="edition-switch" aria-label="报纸期次">
         <a href="./morning.html" class="edition-tab sun project-shell-action" data-edition="newspaper-morning" aria-label="Morning Newspaper" title="Morning Newspaper · 08:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a>

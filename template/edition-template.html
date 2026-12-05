@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="{{EDITION_TITLE}} — 私人双期电子报：常规新闻（气象、新加坡国内、国际与汇率、科技、军事、全球航天）与专题新闻（榜鹅、新加坡重大工程、新加坡军队、SpaceX、金州勇士、小嶋阳菜）。">
+<title>{{EDITION_TITLE}} · {{RUN_DATE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Modern Digital E-Paper · Unified Morning/Evening Edition */
+<!-- SHARED_EDITION_CSS -->
+
+/* Unified 2-Part Divider & Inline FX Strip */
+.part-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.part-banner-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+}
+
+.part-banner-sub {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 11px;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+
+.part-banner + .sec {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: none;
+}
+
+.inline-fx-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+
+.weather-note {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--ink2);
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <nav class="edition-bar" aria-label="Newspaper edition switcher">
+    <div class="edition-switch">
+      <a href="morning.html" class="edition-tab sun {{MORNING_TAB_ACTIVE}}" {{MORNING_ARIA_CURRENT}} aria-label="Morning Newspaper" title="Morning Newspaper · 08:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></a>
+      <a href="evening.html" class="edition-tab moon {{EVENING_TAB_ACTIVE}}" {{EVENING_ARIA_CURRENT}} aria-label="Evening Newspaper" title="Evening Newspaper · 20:00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></a>
+    </div>
+  </nav>
+
+  <article class="sheet">
+    <header class="masthead">
+      <div class="masthead-kicker">{{EDITION_KICKER}}</div>
+      <h1 class="masthead-title">{{EDITION_TITLE}}</h1>
+      <div class="dateline-bar" aria-label="发行日期与时间信息">
+        <div class="dateline-item">
+          <span class="dateline-label">运行日期</span>
+          <span class="dateline-val">{{RUN_DATE}}</span>
+        </div>
+        <div class="dateline-item">
+          <span class="dateline-label">运行时间</span>
+          <span class="dateline-val">{{RUN_TIME}}</span>
+        </div>
+        <div class="dateline-item">
+          <span class="dateline-label">生成时间</span>
+          <span class="dateline-val">{{GENERATED_TIME}}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 第一部分：常规新闻 ==================== -->
+    <div data-part="general">
+      <div class="part-banner" id="part-general">
+        <span class="part-banner-title">第一部分 · 常规新闻</span>
+        <span class="part-banner-sub">PART I · GENERAL BRIEFING</span>
+      </div>
+
+      <!-- 1. 天气和气象 -->
+      <section class="sec" id="weather">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">01</span>
+            <h2>天气和气象</h2>
+          </div>
+          <span class="sec-tag"><a href="https://www.nea.gov.sg/weather" target="_blank" rel="noopener noreferrer">NEA</a> / <a href="https://www.haze.sg/" target="_blank" rel="noopener noreferrer">Haze.sg</a></span>
+        </div>
+        <div class="utility-card">
+          <div class="weather-list">
+            <div class="weather-row">
+              <span class="metric-label">今日天气</span>
+              <span class="metric-val">{{WEATHER_CONDITION}}</span>
+            </div>
+            <div class="weather-row">
+              <span class="metric-label">气温</span>
+              <span class="metric-val">{{TEMP_RANGE}}</span>
+            </div>
+            <div class="weather-row">
+              <span class="metric-label">24小时 PSI</span>
+              <span class="metric-val">{{PSI_RANGE}}</span>
+            </div>
+            <div class="weather-row">
+              <span class="metric-label">1小时 PM2.5</span>
+              <span class="metric-val">{{PM25_RANGE}}</span>
+            </div>
+          </div>
+          {{WEATHER_NOTE_BLOCK}}
+        </div>
+      </section>
+
+      <!-- 2. 国内新闻 -->
+      <section class="sec" id="local-news">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">02</span>
+            <h2>国内新闻</h2>
+          </div>
+          <span class="sec-tag">SINGAPORE POLITICS · ECONOMY · SOCIETY</span>
+        </div>
+        <ul class="article-list">
+          {{LOCAL_NEWS_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 3. 国际新闻（含汇率） -->
+      <section class="sec" id="world-news">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">03</span>
+            <h2>国际新闻</h2>
+          </div>
+          <span class="sec-tag">US · EUROPE · JAPAN · KOREA · TAIWAN &amp; FX</span>
+        </div>
+        <div class="inline-fx-card" id="fx">
+          <div class="utility-head">
+            <span class="utility-title">参考汇率 · SGD</span>
+            <span class="utility-src">{{FX_SOURCE_NOTE}}</span>
+          </div>
+          <div class="fx-strip">
+            <div>
+              <div class="metric-label">SGD / CNY</div>
+              <div class="fx-val">{{FX_SGD_CNY}}</div>
+              <span class="fx-delta {{FX_SGD_CNY_DIR}}">较昨日 {{FX_SGD_CNY_CHANGE}}</span>
+            </div>
+            <div>
+              <div class="metric-label">SGD / USD</div>
+              <div class="fx-val">{{FX_SGD_USD}}</div>
+              <span class="fx-delta {{FX_SGD_USD_DIR}}">较昨日 {{FX_SGD_USD_CHANGE}}</span>
+            </div>
+          </div>
+        </div>
+        <ul class="article-list">
+          {{WORLD_NEWS_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 4. 科技新闻 -->
+      <section class="sec" id="tech-news">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">04</span>
+            <h2>科技新闻</h2>
+          </div>
+          <span class="sec-tag">GOOGLE · APPLE · MICROSOFT · OPENAI · CLAUDE · X/GROK</span>
+        </div>
+        <ul class="article-list">
+          {{TECH_NEWS_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 5. 军事新闻 -->
+      <section class="sec" id="military-news">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">05</span>
+            <h2>军事新闻</h2>
+          </div>
+          <span class="sec-tag">GLOBAL DEFENCE · EQUIPMENT &amp; FORCE STRUCTURE</span>
+        </div>
+        <ul class="article-list">
+          {{MILITARY_NEWS_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 6. 全球航天新闻 -->
+      <section class="sec" id="global-space">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">06</span>
+            <h2>全球航天新闻</h2>
+          </div>
+          <span class="sec-tag">GLOBAL AEROSPACE · EX-SPACEX</span>
+        </div>
+        <ul class="article-list">
+          {{GLOBAL_SPACE_ITEMS}}
+        </ul>
+      </section>
+    </div>
+
+    <!-- ==================== 第二部分：专题新闻 ==================== -->
+    <div data-part="special">
+      <div class="part-banner" id="part-special">
+        <span class="part-banner-title">第二部分 · 专题新闻</span>
+        <span class="part-banner-sub">PART II · SPECIAL TRACKERS</span>
+      </div>
+
+      <!-- 1. 榜鹅本地新闻 -->
+      <section class="sec" id="punggol-news">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">S1</span>
+            <h2>榜鹅本地新闻</h2>
+          </div>
+          <span class="sec-tag">PUNGGOL GRC · COMMUNITY &amp; FACILITIES</span>
+        </div>
+        <ul class="article-list">
+          {{PUNGGOL_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 2. 新加坡重大工程建设 -->
+      <section class="sec" id="special-topics">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">S2</span>
+            <h2>新加坡重大工程建设</h2>
+          </div>
+          <span class="sec-tag">INFRASTRUCTURE &amp; URBAN PLANS</span>
+        </div>
+        <ul class="article-list">
+          {{SPECIAL_TOPICS_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 3. 新加坡军队动态 -->
+      <section class="sec" id="saf-news">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">S3</span>
+            <h2>新加坡军队动态</h2>
+          </div>
+          <span class="sec-tag">MINDEF &amp; SAF</span>
+        </div>
+        <ul class="article-list">
+          {{SAF_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 4. SpaceX 动态 -->
+      <section class="sec" id="spacex">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">S4</span>
+            <h2>SpaceX 动态</h2>
+          </div>
+          <span class="sec-tag">STARSHIP · FALCON · DRAGON · STARLINK</span>
+        </div>
+        <ul class="article-list">
+          {{SPACEX_ITEMS}}
+        </ul>
+      </section>
+
+      <!-- 5. 金州勇士 -->
+      <section class="sec" id="warriors">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">S5</span>
+            <h2>金州勇士</h2>
+          </div>
+          <span class="sec-tag">WARRIORS · SCORE · TACTICS &amp; ROSTER</span>
+        </div>
+        <ul class="article-list">
+          {{GSW_ITEMS}}
+        </ul>
+        {{GSW_BOXSCORE_BLOCK}}
+      </section>
+
+      <!-- 6. 小嶋阳菜 -->
+      <section class="sec" id="kojima-haruna">
+        <div class="sec-head">
+          <div class="sec-title-wrap">
+            <span class="mod-num">S6</span>
+            <h2>小嶋阳菜</h2>
+          </div>
+          <span class="sec-tag">HER LIP TO · YUTORI &amp; REVIEWS</span>
+        </div>
+        <ul class="article-list">
+          {{HLT_ITEMS}}
+        </ul>
+        {{HLT_TABLE_BLOCK}}
+      </section>
+    </div>
+
+    <section class="sec" id="sources">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="mod-num">REF</span>
+          <h2>Sources</h2>
+        </div>
+        <span class="sec-tag">参考来源</span>
+      </div>
+      <ol class="sources-list">
+        {{SOURCES_ITEMS}}
+      </ol>
+    </section>
+
+    <footer class="colophon">
+      <span>{{EDITION_TITLE}} · Digital Edition</span>
+      <span>{{RUN_DATE}} · Generated {{GENERATED_TIME}}</span>
+    </footer>
+  </article>
+</main>
+</body>
+</html>

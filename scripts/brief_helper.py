@@ -1,27 +1,41 @@
 #!/usr/bin/env python3
-"""Lightweight local helper for Morning / Evening Newspaper:
-1) `base`: fetches SGT time, NEA weather, Frankfurter FX (with daily % change), and RSS hints in ~2s.
-2) `publish`: renders HTML template, updates local index.html & memory-log.md, publishes encrypted editions.enc.json, and git-pushes to main.
+"""Lightweight local helper for Morning / Evening Newspaper (Unified Template + Dynamic sources.json):
+1) `base`: reads `sources.json`, fetches SGT time, NEA weather, Frankfurter FX,
+   and concurrent RSS/Atom/RDF/JSON hints across all enabled sources, plus outputs
+   enabled non-RSS (web/X/IG/FB) sources for Step 2.
+2) `publish`: renders unified edition-template.html, updates local index.html &
+   memory-log.md, bundles editions (+ sources.json) into encrypted editions.enc.json,
+   git-pushes to main, and optionally sends a completion email via SMTP.
+3) `test-email`: verifies local SMTP notification config (.notify.json or env).
 """
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
+import os
 import platform
 import re
 import shutil
+import smtplib
+import ssl
 import subprocess
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 SGT = ZoneInfo("Asia/Singapore")
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WEEKDAYS_ZH = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+USER_AGENT = os.environ.get(
+    "NEWSPAPER_USER_AGENT",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+)
 
 WEATHER_ZH_MAP = {
     "thundery showers": "雷阵雨",
@@ -47,17 +61,58 @@ WEATHER_ZH_MAP = {
     "slightly hazy": "轻度烟霾",
 }
 
+SECTION_LIST_KEYS = [
+    "LOCAL_NEWS_ITEMS",
+    "WORLD_NEWS_ITEMS",
+    "TECH_NEWS_ITEMS",
+    "MILITARY_NEWS_ITEMS",
+    "GLOBAL_SPACE_ITEMS",
+    "PUNGGOL_ITEMS",
+    "SPECIAL_TOPICS_ITEMS",
+    "SAF_ITEMS",
+    "SPACEX_ITEMS",
+    "GSW_ITEMS",
+    "HLT_ITEMS",
+]
 
-def http_get_text(url: str, timeout: int = 15) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": "NewspaperHelper/1.0 (+https://github.com/jonathanzhuxh/app_newspaper)"},
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+XML_NS = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rss1": "http://purl.org/rss/1.0/",
+}
 
 
-def http_get_json(url: str, timeout: int = 15) -> dict:
+def load_sources_registry(sources_path: Path | None = None) -> dict:
+    path = sources_path or (REPO_ROOT / "sources.json")
+    if not path.exists():
+        return {"version": 1, "sections": [], "sources": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def http_get_text(url: str, timeout: int = 12) -> str:
+    """Fetch URL text with urllib, falling back to curl on TLS/403 edge cases."""
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8", errors="replace")
+    except Exception as urllib_exc:
+        curl = shutil.which("curl")
+        if not curl:
+            raise urllib_exc
+        proc = subprocess.run(
+            [curl, "-fsSL", "--max-time", str(timeout), "-A", USER_AGENT, url],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        if proc.returncode == 0 and proc.stdout:
+            return proc.stdout
+        raise urllib_exc
+
+
+def http_get_json(url: str, timeout: int = 12) -> dict:
     return json.loads(http_get_text(url, timeout=timeout))
 
 
@@ -150,33 +205,195 @@ def fetch_fx() -> dict[str, str]:
     }
 
 
-def fetch_rss_hints() -> dict[str, list[str]]:
-    hints: dict[str, list[str]] = {"cna_singapore": [], "upcoming_launches": []}
-    try:
-        xml_text = http_get_text(
-            "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416"
-        )
-        root = ET.fromstring(xml_text)
-        for it in root.findall(".//item")[:10]:
-            title = (it.findtext("title") or "").strip()
-            link = (it.findtext("link") or "").strip()
-            pub = (it.findtext("pubDate") or "").strip()
-            if title and link:
-                hints["cna_singapore"].append(f"{title} ({pub}) | {link}")
-    except Exception as exc:
-        print(f"[warn] CNA RSS fetch failed: {exc}", file=sys.stderr)
+def parse_feed_entries(xml_text: str, limit: int = 5) -> list[str]:
+    """Parse RSS 2.0, Atom 1.0, or RSS 1.0 (RDF) into concise 'title (date) | link' lines."""
+    root = ET.fromstring(xml_text)
+    items: list[str] = []
 
+    rss2 = root.findall(".//item")
+    if rss2:
+        for it in rss2[:limit]:
+            title = " ".join((it.findtext("title") or "").split())
+            link = (it.findtext("link") or "").strip()
+            pub = (it.findtext("pubDate") or it.findtext("dc:date", namespaces=XML_NS) or "").strip()
+            if title and link:
+                items.append(f"{title} ({pub}) | {link}" if pub else f"{title} | {link}")
+        return items
+
+    entries = root.findall(".//atom:entry", XML_NS)
+    if entries:
+        for ent in entries[:limit]:
+            title = " ".join((ent.findtext("atom:title", namespaces=XML_NS) or "").split())
+            link = ""
+            for lk in ent.findall("atom:link", XML_NS):
+                href = (lk.attrib.get("href") or "").strip()
+                if not href:
+                    continue
+                if lk.attrib.get("rel", "alternate") == "alternate":
+                    link = href
+                    break
+                if not link:
+                    link = href
+            pub = (
+                ent.findtext("atom:published", namespaces=XML_NS)
+                or ent.findtext("atom:updated", namespaces=XML_NS)
+                or ""
+            ).strip()
+            if title and link:
+                items.append(f"{title} ({pub}) | {link}" if pub else f"{title} | {link}")
+        return items
+
+    rdf_items = root.findall(".//rss1:item", XML_NS)
+    if rdf_items:
+        for it in rdf_items[:limit]:
+            title = " ".join((it.findtext("rss1:title", namespaces=XML_NS) or "").split())
+            link = (it.findtext("rss1:link", namespaces=XML_NS) or "").strip()
+            pub = (it.findtext("dc:date", namespaces=XML_NS) or "").strip()
+            if title and link:
+                items.append(f"{title} ({pub}) | {link}" if pub else f"{title} | {link}")
+        return items
+
+    return items
+
+
+def fetch_single_xml_feed(spec: tuple[str, str, int, str | None]) -> tuple[str, list[str], str | None]:
+    key, url, limit, fallback = spec
     try:
-        ll = http_get_json("https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=8")
+        entries = parse_feed_entries(http_get_text(url, timeout=12), limit=limit)
+        if entries:
+            return key, entries, None
+        raise ValueError("empty feed")
+    except Exception as exc:
+        if fallback:
+            try:
+                entries = parse_feed_entries(http_get_text(fallback, timeout=12), limit=limit)
+                if entries:
+                    return key, entries, f"used fallback ({fallback}) after primary error: {exc}"
+            except Exception as fb_exc:
+                return key, [], f"primary failed ({exc}); fallback failed ({fb_exc})"
+        return key, [], str(exc)
+
+
+def fetch_launch_library(url: str, key: str) -> tuple[str, list[str], str | None]:
+    try:
+        ll = http_get_json(url, timeout=12)
+        out: list[str] = []
         for r in ll.get("results", []):
             name = r.get("name", "")
             net = r.get("net", "")
             status = (r.get("status") or {}).get("abbrev", "")
-            hints["upcoming_launches"].append(f"{name} | NET: {net} | {status}")
+            out.append(f"{name} | NET: {net} | {status}")
+        return key, out, None
     except Exception as exc:
-        print(f"[warn] Launch Library 2 fetch failed: {exc}", file=sys.stderr)
+        return key, [], str(exc)
 
-    return hints
+
+def fetch_espn_warriors(team_url: str) -> tuple[str, list[str], str | None]:
+    """Fetch Warriors record, latest completed game, and next scheduled game from ESPN public JSON."""
+    out: list[str] = []
+    try:
+        team_data = http_get_json(team_url, timeout=12)
+        team = team_data.get("team", {})
+        rec_items = (team.get("record") or {}).get("items") or []
+        summary = rec_items[0].get("summary", "") if rec_items else ""
+        standing = team.get("standingSummary", "")
+        if summary or standing:
+            out.append(f"Record: {summary} ({standing})" if standing else f"Record: {summary}")
+
+        sched_url = team_url.rstrip("/") + "/schedule"
+        sched = http_get_json(sched_url, timeout=12)
+        completed: list[str] = []
+        upcoming: list[str] = []
+        for ev in sched.get("events", []):
+            comps = ev.get("competitions") or []
+            if not comps:
+                continue
+            comp = comps[0]
+            status_type = (comp.get("status") or {}).get("type") or {}
+            date_str = ev.get("date", "")
+            short_name = ev.get("shortName") or ev.get("name") or ""
+            if status_type.get("completed"):
+                scores = []
+                for c in comp.get("competitors", []):
+                    abbr = (c.get("team") or {}).get("abbreviation", "")
+                    sc = (c.get("score") or {}).get("displayValue", "")
+                    wl = "W" if c.get("winner") else "L"
+                    scores.append(f"{abbr} {sc}({wl})")
+                completed.append(f"Last: {short_name} ({date_str}) | {' vs '.join(scores)}")
+            else:
+                upcoming.append(f"Next: {short_name} ({date_str})")
+        if completed:
+            out.append(completed[-1])
+        if upcoming:
+            out.append(upcoming[0])
+        return "gsw_espn_summary", out, None
+    except Exception as exc:
+        return "gsw_espn_summary", out, str(exc)
+
+
+def fetch_sources_from_registry(
+    sources_path: Path | None = None,
+) -> tuple[dict[str, list[str]], dict[str, str], dict[str, list[dict]]]:
+    """Fetch all enabled RSS/API entries from sources.json and collect enabled manual sources."""
+    reg = load_sources_registry(sources_path)
+    sources = reg.get("sources", [])
+
+    xml_specs: list[tuple[str, str, int, str | None]] = []
+    api_entries: list[dict] = []
+    manual_by_section: dict[str, list[dict]] = {}
+
+    for src in sources:
+        if not src.get("enabled", True):
+            continue
+        kind = str(src.get("kind") or "").lower()
+        sid = str(src.get("id") or "").strip()
+        url = str(src.get("url") or "").strip()
+        if not sid or not url:
+            continue
+        if kind == "rss":
+            limit = min(30, max(1, int(src.get("limit") or 5)))
+            fb = str(src.get("fallback_url") or "").strip() or None
+            xml_specs.append((sid, url, max(1, limit), fb))
+        elif kind == "api":
+            api_entries.append(src)
+        else:
+            sec = str(src.get("section") or "other")
+            manual_by_section.setdefault(sec, []).append(
+                {
+                    "name": src.get("name", sid),
+                    "kind": kind,
+                    "url": url,
+                    "note": src.get("note", ""),
+                    "fallback_url": src.get("fallback_url", ""),
+                }
+            )
+
+    hints: dict[str, list[str]] = {}
+    errors: dict[str, str] = {}
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
+        futures: list[concurrent.futures.Future] = [
+            pool.submit(fetch_single_xml_feed, spec) for spec in xml_specs
+        ]
+        for api in api_entries:
+            sid = str(api["id"])
+            url = str(api["url"])
+            if "ll.thespacedevs.com" in url:
+                out_key = "upcoming_launches" if sid == "ll2_upcoming" else (
+                    "spacex_previous_launches" if sid == "ll2_spacex_prev" else sid
+                )
+                futures.append(pool.submit(fetch_launch_library, url, out_key))
+            elif "site.api.espn.com" in url:
+                futures.append(pool.submit(fetch_espn_warriors, url))
+
+        for fut in futures:
+            key, items, err = fut.result()
+            hints[key] = items
+            if err:
+                errors[key] = err
+                print(f"[warn] {key}: {err}", file=sys.stderr)
+
+    return hints, errors, manual_by_section
 
 
 def build_base(edition_arg: str) -> dict:
@@ -189,8 +406,24 @@ def build_base(edition_arg: str) -> dict:
     if edition == "morning":
         yesterday = now_sgt - timedelta(days=1)
         run_time = f"{yesterday.strftime('%m-%d')} 20:00 – {now_sgt.strftime('%m-%d')} 08:00 SGT"
+        edition_meta = {
+            "EDITION_KICKER": "MORNING EDITION · 08:00 SGT",
+            "EDITION_TITLE": "Morning Newspaper",
+            "MORNING_TAB_ACTIVE": "active",
+            "EVENING_TAB_ACTIVE": "",
+            "MORNING_ARIA_CURRENT": 'aria-current="page"',
+            "EVENING_ARIA_CURRENT": "",
+        }
     else:
         run_time = f"{now_sgt.strftime('%m-%d')} 08:00 – {now_sgt.strftime('%m-%d')} 20:00 SGT"
+        edition_meta = {
+            "EDITION_KICKER": "EVENING EDITION · 20:00 SGT",
+            "EDITION_TITLE": "Evening Newspaper",
+            "MORNING_TAB_ACTIVE": "",
+            "EVENING_TAB_ACTIVE": "active",
+            "MORNING_ARIA_CURRENT": "",
+            "EVENING_ARIA_CURRENT": 'aria-current="page"',
+        }
 
     return {
         "edition": edition,
@@ -198,9 +431,163 @@ def build_base(edition_arg: str) -> dict:
         "RUN_DATE": run_date,
         "RUN_TIME": run_time,
         "GENERATED_TIME": generated_time,
+        **edition_meta,
         **fetch_weather(),
         **fetch_fx(),
     }
+
+
+def build_optional_blocks(payload: dict) -> dict[str, str]:
+    """Build conditional HTML blocks so empty tables or optional notes are omitted cleanly."""
+    weather_note = str(payload.get("WEATHER_NOTE") or "").strip()
+    weather_note_block = f'<div class="weather-note">{weather_note}</div>' if weather_note else ""
+
+    gsw_rows = str(payload.get("GSW_BOXSCORE_ROWS") or "").strip()
+    if gsw_rows:
+        gsw_title = str(payload.get("GSW_BOXSCORE_TITLE") or "最近一场").strip()
+        gsw_caption = str(payload.get("GSW_BOXSCORE_CAPTION") or "").strip()
+        cap_html = f'\n      <div class="table-caption">{gsw_caption}</div>' if gsw_caption else ""
+        gsw_block = (
+            f'<div class="table-wrap">\n'
+            f'        <table>\n'
+            f'          <thead>\n'
+            f'            <tr>\n'
+            f'              <th>球员（{gsw_title}）</th>\n'
+            f'              <th class="num">MIN</th>\n'
+            f'              <th class="num">PTS</th>\n'
+            f'              <th class="num">REB</th>\n'
+            f'              <th class="num">AST</th>\n'
+            f'              <th class="num">FG</th>\n'
+            f'              <th class="num">3PT</th>\n'
+            f'              <th class="num">+/-</th>\n'
+            f'              <th>场上表现与状态备注</th>\n'
+            f'            </tr>\n'
+            f'          </thead>\n'
+            f'          <tbody>\n'
+            f'            {gsw_rows}\n'
+            f'          </tbody>\n'
+            f'        </table>\n'
+            f'      </div>{cap_html}'
+        )
+    else:
+        gsw_block = ""
+
+    hlt_rows = str(payload.get("HLT_TABLE_ROWS") or "").strip()
+    if hlt_rows:
+        hlt_caption = str(payload.get("HLT_TABLE_CAPTION") or "").strip()
+        cap_html = f'\n      <div class="table-caption">{hlt_caption}</div>' if hlt_caption else ""
+        hlt_block = (
+            f'<div class="table-wrap">\n'
+            f'        <table>\n'
+            f'          <thead>\n'
+            f'            <tr>\n'
+            f'              <th>渠道 / 单品维度</th>\n'
+            f'              <th class="num">关键数据 / 评价数</th>\n'
+            f'              <th>近期动态与消费者真实风评摘要</th>\n'
+            f'            </tr>\n'
+            f'          </thead>\n'
+            f'          <tbody>\n'
+            f'            {hlt_rows}\n'
+            f'          </tbody>\n'
+            f'        </table>\n'
+            f'      </div>{cap_html}'
+        )
+    else:
+        hlt_block = ""
+
+    return {
+        "WEATHER_NOTE_BLOCK": weather_note_block,
+        "GSW_BOXSCORE_BLOCK": gsw_block,
+        "HLT_TABLE_BLOCK": hlt_block,
+    }
+
+
+def load_notify_config() -> dict[str, str]:
+    """Load SMTP notification settings from local .notify.json (gitignored) or env vars."""
+    cfg: dict[str, str] = {}
+    cfg_path = REPO_ROOT / ".notify.json"
+    if cfg_path.exists():
+        try:
+            raw = json.loads(cfg_path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                cfg.update({str(k): str(v) for k, v in raw.items() if v is not None})
+        except Exception as exc:
+            print(f"[warn] failed to parse .notify.json: {exc}", file=sys.stderr)
+
+    env_map = {
+        "smtp_host": "NEWSPAPER_SMTP_HOST",
+        "smtp_port": "NEWSPAPER_SMTP_PORT",
+        "smtp_user": "NEWSPAPER_SMTP_USER",
+        "smtp_pass": "NEWSPAPER_SMTP_PASS",
+        "notify_to": "NEWSPAPER_NOTIFY_TO",
+        "site_url": "NEWSPAPER_SITE_URL",
+    }
+    for k, env_k in env_map.items():
+        if os.environ.get(env_k):
+            cfg[k] = os.environ[env_k]
+    return cfg
+
+
+def send_email_notification(
+    edition: str,
+    run_date: str,
+    run_time: str,
+    generated_time: str,
+    summary_bullets: list[str] | None = None,
+    strict: bool = False,
+) -> bool:
+    """Send a completion email via SMTP (Gmail App Password or any SMTP server)."""
+    cfg = load_notify_config()
+    smtp_user = cfg.get("smtp_user", "").strip()
+    smtp_pass = cfg.get("smtp_pass", "").strip()
+    if not smtp_user or not smtp_pass:
+        if strict:
+            raise RuntimeError("Missing smtp_user / smtp_pass in .notify.json or environment variables.")
+        return False
+
+    smtp_host = cfg.get("smtp_host", "smtp.gmail.com").strip()
+    smtp_port = cfg.get("smtp_port", "465")
+    notify_to = cfg.get("notify_to", smtp_user).strip()
+    site_url = cfg.get("site_url", "https://jonathanzhuxh.github.io/app_newspaper/").strip()
+
+    ed_zh = "早报" if edition == "morning" else "晚报"
+    msg = EmailMessage()
+    msg["Subject"] = f"[Newspaper] {run_date} {ed_zh}已生成"
+    msg["From"] = smtp_user
+    msg["To"] = notify_to
+
+    lines = [
+        f"{run_date} {ed_zh}已生成并推送至 GitHub Pages。",
+        "",
+        f"覆盖窗口：{run_time}",
+        f"生成时间：{generated_time}",
+        f"阅读地址：{site_url}",
+    ]
+    if summary_bullets:
+        lines.append("")
+        lines.append("本期摘要：")
+        for b in summary_bullets[:10]:
+            lines.append(f"- {b}")
+    msg.set_content("\n".join(lines))
+
+    try:
+        smtp_port = int(smtp_port)
+        if smtp_port == 465:
+            with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=15, context=ssl.create_default_context()) as server:
+                server.login(smtp_user, smtp_pass)
+                server.send_message(msg)
+        else:
+            with smtplib.SMTP(smtp_host, smtp_port, timeout=15) as server:
+                server.starttls(context=ssl.create_default_context())
+                server.login(smtp_user, smtp_pass)
+                server.send_message(msg)
+        print(f"Notification email sent to {notify_to}")
+        return True
+    except Exception as exc:
+        if strict:
+            raise
+        print(f"[warn] email notification failed: {exc}", file=sys.stderr)
+        return False
 
 
 def update_memory_log(memory_path: Path, header: str, summary_bullets: list[str], now_str: str) -> None:
@@ -220,23 +607,26 @@ def update_memory_log(memory_path: Path, header: str, summary_bullets: list[str]
         kept = [s.strip() for s in sections if s.strip()][:1]
         text = prefix + "\n" + new_block + ("\n" + "\n\n".join(kept) + "\n" if kept else "")
 
+    memory_path.parent.mkdir(parents=True, exist_ok=True)
     memory_path.write_text(text, encoding="utf-8")
 
 
 def encrypt_editions() -> None:
-    """Bundle the local plaintext editions and publish ONLY ciphertext (public-key envelope encryption)."""
+    """Bundle the local plaintext editions (and sources.json) and publish ONLY ciphertext."""
     key_file = REPO_ROOT / "newspaper-key.json"
     if not key_file.exists():
         raise RuntimeError(
             "newspaper-key.json is missing. Generate it in the private portal (档案管理 → 应用加密密钥) "
             "and put it in the repo root; refusing to publish plaintext."
         )
-    bundle = {}
+    bundle: dict = {}
     for name in ("index", "morning", "evening"):
         path = REPO_ROOT / f"{name}.html"
         if path.exists():
             bundle[name] = path.read_text(encoding="utf-8")
-    # Scheduled jobs often run with a minimal PATH, so also look in the usual Homebrew locations.
+    sources_file = REPO_ROOT / "sources.json"
+    if sources_file.exists():
+        bundle["sources"] = json.loads(sources_file.read_text(encoding="utf-8"))
     node = shutil.which("node") or next(
         (c for c in ("/opt/homebrew/bin/node", "/usr/local/bin/node") if Path(c).exists()), None)
     if not node:
@@ -258,24 +648,77 @@ def run_git(args: list[str], use_caffeinate: bool = False) -> None:
     subprocess.run(cmd, cwd=REPO_ROOT, check=True)
 
 
+def render_edition_html(base: dict, payload: dict, edition: str, template_dir: Path) -> str:
+    replacements = {**base}
+    for k in SECTION_LIST_KEYS:
+        replacements[k] = "<li>本期窗口内无重大新增动态。</li>"
+    replacements["SOURCES_ITEMS"] = "<li>本期无额外外部链接。</li>"
+
+    for k, v in payload.items():
+        if k != "MEMORY_SUMMARY" and isinstance(v, str) and v.strip():
+            replacements[k] = v.strip()
+
+    replacements.update(build_optional_blocks(payload))
+
+    tpl_path = template_dir / "edition-template.html"
+    if not tpl_path.exists():
+        tpl_path = template_dir / f"{edition}-template.html"
+    html = tpl_path.read_text(encoding="utf-8")
+    css_marker = "<!-- SHARED_EDITION_CSS -->"
+    if html.count(css_marker) != 1:
+        raise RuntimeError(f"Expected one shared CSS marker in {tpl_path.name}")
+    css = (template_dir / "edition.css").read_text(encoding="utf-8")
+    html = html.replace(css_marker, css, 1)
+    for k, v in replacements.items():
+        html = html.replace("{{" + k + "}}", v)
+
+    leftover = re.findall(r"\{\{.*?\}\}", html)
+    if leftover:
+        raise RuntimeError(f"Unreplaced template placeholders: {leftover}")
+    return html
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Newspaper local helper")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_base = sub.add_parser("base", help="Fetch weather, FX, timestamps, and RSS hints as JSON")
+    p_base = sub.add_parser("base", help="Fetch weather, FX, timestamps, and RSS/API hints from sources.json")
     p_base.add_argument("--edition", default="auto", choices=["auto", "morning", "evening"])
+    p_base.add_argument("--sources-file", default="", help="Optional custom path to sources.json")
 
-    p_pub = sub.add_parser("publish", help="Render template from JSON, update memory, commit and push")
+    p_pub = sub.add_parser("publish", help="Render template from JSON, update memory, commit, push and notify")
     p_pub.add_argument("--edition", default="auto", choices=["auto", "morning", "evening"])
     p_pub.add_argument("--json-file", required=True, help="Path to JSON file with news sections")
     p_pub.add_argument("--no-push", action="store_true", help="Render and commit locally without pushing")
+    notify = p_pub.add_mutually_exclusive_group()
+    notify.add_argument("--notify", action="store_true", help="Opt in to a link-only email after a successful push")
+    notify.add_argument("--no-notify", action="store_true", help="Skip email notification (default)")
+
+    sub.add_parser("test-email", help="Send a test completion email using .notify.json or env vars")
 
     args = parser.parse_args()
+
+    if args.cmd == "test-email":
+        base = build_base("auto")
+        send_email_notification(
+            base["edition"],
+            base["RUN_DATE"],
+            base["RUN_TIME"],
+            base["GENERATED_TIME"],
+            summary_bullets=["这是一封来自 brief_helper.py 的测试通知邮件。"],
+            strict=True,
+        )
+        return 0
 
     if args.cmd == "base":
         base = build_base(args.edition)
         base.pop("now_sgt", None)
-        base["rss_hints"] = fetch_rss_hints()
+        src_path = Path(args.sources_file) if args.sources_file else None
+        hints, errors, manual_sources = fetch_sources_from_registry(src_path)
+        base["rss_hints"] = hints
+        base["manual_sources"] = manual_sources
+        if errors:
+            base["rss_errors"] = errors
         print(json.dumps(base, ensure_ascii=False, indent=2))
         return 0
 
@@ -285,25 +728,7 @@ def main() -> int:
         edition = base.pop("edition")
 
         payload = json.loads(Path(args.json_file).read_text(encoding="utf-8"))
-        replacements = {**base}
-        for k, v in payload.items():
-            if k != "MEMORY_SUMMARY" and isinstance(v, str):
-                replacements[k] = v.strip()
-
-        template_dir = REPO_ROOT / "template"
-        tpl_path = template_dir / f"{edition}-template.html"
-        html = tpl_path.read_text(encoding="utf-8")
-        css_marker = "<!-- SHARED_EDITION_CSS -->"
-        if html.count(css_marker) != 1:
-            raise RuntimeError(f"Expected one shared CSS marker in {tpl_path.name}")
-        css = (template_dir / "edition.css").read_text(encoding="utf-8")
-        html = html.replace(css_marker, css, 1)
-        for k, v in replacements.items():
-            html = html.replace("{{" + k + "}}", v)
-
-        leftover = re.findall(r"\{\{.*?\}\}", html)
-        if leftover:
-            raise RuntimeError(f"Unreplaced template placeholders: {leftover}")
+        html = render_edition_html(base, payload, edition, REPO_ROOT / "template")
 
         out_file = REPO_ROOT / f"{edition}.html"
         out_file.write_text(html, encoding="utf-8")
@@ -321,13 +746,25 @@ def main() -> int:
 
         encrypt_editions()
         run_git(["add", "editions.enc.json"])
-        status = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=REPO_ROOT)
-        if status.returncode != 0:
-            run_git(["commit", "-m", f"chore(brief): update {now_sgt.strftime('%Y-%m-%d')} {edition} newspaper"])
+        status = subprocess.run(["git", "diff", "--cached", "--quiet", "--", "editions.enc.json"], cwd=REPO_ROOT)
+        if status.returncode not in (0, 1):
+            status.check_returncode()
+        pushed = False
+        if status.returncode == 1:
+            run_git(["commit", "--only", "-m", f"chore(brief): update {now_sgt.strftime('%Y-%m-%d')} {edition} newspaper", "--", "editions.enc.json"])
             if not args.no_push:
                 run_git(["push", "origin", "main"], use_caffeinate=True)
+                pushed = True
         else:
             print("No changes to commit.")
+
+        if args.notify and pushed:
+            send_email_notification(
+                edition,
+                base["RUN_DATE"],
+                base["RUN_TIME"],
+                base["GENERATED_TIME"],
+            )
 
         print(f"Published encrypted editions.enc.json ({base['GENERATED_TIME']})")
         return 0

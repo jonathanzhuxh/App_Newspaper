@@ -1,70 +1,102 @@
-# Newspaper 简报生成规范（极简本机流程）
+# Newspaper 简报生成规范（统一模板 · 一天两期）
 
-本仓库已内置轻量辅助脚本 `scripts/brief_helper.py`，自动完成**时间计算、新加坡气象抓取、汇率与涨跌幅计算、模板渲染、去重日志更新、以及防休眠 `git push`**。
+本仓库内置轻量辅助脚本 `scripts/brief_helper.py`，自动完成**时间计算、新加坡气象抓取、汇率与涨跌幅计算、全板块 RSS/Atom/RDF/JSON 并发抓取、统一模板渲染、去重日志更新、加密与防休眠 `git push`，以及可选的生成完毕邮件通知**。
+
+早报（08:00 SGT）与晚报（20:00 SGT）共用同一套模板 `template/edition-template.html`，不再区分早/晚报专属版面；取消顶部速览卡，天气和气象合并为第一板块，汇率内嵌于国际新闻。
 
 ## 一、三步极简执行流程
 
-1. **拉取最新仓库并获取基础数据**（约 2 秒，无需 AI 搜索天气与汇率）：
+1. **拉取最新仓库并获取基础数据**（并发抓取约 5–7 秒，无需 AI 盲扫）：
    ```bash
    git pull --rebase origin main
    python3 scripts/brief_helper.py base --edition morning   # 早报；晚报改为 evening
    ```
-   脚本输出 `RUN_DATE`、`RUN_TIME`、`GENERATED_TIME`、天气、汇率及 `rss_hints`（CNA 新加坡最新条目 + Launch Library 2 发射排期）。
+   脚本输出 `RUN_DATE`、`RUN_TIME`、`GENERATED_TIME`、新加坡天气与空气质量、SGD 汇率，以及覆盖全部 12 个板块的 `rss_hints`（含各板块官方 RSS/Atom/RDF、Launch Library 2 预告与 SpaceX 历史发射、ESPN 勇士战绩与赛程速览）；个别源超时或回退备用源会在 `rss_errors` 中注明，不阻塞出报。
 
 2. **联网补全新闻并写入 JSON 文件**（例如 `/tmp/brief_content.json`）：
-   按下方「优先参考来源」查找并核对新闻，每期检查当期相关栏目的「固定社媒来源」，参考 `memory/memory-log.md` 去重，补齐对应版本的栏目内容：
-   - **开头固定速览（早/晚报通用）**：
-     - `GSW_LATEST_SCORE`：金州勇士最新比分、当前战绩与下一场赛程一句话速览
-     - `SPACEX_FALCON_LATEST`：最新猎鹰火箭发射与回收动态（一句话）
-     - `SPACEX_DRAGON_LATEST`：最新龙飞船（载人/货运）发射与返回动态（一句话）
-   - **正文章节（早/晚报通用）**：
-     - `LOCAL_NEWS_ITEMS`：**本地新闻**（新加坡本地新闻、民生与社区动态，`<li><strong>标题：</strong>正文（链接）</li>`）
-     - `SAF_ITEMS`：**军队动态**（新加坡国防部 MINDEF 与 SAF）
-     - `SPECIAL_TOPICS_ITEMS`：**专题跟踪**（仅追踪新加坡重大工程与城市规划：MRT/LRT、大士港、南北交通廊道 NSC、巴耶利峇空军基地 PLAB 迁移、长岛计划、南部濒水区等）
-     - `SPACEX_ITEMS`：**SpaceX**（着重 Starship、Starbase 产线/测试、公司战略动态等）
-     - `GLOBAL_SPACE_ITEMS`：**全球航天**（排除 SpaceX）
-   - **早报专属（`morning`，不含【金州勇士】正文章节）**：
-     - `HLT_ITEMS`、`HLT_TABLE_ROWS`、`HLT_TABLE_CAPTION`（**小嶋阳菜**）
-   - **晚报专属（`evening`，不含【小嶋阳菜】正文章节）**：
-     - `GSW_ITEMS`（着重**比赛复盘、技战术与球员分析**；最新比分已放开头速览）
-     - `GSW_BOXSCORE_TITLE`、`GSW_BOXSCORE_ROWS`、`GSW_BOXSCORE_CAPTION`
-   - **收尾字段（早/晚报通用）**：
+   - **选稿铁律**：**每个大栏目不限制条数，但每个内容方向都不必硬凑**。某方向在当期 12 小时窗口内无实质更新就直接略过；整栏无更新时可留空或省略该字段（脚本会自动填「本期窗口内无重大新增动态。」），勇士与小嶋阳菜的表格同样按需渲染，无数据时不输出空表。
+   - **父子栏目去重（专题优先、常规排除）**：榜鹅本地与重大工程不进「国内新闻」；SAF 不进「军事新闻」；SpaceX 不进「全球航天新闻」；SpaceX/Starlink/Starship 归「SpaceX 动态」，X/Grok 归「科技新闻」。
+   - **第一部分：常规新闻**
+     - `WEATHER_NOTE`（可选）：**天气和气象**补充提示（气象四项数据已由 `base` 自动填充，无特殊降雨/烟霾预警可省略）
+     - `LOCAL_NEWS_ITEMS`：**国内新闻**（新加坡本地政治、经济、社会新闻，排除娱乐/体育、榜鹅社区与重大工程）
+     - `WORLD_NEWS_ITEMS`：**国际新闻**（北美、欧洲、日韩台重要时事新闻；SGD 汇率已自动内嵌于本栏顶部）
+     - `TECH_NEWS_ITEMS`：**科技新闻**（大厂产品与模型动态：Google、Apple、Microsoft、OpenAI、Claude、X/Grok）
+     - `MILITARY_NEWS_ITEMS`：**军事新闻**（北美、欧洲、俄乌、日韩、澳新最新装备列装、军购与军队编制动态，排除 SAF，不写战线每日流水账）
+     - `GLOBAL_SPACE_ITEMS`：**全球航天新闻**（排除 SpaceX）
+   - **第二部分：专题新闻**
+     - `PUNGGOL_ITEMS`：**榜鹅本地新闻**（Punggol 议员、市镇会、社区与设施动态）
+     - `SPECIAL_TOPICS_ITEMS`：**新加坡重大工程建设**（MRT/LRT、大士港、NSC、PLAB 迁移、长岛计划、南部濒水区、PDD 重大规划）
+     - `SAF_ITEMS`：**新加坡军队动态**（MINDEF 与 SAF）
+     - `SPACEX_ITEMS`：**SpaceX 动态**（Starship、Starbase 产线/测试、猎鹰发射与回收、龙飞船、Starlink、公司战略，优先结合 X 专业追踪者）
+     - `GSW_ITEMS`：**金州勇士**（最新比分/战绩、下场赛程、比赛复盘与技战术分析）；如有新比赛再填 `GSW_BOXSCORE_TITLE`、`GSW_BOXSCORE_ROWS`、`GSW_BOXSCORE_CAPTION`
+     - `HLT_ITEMS`：**小嶋阳菜**（本人动态、Her lip to / BEAUTY / ROSIER / yutori 商业动态与消费者风评）；如有实质风评/渠道数据更新再填 `HLT_TABLE_ROWS`、`HLT_TABLE_CAPTION`
+   - **收尾字段**：
      - `SOURCES_ITEMS`（参考来源 `<li>...</li>`）
-     - `MEMORY_SUMMARY`（字符串数组，用于写入 `memory/memory-log.md`）
+     - `MEMORY_SUMMARY`（字符串数组，用于写入 `memory/memory-log.md`，不写入通知邮件）
 
-3. **一键渲染并推送**：
+3. **一键渲染、推送并发送邮件通知**：
    ```bash
    python3 scripts/brief_helper.py publish --edition morning --json-file /tmp/brief_morning.json
    ```
-   脚本会自动校验占位符、更新 `morning.html`（或 `evening.html`）、同步覆盖 `index.html`、更新 `memory/memory-log.md`，并在 macOS 上通过 `caffeinate -i` 防休眠执行 `git commit && git push origin main`。
+   脚本会自动渲染 `morning.html`（或 `evening.html`）与 `index.html`、更新 `memory/memory-log.md`、加密生成 `editions.enc.json`、在 macOS 上防休眠 `git push`。邮件默认关闭；只有配置好 SMTP、发布命令显式加 `--notify`，且成功推送才发送链接，不附正文或内容摘要。
 
-## 二、优先参考来源（生成流程第 2 步）
+## 二、优先参考来源
 
-RSS、Atom 和媒体报道用来发现线索。固定检查相关官方账号和本人发布的公开社媒原帖；原帖是其自身公告、发言和现场素材的一手来源。日期、工程状态、赛果和发射结果以相应正式记录为准。下列来源是编辑优先级，不表示已接入 `base`；天气、空气质量、汇率及现有 `rss_hints` 保持原流程。
+标有「已接入 `base`」的 RSS、Atom、RDF 和 JSON 接口会在第 1 步自动并发拉取；其余官网定向核查；下节的官方与本人社媒是当期相关栏目的固定检查项。所有来源排除中国大陆官媒、香港英文亲建制媒体及法轮功系媒体。
 
-| 栏目 | 优先参考 | 补充与备用 |
+| 栏目 | 优先参考（以已接入 `base` 为主） | 补充与备用 |
 | --- | --- | --- |
-| 新加坡本地 | [CNA 新加坡 RSS](https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416)（已接入）、[海峡时报新加坡 RSS](https://www.straitstimes.com/news/singapore/rss.xml)、[联合早报新加坡栏目](https://www.zaobao.com.sg/news/singapore) | [Mothership](https://mothership.sg/)补社区和民生（其 [RSS](https://mothership.sg/feed/) 严格 XML 解析未通过，先读网页）；[SFA 食品安全警报](https://www.sfa.gov.sg/rss/annual-listing-food-alerts)只在有相关更新时使用。早报 [RSSHub 路由](https://rsshub.app/zaobao/znews/singapore)未验证，先以原栏目为准。 |
-| Punggol、交通与重大工程 | [JTC Punggol Digital District](https://www.jtc.gov.sg/about-jtc/news-and-stories?press-estate=punggol-digital-district)、[LTA 新闻室](https://www.lta.gov.sg/content/ltagov/en/newsroom.html)、[NParks 新闻](https://www.nparks.gov.sg/news)为官方网页；[URA 新闻稿 RSS](https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/rss.xml)、[MPA 新闻稿 RSS](https://www.mpa.gov.sg/feeds/media-releases)可直连 | [Land Transport Guru](https://landtransportguru.net/)补巴士、车站与线路细节，生效日期回官方核对；[商业时报](https://www.businesstimes.com.sg/rss-feeds)补企业与地产，按专题选取。 |
-| MINDEF / SAF | [MINDEF 最新发布 RSS](https://www.mindef.gov.sg/news-and-events/latest-releases/rss.xml) | 以内文公告为准。 |
-| SpaceX | [Launch Library 2](https://ll.thespacedevs.com/docs)给排期（已接入）；[SpaceX 发射页](https://www.spacex.com/launches/)核对发射时间与结果 | [NASASpaceflight 文章 RSS](https://www.nasaspaceflight.com/feed/)优先提供现场和行业线索；阅读器可读，Mac 直连待测，失败时用 [NSF YouTube Atom](https://www.youtube.com/feeds/videos.xml?channel_id=UCSUu1lih2RifWkKtDOJdsBA)。[Ars Technica Space](https://arstechnica.com/space/feed/)补技术背景。 |
-| 全球航天 | [NASA 新闻 RSS](https://www.nasa.gov/news-release/feed/)、[ESA 最新新闻 RSS](https://www.esa.int/rss/latest-news-homepage.rss) | [JPL 新闻 RSS](https://www.jpl.nasa.gov/feeds/news/)补深空任务；与 NASA 和 SpaceX 栏目去重。 |
-| 勇士 | [NBA 官方赛程及技术统计](https://www.nba.com/schedule/warriors)核对赛果、数据与下一场 | [Dubs Talk RSS](https://feeds.simplecast.com/XRRpWZze)和 [Golden State of Mind Atom](https://www.goldenstateofmind.com/rss/index.xml)补英文复盘和轮换分析；区分评论、传闻与事实。 |
-| 品牌动态 | [Her lip to 新闻 Atom](https://herlipto.jp/blogs/news.atom)、[品牌运营公告 Atom](https://herlipto.jp/blogs/information.atom)、[yutori IR](https://yutori.tokyo/ir/news/) | 固定查小嶋阳菜本人和 Her lip to 官方社媒（见下节）。 |
+| 国内新闻（新加坡） | [CNA 新加坡 RSS](https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416)（已接入 `base`）、[海峡时报新加坡 RSS](https://www.straitstimes.com/news/singapore/rss.xml)（已接入 `base`）、[CNA 商业 RSS](https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936)（已接入 `base`）、[联合早报新加坡栏目](https://www.zaobao.com.sg/news/singapore) | [Mothership](https://mothership.sg/) 补民生热议；[SFA 食品安全警报](https://www.sfa.gov.sg/rss/annual-listing-food-alerts)（已接入 `base`，仅在有更新时使用）。 |
+| 国际新闻（美欧日韩台） | [CNA World RSS](https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6311)（已接入 `base`）、[BBC World RSS](https://feeds.bbci.co.uk/news/world/rss.xml)（已接入 `base`）、[The Japan Times RSS](https://www.japantimes.co.jp/feed/)（已接入 `base`）、[韩联社英文 RSS](https://en.yna.co.kr/RSS/news.xml)（已接入 `base`）、[中央社政治 RSS](https://feeds.feedburner.com/rsscna/politics)（已接入 `base`） | 汇率由 `base` 自动抓取 Frankfurter (ECB) 并内嵌本栏顶部。 |
+| 科技新闻（六大厂） | [Google The Keyword RSS](https://blog.google/rss/)（已接入 `base`）、[Apple Newsroom RSS](https://www.apple.com/newsroom/rss-feed.rss)（已接入 `base`）、[Microsoft Blog RSS](https://blogs.microsoft.com/feed/)（已接入 `base`）、[OpenAI News RSS](https://openai.com/news/rss.xml)（已接入 `base`） | [The Verge RSS](https://www.theverge.com/rss/index.xml)（已接入 `base`）、[TechCrunch RSS](https://techcrunch.com/feed/)（已接入 `base`）补 Claude / xAI / 行业评测；Anthropic 与 xAI 同步核对 X 官方号（见下节）。 |
+| 军事新闻（全球装备与编制） | [Defense News RSS](https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml)（已接入 `base`）、[Breaking Defense RSS](https://breakingdefense.com/feed/)（已接入 `base`）、[The War Zone RSS](https://www.twz.com/feed)（已接入 `base`）、[Naval News RSS](https://www.navalnews.com/feed/)（已接入 `base`） | [Asian Military Review RSS](https://www.asianmilitaryreview.com/feed/)（已接入 `base`，补日韩/澳新与亚太装备）、[UK Defence Journal RSS](https://ukdefencejournal.org.uk/feed/)（已接入 `base`，补欧洲/北约防务）。 |
+| 全球航天新闻 | [NASA 新闻 RSS](https://www.nasa.gov/news-release/feed/)（已接入 `base`）、[ESA 最新新闻 RSS](https://www.esa.int/rss/latest-news-homepage.rss)（已接入 `base`）、[JAXA 英文新闻稿 RSS](https://global.jaxa.jp/rss/press.rdf)（已接入 `base`） | [JPL 新闻 RSS](https://www.jpl.nasa.gov/feeds/news/)（已接入 `base`）、[SpaceNews RSS](https://spacenews.com/feed/)（已接入 `base`）、[European Spaceflight RSS](https://europeanspaceflight.com/feed/)（已接入 `base`）；在轨编目可查 X `@planet4589`。 |
+| 榜鹅本地新闻 | [Punggol Town Council RSS](https://punggol-tc.org.sg/feed/)（已接入 `base`）+ **下方 Punggol 议员与设施社媒** | 结合 CNA / ST / Mothership 涉及 Punggol 的民生、交通与新开设施报道。 |
+| 新加坡重大工程建设 | [URA 新闻稿 RSS](https://www.ura.gov.sg/Corporate/Media-Room/Media-Releases/rss.xml)（已接入 `base`）、[MPA 新闻稿 RSS](https://www.mpa.gov.sg/feeds/media-releases)（已接入 `base`）、[Land Transport Guru RSS](https://landtransportguru.net/feed/)（已接入 `base`） | 无 RSS 官网按专题查：[HDB Pulse 新闻室](https://www.hdb.gov.sg/hdb-pulse/news)、PUB 官网新闻室、[JTC Punggol Digital District](https://www.jtc.gov.sg/about-jtc/news-and-stories?press-estate=punggol-digital-district)、[LTA 新闻室](https://www.lta.gov.sg/content/ltagov/en/newsroom.html)、[NParks 新闻](https://www.nparks.gov.sg/news)。 |
+| 新加坡军队动态 | [MINDEF 最新发布 RSS](https://www.mindef.gov.sg/news-and-events/latest-releases/rss.xml)（已接入 `base`） | 结合 Naval News 与 Asian Military Review 涉新报道；官方结论以内文公告为准。 |
+| SpaceX 动态 | **X 官方与专业追踪者矩阵（见下节）**；[Launch Library 2 预告与历史发射](https://ll.thespacedevs.com/docs)（`upcoming` + `previous SpaceX` 均已接入 `base`）；[SpaceX 发射页](https://www.spacex.com/launches/) | [NASASpaceflight RSS](https://www.nasaspaceflight.com/feed/)（已接入 `base`，失败自动回退 [NSF YouTube Atom](https://www.youtube.com/feeds/videos.xml?channel_id=UCSUu1lih2RifWkKtDOJdsBA)）、[Ars Technica Space](https://arstechnica.com/space/feed/)（已接入 `base`）、[spaceOFFSHORE](https://space-offshore.com/spacex)。 |
+| 金州勇士 | [ESPN 勇士公开 JSON 接口](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/gs)（已接入 `base`，战绩/赛果/下场赛程）；[NBA 官方赛程及技术统计](https://www.nba.com/schedule/warriors) | [勇士官方 YouTube Atom](https://www.youtube.com/feeds/videos.xml?user=GoldenStateWarriors)（已接入 `base`）、[Golden State of Mind Atom](https://www.goldenstateofmind.com/rss/index.xml)（已接入 `base`）、[Dubs Talk RSS](https://feeds.simplecast.com/XRRpWZze)（已接入 `base`）。 |
+| 小嶋阳菜 | [Her lip to 新闻 Atom](https://herlipto.jp/blogs/news.atom)（已接入 `base`）、[品牌运营公告 Atom](https://herlipto.jp/blogs/information.atom)（已接入 `base`）、[PR TIMES heart relation RSS](https://prtimes.jp/companyrdf.php?company_id=74953)（已接入 `base`）、[PR TIMES yutori RSS](https://prtimes.jp/companyrdf.php?company_id=34263)（已接入 `base`） | [小嶋阳菜 YouTube Atom](https://www.youtube.com/feeds/videos.xml?channel_id=UCOjmYCnYlTcdoD2DKHvrV5g)（已接入 `base`）、[Her lip to YouTube Atom](https://www.youtube.com/feeds/videos.xml?channel_id=UCEg8AZK9VOHDVu1nMrqY1xg)（已接入 `base`）、[FASHIONSNAP RSS](https://www.fashionsnap.com/rss.xml)（已接入 `base`）、[yutori IR](https://yutori.tokyo/ir/news/)。 |
 
-- 同一事件在不同媒体、社媒或栏目出现，只留一次，优先链接原发公告或原创报道。转载不算第二个独立来源。
-- 单源超时、被拒绝或返回过期条目时，改查官方网页或备用源；不要把旧内容当本期新闻，也不要把抓取失败当作没有新闻。付费内容只用已核实的公开信息，不推断正文。
+## 三、固定社媒来源（X / Instagram / Facebook）
 
-## 三、固定社媒来源（X / Instagram）
-
-在第 2 步按当期栏目检查以下公开账号。优先核对与报道相关的原创帖，引用时给原帖链接及发布时间。同一消息跨平台只收一次；账号转发的说法不因此变成其一手消息。
-
-| 栏目 | X | Instagram |
+| 栏目 | X（Twitter） | Instagram / Facebook |
 | --- | --- | --- |
-| SpaceX（早、晚） | [SpaceX](https://x.com/SpaceX) | [SpaceX](https://www.instagram.com/spacex/) |
-| 全球航天（早、晚） | [NASA](https://x.com/NASA)、[ESA](https://x.com/esa) | [NASA](https://www.instagram.com/nasa/)、[ESA](https://www.instagram.com/europeanspaceagency/) |
-| NBA / 勇士（早、晚核对速览；晚报用于正文） | [NBA](https://x.com/NBA)、[金州勇士](https://x.com/warriors) | [NBA](https://www.instagram.com/nba/)、[金州勇士](https://www.instagram.com/warriors/) |
-| 小嶋阳菜 / Her lip to（早报） | [小嶋阳菜](https://x.com/kojiharunyan)、[Her lip to](https://x.com/Herlipto_info) | [小嶋阳菜](https://www.instagram.com/nyanchan22/)、[Her lip to](https://www.instagram.com/herlipto/) |
+| 科技新闻（AI 重点） | [Anthropic](https://x.com/AnthropicAI)、[xAI](https://x.com/xai)、[OpenAI](https://x.com/OpenAI)、[Google DeepMind](https://x.com/GoogleDeepMind) | — |
+| 榜鹅本地 — Punggol 议员 | — | **颜金勇**（Punggol North）：[IG](https://www.instagram.com/gankimyong/) / [FB](https://www.facebook.com/GANKIMYONGPAGE)；**孙雪玲**（Punggol West）：[IG](https://www.instagram.com/sun.xueling/) / [FB](https://www.facebook.com/helloxueling)；**普杰立**（Punggol Coast）：[IG](https://www.instagram.com/janilputhucheary/) / [FB](https://www.facebook.com/JPuthucheary)；**杨涴凌**（Punggol Shore）：[IG](https://www.instagram.com/wan_ling_yeo/) / [FB](https://www.facebook.com/hellowanling) |
+| 榜鹅本地 — 设施与市镇会 | — | **Punggol Town Council**：[IG](https://www.instagram.com/punggol_towncouncil/) / [FB](https://www.facebook.com/punggoltc/)；**One Punggol**：[IG](https://www.instagram.com/OnePunggol/) / [FB](https://www.facebook.com/OnePunggol/)；**SAFRA Punggol**：[IG](https://www.instagram.com/safrapunggol) / [FB](https://www.facebook.com/SAFRApg) |
+| SpaceX — 官方与核心 | [SpaceX](https://x.com/SpaceX)、[Starlink](https://x.com/Starlink)、[Elon Musk](https://x.com/elonmusk) | [SpaceX](https://www.instagram.com/spacex/) |
+| SpaceX — 专业现场与技术追踪者 | [NASASpaceflight](https://x.com/NASASpaceflight)、[LabPadre](https://x.com/LabPadre)、[RGV Aerial Photography](https://x.com/RGVaerialphotos)、[Starship Gazer](https://x.com/StarshipGazer)、[BocaChicaGal](https://x.com/BocaChicaGal)、[CSI Starbase](https://x.com/CSI_Starbase)、[spaceOFFSHORE](https://x.com/SpaceOffshore)、[Jonathan McDowell](https://x.com/planet4589) | — |
+| 全球航天 | [NASA](https://x.com/NASA)、[ESA](https://x.com/esa)、[Jonathan McDowell](https://x.com/planet4589) | [NASA](https://www.instagram.com/nasa/)、[ESA](https://www.instagram.com/europeanspaceagency/) |
+| 金州勇士 | [NBA](https://x.com/NBA)、[金州勇士](https://x.com/warriors) | [NBA](https://www.instagram.com/nba/)、[金州勇士](https://www.instagram.com/warriors/) |
+| 小嶋阳菜 | [小嶋阳菜](https://x.com/kojiharunyan)、[Her lip to](https://x.com/Herlipto_info) | [小嶋阳菜](https://www.instagram.com/nyanchan22/)、[Her lip to](https://www.instagram.com/herlipto/)、[Her lip to BEAUTY](https://www.instagram.com/herliptobeauty/)、[ROSIER by Her lip to](https://www.instagram.com/rosier_by_hlt/) |
 
-- 航天主要看首发公告、任务更新和现场影像；发射日期、状态和结果与任务官网核对。NBA 主要看联盟和球队的公告、声明、赛后发言及视频；比分和技术统计仍取官方比赛记录。品牌与本人原帖适合确认发布和发言，具体活动日期、销售或公司事项按对应官网或公告核对。
-- 固定检查不等于固定刊登，也不等于自动抓取已接入。RSSHub 生成的订阅只有在验证能持续读取新帖后才作为读取渠道；若不可用，直接查公开原帖，仍无法核实则用官网或其他已验证来源，不阻塞出报。不得把读不到写成「没有更新」。
+- X、Instagram 和 Facebook 的公开原创帖按当期相关栏目固定检查。原帖是发布者公告与发言的一手来源，跨平台去重；转述不是一手消息。社媒或 RSSHub 取不到时改查官方网页，不阻塞出报，也不要视为无更新。
+- 专业追踪者账号用于获取现场测试、航拍、工程结构、回收船与在轨编目的一手线索；正式发射时间、赛果和官方里程碑仍与官网核对，未经官方证实的推断标注「未经证实，仅供参考」。
+
+## 四、生成完毕邮件通知配置（可选）
+
+`scripts/brief_helper.py publish` 支持在 `git push` 完成后自动发一封纯文本提醒邮件（带阅读链接，不附正文或内容摘要），使用 Python 内置 `smtplib`，无需安装任何第三方依赖。
+
+1. 先把 `.notify.json` 加进 `.gitignore`（**切勿提交到公开仓库**）。
+2. 在仓库根目录创建 `.notify.json`（以 Gmail 应用专用密码为例）：
+   ```json
+   {
+     "smtp_host": "smtp.gmail.com",
+     "smtp_port": 465,
+     "smtp_user": "你的邮箱@gmail.com",
+     "smtp_pass": "你的16位Gmail应用专用密码",
+     "notify_to": "你的邮箱@gmail.com",
+     "site_url": "https://jonathanzhuxh.github.io/app_newspaper/"
+   }
+   ```
+3. 运行一次测试验证即可：
+   ```bash
+   python3 scripts/brief_helper.py test-email
+   ```
+
+默认不发邮件。仅在验证收件人并希望该期发出时，给 `publish` 加 `--notify`；`--no-push` 时不会发出。
+
+## 五、消息源管理
+
+阅读器支持在当前浏览器建立草稿并导出 `sources.json`，不会要求 GitHub 写入令牌，也不会从浏览器推送。先审核导出的公开链接，再在发布用 Mac 的仓库中更新清单，或用 `base --sources-file` 读取本机私有副本。请勿把凭据、需要登录的链接或私人订阅写入公开清单。
