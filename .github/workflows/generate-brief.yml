@@ -12,8 +12,8 @@ on:
         type: choice
         options: [auto, morning, evening]
       publish:
-        description: '提交加密期次（默认只验证生成与加密，不发布）'
-        default: false
+        description: '提交加密期次到 editions.enc.json（默认发布）'
+        default: true
         type: boolean
       enable_search:
         description: '允许 Gemini Google Search Grounding（可能计费）'
@@ -33,7 +33,7 @@ concurrency:
 
 jobs:
   generate:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NEWSPAPER_CLOUD_ENABLED == 'true')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NEWSPAPER_CLOUD_ENABLED != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     outputs:
@@ -110,8 +110,7 @@ jobs:
             echo 'Encryption key changed after generation; rerun before publishing.' >&2
             exit 1
           }
-          path="editions/$EDITION.enc.json"
-          mkdir -p editions
+          path="editions.enc.json"
           cp "$RUNNER_TEMP/encrypted-newspaper/$EDITION.enc.json" "$path"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
