@@ -1,7 +1,7 @@
 import { accessPath } from '/private/routes.js?v=9';
 import { clearSession, readSession } from '/private/session.js?v=1';
 import { verifyContentKey } from '/private/vault.js?v=4';
-import { openEnvelope } from '/private/envelope.js?v=1';
+import { loadArchive } from '/private/envelope.js?v=1';
 import { readLocalVault, readPublishedVault } from '/private/vault-store.js?v=1';
 
 const REPO_OWNER = 'jonathanzhuxh';
@@ -9,6 +9,7 @@ const REPO_NAME = 'app_newspaper';
 const REPO_BRANCH = 'main';
 const source = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/`;
 const SOURCES_STORAGE_KEY = 'newspaper_sources_draft_v1';
+const GH_TOKEN_STORAGE_KEY = 'newspaper_gh_pat_v1';
 
 const editions = new Map([
   ['newspaper', 'index'],
@@ -47,13 +48,6 @@ let filterSection = 'all';
 let filterKind = 'all';
 let filterQuery = '';
 
-function publicHttpUrl(value) {
-  try {
-    const u = new URL(value);
-    return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : '';
-  } catch { return ''; }
-}
-
 function esc(str) {
   return String(str ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -78,12 +72,11 @@ function conceal() {
   authorized = false;
   concealed = true;
   bar.hidden = true;
+  if (viewMenu) viewMenu.hidden = true;
   loading.hidden = false;
   feedback.textContent = '';
   view.replaceChildren();
   bundle = null;
-  sourcesState = null;
-  document.getElementById('sm-modal-backdrop')?.remove();
 }
 
 function lock() {
@@ -198,9 +191,67 @@ function downloadSourcesJson() {
   URL.revokeObjectURL(url);
 }
 
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+async function syncSourcesToGitHub(statusEl) {
+  const token = (localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '').trim();
+  if (!token) {
+    statusEl.textContent = '请先点「GitHub 同步设置」填入具有本仓库 Contents 读写权限的 Fine-Grained Token。';
+    statusEl.className = 'sm-status err';
+    return;
+  }
+  statusEl.textContent = '正在同步 sources.json 到 GitHub main 分支…';
+  statusEl.className = 'sm-status';
+
+  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/sources.json`;
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json',
+  };
+
+  try {
+    let sha = undefined;
+    const getRes = await fetch(`${apiUrl}?ref=${REPO_BRANCH}`, { headers });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
+    } else if (getRes.status !== 404) {
+      throw new Error(`读取远端失败 (HTTP ${getRes.status})`);
+    }
+
+    const contentStr = JSON.stringify(sourcesState, null, 2) + '\n';
+    const body = {
+      message: 'chore(sources): update sources.json from reader UI',
+      content: utf8ToBase64(contentStr),
+      branch: REPO_BRANCH,
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+    if (!putRes.ok) {
+      const errJson = await putRes.json().catch(() => ({}));
+      throw new Error(errJson.message || `写入失败 (HTTP ${putRes.status})`);
+    }
+
+    localStorage.removeItem(SOURCES_STORAGE_KEY);
+    sourcesDirty = false;
+    statusEl.textContent = '已成功同步到 GitHub main 分支，下一次运行 base 时将自动生效。';
+    statusEl.className = 'sm-status ok';
+    renderSourcesManager();
+  } catch (err) {
+    statusEl.textContent = `同步失败：${err.message}`;
+    statusEl.className = 'sm-status err';
+  }
+}
+
 function openSourceModal(existing = null, defaultSection = '') {
   document.getElementById('sm-modal-backdrop')?.remove();
-  if (!authorized || activeView !== 'sources' || sessionExpiry <= Date.now()) return;
   const sections = sourcesState?.sections || [];
   const isEdit = Boolean(existing);
   const secOptions = sections.map(s => {
@@ -267,7 +318,6 @@ function openSourceModal(existing = null, defaultSection = '') {
   });
 
   backdrop.querySelector('#sm-f-save').addEventListener('click', () => {
-    if (!authorized || activeView !== 'sources' || sessionExpiry <= Date.now()) return;
     const section = backdrop.querySelector('#sm-f-section').value;
     const name = backdrop.querySelector('#sm-f-name').value.trim();
     const kind = backdrop.querySelector('#sm-f-kind').value;
@@ -284,9 +334,10 @@ function openSourceModal(existing = null, defaultSection = '') {
       return;
     }
     try {
-      if (!publicHttpUrl(url) || (fallback_url && !publicHttpUrl(fallback_url))) throw new Error('protocol');
+      const parsed = new URL(url);
+      if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error('protocol');
     } catch {
-      errEl.textContent = '请输入不含用户名或密码的有效 http/https 链接。';
+      errEl.textContent = '请输入有效的 http/https 链接。';
       errEl.hidden = false;
       return;
     }
@@ -307,12 +358,12 @@ function openSourceModal(existing = null, defaultSection = '') {
 }
 
 async function renderSourcesManager() {
-  const signal = controller?.signal;
-  await ensureSourcesLoaded();
-  if (signal?.aborted || !authorized || activeView !== 'sources' || sessionExpiry <= Date.now()) return;
   loading.hidden = true;
   bar.hidden = false;
+  if (viewMenu) viewMenu.hidden = false;
   feedback.textContent = '';
+
+  await ensureSourcesLoaded();
   const sections = sourcesState.sections || [];
   const allSources = sourcesState.sources || [];
   const enabledCount = allSources.filter(s => s.enabled !== false).length;
@@ -332,21 +383,35 @@ async function renderSourcesManager() {
     ...Object.entries(KIND_LABELS).map(([k, label]) => `<option value="${esc(k)}" ${filterKind === k ? 'selected' : ''}>${esc(label)}</option>`),
   ].join('');
 
+  const hasToken = Boolean((localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '').trim());
+
   wrapper.innerHTML = `
     <div class="sm-sheet">
       <div class="sm-header">
         <div>
           <h2 class="sm-title">消息源管理</h2>
-          <p class="sm-sub">共 ${allSources.length} 个固定数据源（已启用 ${enabledCount} 个）· 修改仅保存在此浏览器。可导出 <code>sources.json</code> ，再审核更新生成器配置。请勿填写凭据。</p>
+          <p class="sm-sub">共 ${allSources.length} 个固定数据源（已启用 ${enabledCount} 个）· 修改即时保存在本地草稿，可导出 <code>sources.json</code> 或直推 GitHub 生效。</p>
         </div>
         <div class="sm-actions">
           <button type="button" class="sm-btn primary" id="sm-add-btn">+ 新增消息源</button>
           <button type="button" class="sm-btn" id="sm-export-btn">导出 sources.json</button>
+          <button type="button" class="sm-btn" id="sm-sync-btn">同步到 GitHub</button>
+          <button type="button" class="sm-btn ghost" id="sm-token-toggle">${hasToken ? 'GitHub Token 已配置' : 'GitHub 同步设置'}</button>
           ${sourcesDirty ? '<button type="button" class="sm-btn danger-ghost" id="sm-reset-btn">放弃本地修改</button>' : ''}
         </div>
       </div>
 
-      <p id="sm-status" class="sm-status">${sourcesDirty ? '有本地草稿，尚未应用到日报生成器。' : ''}</p>
+      <div id="sm-token-box" class="sm-token-box" hidden>
+        <label>GitHub Fine-Grained Token（仅存当前浏览器 localStorage，需对 <code>${REPO_OWNER}/${REPO_NAME}</code> 授予 Contents 读写权限）：
+          <div class="sm-token-row">
+            <input id="sm-token-input" type="password" placeholder="github_pat_..." value="${esc(localStorage.getItem(GH_TOKEN_STORAGE_KEY) || '')}">
+            <button type="button" class="sm-btn primary" id="sm-token-save">保存 Token</button>
+            <button type="button" class="sm-btn" id="sm-token-clear">清除</button>
+          </div>
+        </label>
+      </div>
+
+      <p id="sm-status" class="sm-status">${sourcesDirty ? '检测到未同步的本地修改：请点击「导出 sources.json」覆盖本地仓库，或点击「同步到 GitHub」。' : ''}</p>
 
       <div class="sm-filters">
         <select id="sm-filter-sec" aria-label="按板块筛选">${secOptions}</select>
@@ -358,6 +423,7 @@ async function renderSourcesManager() {
     </div>
   `;
 
+  const statusEl = wrapper.querySelector('#sm-status');
   const groupsEl = wrapper.querySelector('#sm-groups');
   const q = filterQuery.trim().toLowerCase();
 
@@ -401,14 +467,14 @@ async function renderSourcesManager() {
         const row = document.createElement('div');
         row.className = `sm-row ${src.enabled === false ? 'disabled' : ''}`;
         const kindLabel = KIND_LABELS[src.kind] || src.kind;
-        const limitTag = (src.kind === 'rss' || src.kind === 'api') && src.limit ? `<span class="sm-badge mute">Top ${esc(src.limit)}</span>` : '';
+        const limitTag = (src.kind === 'rss' || src.kind === 'api') && src.limit ? `<span class="sm-badge mute">Top ${src.limit}</span>` : '';
         row.innerHTML = `
           <label class="sm-toggle" title="启用/停用">
             <input type="checkbox" data-toggle="${esc(src.id)}" ${src.enabled !== false ? 'checked' : ''}>
           </label>
           <div class="sm-row-main">
             <div class="sm-row-top">
-              <a href="${esc(publicHttpUrl(src.url) || '#')}" target="_blank" rel="noopener noreferrer" class="sm-name">${esc(src.name)}</a>
+              <a href="${esc(src.url)}" target="_blank" rel="noopener noreferrer" class="sm-name">${esc(src.name)}</a>
               <span class="sm-badge kind-${esc(src.kind)}">${esc(kindLabel)}</span>
               ${limitTag}
             </div>
@@ -430,8 +496,28 @@ async function renderSourcesManager() {
 
   wrapper.querySelector('#sm-add-btn').addEventListener('click', () => openSourceModal(null, filterSection.startsWith('part:') || filterSection === 'all' ? '' : filterSection));
   wrapper.querySelector('#sm-export-btn').addEventListener('click', downloadSourcesJson);
+  wrapper.querySelector('#sm-sync-btn').addEventListener('click', () => syncSourcesToGitHub(statusEl));
+
+  const tokenBox = wrapper.querySelector('#sm-token-box');
+  wrapper.querySelector('#sm-token-toggle').addEventListener('click', () => {
+    tokenBox.hidden = !tokenBox.hidden;
+  });
+  wrapper.querySelector('#sm-token-save').addEventListener('click', () => {
+    const val = wrapper.querySelector('#sm-token-input').value.trim();
+    if (val) localStorage.setItem(GH_TOKEN_STORAGE_KEY, val);
+    tokenBox.hidden = true;
+    statusEl.textContent = 'GitHub Token 已保存到当前浏览器。';
+    statusEl.className = 'sm-status ok';
+    renderSourcesManager();
+  });
+  wrapper.querySelector('#sm-token-clear').addEventListener('click', () => {
+    localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
+    tokenBox.hidden = true;
+    renderSourcesManager();
+  });
+
   wrapper.querySelector('#sm-reset-btn')?.addEventListener('click', async () => {
-    if (!confirm('确定放弃所有本地修改，重新载入仓库中的 sources.json？')) return;
+    if (!confirm('确定放弃所有未同步的本地修改，重新载入仓库中的 sources.json？')) return;
     localStorage.removeItem(SOURCES_STORAGE_KEY);
     await ensureSourcesLoaded(true);
     renderSourcesManager();
@@ -508,6 +594,7 @@ async function show(route) {
       if (sessionExpiry <= Date.now()) { lock(); return; }
       loading.hidden = true;
       bar.hidden = false;
+  if (viewMenu) viewMenu.hidden = false;
     }, { once: true });
     view.replaceChildren(frame);
   } catch {
@@ -531,56 +618,6 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();
 });
 
-
-async function fetchArchiveFile(file, signal) {
-  const response = await fetch(new URL(file, source), {
-    credentials: 'omit', cache: 'no-store', signal,
-  });
-  if (response.status === 404) return null;
-  if (!response.ok) throw new Error('Unable to fetch encrypted newspaper');
-  return response.json();
-}
-
-function editionTime(html) {
-  if (typeof html !== 'string') return '';
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  const match = [...doc.querySelectorAll('.dateline-val')]
-    .map(node => node.textContent.trim())
-    .find(value => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} SGT$/.test(value));
-  return match || '';
-}
-
-async function loadNewspaper(rawKey, signal) {
-  const config = await fetchArchiveFile('newspaper-key.json', signal);
-  if (!config) return { status: 'missing-key' };
-  const decrypt = async file => {
-    const archive = await fetchArchiveFile(file, signal);
-    return archive && JSON.parse(await openEnvelope(rawKey, 'newspaper', config, archive));
-  };
-  const files = ['editions.enc.json', 'editions/morning.enc.json', 'editions/evening.enc.json'];
-  const results = await Promise.allSettled(files.map(decrypt));
-  const value = idx => results[idx].status === 'fulfilled' ? results[idx].value : null;
-  const legacy = value(0);
-  const merged = { ...legacy };
-  for (const [idx, slot] of [[1, 'morning'], [2, 'evening']]) {
-    const entry = value(idx);
-    const stamp = editionTime(entry?.html);
-    if (entry?.edition === slot && stamp && stamp > editionTime(merged[slot])) {
-      merged[slot] = entry.html;
-    }
-  }
-  for (const slot of ['morning', 'evening']) {
-    if (typeof merged[slot] === 'string' && (
-      typeof merged.index !== 'string' || editionTime(merged[slot]) > editionTime(merged.index)
-    )) merged.index = merged[slot];
-  }
-  if (typeof merged.index !== 'string') {
-    if (results.some(r => r.status === 'rejected')) throw new Error('Unable to decrypt newspaper');
-    return { status: 'pending' };
-  }
-  return { status: 'ready', bundle: merged };
-}
-
 async function start() {
   if (!editions.has(first)) {
     fail('无法识别报纸期次，请从私人领域重新打开。');
@@ -593,8 +630,7 @@ async function start() {
       return;
     }
     if (concealed) return;
-    const { signal } = controller = new AbortController();
-    const opened = await loadNewspaper(session.rawKey, signal);
+    const opened = await loadArchive(session.rawKey, 'newspaper', source);
     if (concealed) return;
     if (opened.status !== 'ready') {
       fail(opened.status === 'missing-key'
@@ -602,7 +638,7 @@ async function start() {
         : '加密报纸尚未发布。');
       return;
     }
-    bundle = opened.bundle;
+    bundle = JSON.parse(opened.text);
   } catch {
     if (!concealed) fail('暂时无法验证私人档案，请刷新后重试。');
     return;
