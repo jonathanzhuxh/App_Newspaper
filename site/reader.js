@@ -332,8 +332,6 @@ async function renderSourcesManager() {
           ${sourcesDirty ? '<button type="button" class="sm-btn danger-ghost" id="sm-reset-btn">放弃本地修改</button>' : ''}
         </div>
       </div>
-        </label>
-      </div>
 
       <p id="sm-status" class="sm-status">${sourcesDirty ? '检测到未保存回仓库的本地修改：请点击「导出 sources.json」覆盖提交到仓库。' : ''}</p>
 
@@ -420,11 +418,6 @@ async function renderSourcesManager() {
 
   wrapper.querySelector('#sm-add-btn').addEventListener('click', () => openSourceModal(null, filterSection.startsWith('part:') || filterSection === 'all' ? '' : filterSection));
   wrapper.querySelector('#sm-export-btn').addEventListener('click', downloadSourcesJson);
-  wrapper.querySelector('#sm-token-clear').addEventListener('click', () => {
-    localStorage.removeItem(GH_TOKEN_STORAGE_KEY);
-    tokenBox.hidden = true;
-    renderSourcesManager();
-  });
 
   wrapper.querySelector('#sm-reset-btn')?.addEventListener('click', async () => {
     if (!confirm('确定放弃所有未同步的本地修改，重新载入仓库中的 sources.json？')) return;
