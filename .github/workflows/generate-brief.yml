@@ -1,0 +1,121 @@
+name: Generate & Encrypt Newspaper
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: '期次'
+        default: auto
+        type: choice
+        options: [auto, morning, evening]
+      publish:
+        description: '提交加密期次（默认只验证生成与加密，不发布）'
+        default: false
+        type: boolean
+      enable_search:
+        description: '允许 Gemini Google Search Grounding（可能计费）'
+        default: false
+        type: boolean
+      model:
+        description: '可选 Gemini 模型'
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newspaper-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.NEWSPAPER_CLOUD_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    outputs:
+      edition: ${{ steps.edition.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve edition
+        id: edition
+        env:
+          CHOSEN: ${{ inputs.edition }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          edition="${CHOSEN:-auto}"
+          if [ "$edition" = auto ]; then
+            case "$SCHEDULE" in
+              '0 0 * * *') edition=morning ;;
+              '0 12 * * *') edition=evening ;;
+              *) hour=$(TZ=Asia/Singapore date +%H); if (( 10#$hour < 14 )); then edition=morning; else edition=evening; fi ;;
+            esac
+          fi
+          case "$edition" in morning|evening) ;; *) exit 1 ;; esac
+          echo "name=$edition" >> "$GITHUB_OUTPUT"
+      - name: Generate and encrypt
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL }}
+          ENABLE_SEARCH_GROUNDING: ${{ inputs.enable_search || 'false' }}
+          EDITION: ${{ steps.edition.outputs.name }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/encrypted-newspaper"
+          python3 scripts/generate_brief_gemini.py \
+            --edition "$EDITION" \
+            --encrypted-out "$RUNNER_TEMP/encrypted-newspaper/$EDITION.enc.json"
+      - name: Transfer ciphertext to publish job
+        if: github.event_name == 'schedule' || inputs.publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-edition
+          path: ${{ runner.temp }}/encrypted-newspaper/${{ steps.edition.outputs.name }}.enc.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    if: github.event_name == 'schedule' || inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: encrypted-edition
+          path: ${{ runner.temp }}/encrypted-newspaper
+      - name: Commit only the selected encrypted edition
+        env:
+          EDITION: ${{ needs.generate.outputs.edition }}
+        run: |
+          case "$EDITION" in morning|evening) ;; *) exit 1 ;; esac
+          git fetch origin main
+          git merge --ff-only origin/main
+          git diff --quiet "$GITHUB_SHA" HEAD -- newspaper-key.json || {
+            echo 'Encryption key changed after generation; rerun before publishing.' >&2
+            exit 1
+          }
+          path="editions/$EDITION.enc.json"
+          mkdir -p editions
+          cp "$RUNNER_TEMP/encrypted-newspaper/$EDITION.enc.json" "$path"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$path"
+          git diff --cached --quiet -- "$path" && exit 0
+          git commit --only -m "chore(brief): publish cloud $EDITION edition" -- "$path"
+          git push origin HEAD:main

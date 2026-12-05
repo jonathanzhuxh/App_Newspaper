@@ -1,7 +1,7 @@
 import { accessPath } from '/private/routes.js?v=9';
 import { clearSession, readSession } from '/private/session.js?v=1';
 import { verifyContentKey } from '/private/vault.js?v=4';
-import { loadArchive } from '/private/envelope.js?v=1';
+import { openEnvelope } from '/private/envelope.js?v=1';
 import { readLocalVault, readPublishedVault } from '/private/vault-store.js?v=1';
 
 const REPO_OWNER = 'jonathanzhuxh';
@@ -559,6 +559,56 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload();
 });
 
+
+async function fetchArchiveFile(file, signal) {
+  const response = await fetch(new URL(file, source), {
+    credentials: 'omit', cache: 'no-store', signal,
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('Unable to fetch encrypted newspaper');
+  return response.json();
+}
+
+function editionTime(html) {
+  if (typeof html !== 'string') return '';
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const match = [...doc.querySelectorAll('.dateline-val')]
+    .map(node => node.textContent.trim())
+    .find(value => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} SGT$/.test(value));
+  return match || '';
+}
+
+async function loadNewspaper(rawKey, signal) {
+  const config = await fetchArchiveFile('newspaper-key.json', signal);
+  if (!config) return { status: 'missing-key' };
+  const decrypt = async file => {
+    const archive = await fetchArchiveFile(file, signal);
+    return archive && JSON.parse(await openEnvelope(rawKey, 'newspaper', config, archive));
+  };
+  const files = ['editions.enc.json', 'editions/morning.enc.json', 'editions/evening.enc.json'];
+  const results = await Promise.allSettled(files.map(decrypt));
+  const value = idx => results[idx].status === 'fulfilled' ? results[idx].value : null;
+  const legacy = value(0);
+  const merged = { ...legacy };
+  for (const [idx, slot] of [[1, 'morning'], [2, 'evening']]) {
+    const entry = value(idx);
+    const stamp = editionTime(entry?.html);
+    if (entry?.edition === slot && stamp && stamp > editionTime(merged[slot])) {
+      merged[slot] = entry.html;
+    }
+  }
+  for (const slot of ['morning', 'evening']) {
+    if (typeof merged[slot] === 'string' && (
+      typeof merged.index !== 'string' || editionTime(merged[slot]) > editionTime(merged.index)
+    )) merged.index = merged[slot];
+  }
+  if (typeof merged.index !== 'string') {
+    if (results.some(r => r.status === 'rejected')) throw new Error('Unable to decrypt newspaper');
+    return { status: 'pending' };
+  }
+  return { status: 'ready', bundle: merged };
+}
+
 async function start() {
   if (!editions.has(first)) {
     fail('无法识别报纸期次，请从私人领域重新打开。');
@@ -571,7 +621,8 @@ async function start() {
       return;
     }
     if (concealed) return;
-    const opened = await loadArchive(session.rawKey, 'newspaper', source);
+    const { signal } = controller = new AbortController();
+    const opened = await loadNewspaper(session.rawKey, signal);
     if (concealed) return;
     if (opened.status !== 'ready') {
       fail(opened.status === 'missing-key'
@@ -579,7 +630,7 @@ async function start() {
         : '加密报纸尚未发布。');
       return;
     }
-    bundle = JSON.parse(opened.text);
+    bundle = opened.bundle;
   } catch {
     if (!concealed) fail('暂时无法验证私人档案，请刷新后重试。');
     return;

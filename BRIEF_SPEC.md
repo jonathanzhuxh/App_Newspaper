@@ -100,3 +100,22 @@
 ## 五、消息源管理
 
 阅读器支持在当前浏览器建立草稿并导出 `sources.json`，不会要求 GitHub 写入令牌，也不会从浏览器推送。先审核导出的公开链接，再在发布用 Mac 的仓库中更新清单，或用 `base --sources-file` 读取本机私有副本。请勿把凭据、需要登录的链接或私人订阅写入公开清单。
+
+## 六、GitHub Actions 云端生成（可选）
+
+在仓库 Settings → Secrets and variables → Actions 新增 Secret
+`GEMINI_API_KEY`。不要把密钥放到代码、数据源或聊天里。先在 Actions →
+Generate & Encrypt Newspaper 手动运行，保持 `publish` 关闭，确认生成和
+加密都通过；打开 `publish` 才会推送该期。可选变量 `GEMINI_MODEL`
+用于覆盖默认模型；Google 搜索默认不启用，手动启用可能产生 API 费用。
+
+确认一切正常、准备从本机任务切换时，再设置仓库变量
+`NEWSPAPER_CLOUD_ENABLED=true`。计划运行时间是新加坡时间 08:00/20:00，
+GitHub 可能延迟。切换后暂停 Mac 定时出报，避免同一期生成两次。
+
+GitHub 运行器只用公钥加密，分别提交 `editions/morning.enc.json` 和
+`editions/evening.enc.json`；不会改动原 `editions.enc.json`。阅读器在解锁后
+逐期选择最新版本，直接从仓库读取密文，无需每期重新部署阅读器。
+不提交明文、不缓存私人去重记录、不发送邮件。云端流程只自动拉取 RSS/API；
+X、Instagram 仍是固定参考清单，未核实的帖子不应视为没有更新。
+本机流程照常使用本机去重记录。
